@@ -1,0 +1,156 @@
+{
+  "$schema": "https://eon-design-machine.local/schemas/template.json",
+  "template": "full-image",
+  "version": "1.0.0",
+  "type": "presentation",
+  "description": "Full-bleed image slide with optional text overlay",
+
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "format": "16:9"
+  },
+
+  "background": {
+    "type": "image",
+    "required": true,
+    "overlay": {
+      "type": "gradient",
+      "value": "eonPrimaryGradient",
+      "opacity": {
+        "min": 0,
+        "max": 0.8,
+        "default": 0.6
+      },
+      "direction": "to-right"
+    }
+  },
+
+  "layout": {
+    "grid": {
+      "columns": 12,
+      "gutter": 24,
+      "margin": {
+        "top": 80,
+        "right": 80,
+        "bottom": 80,
+        "left": 80
+      }
+    },
+    "zones": {
+      "logo": {
+        "gridColumn": "1 / 3",
+        "position": "absolute",
+        "top": 40,
+        "left": 80
+      },
+      "content": {
+        "gridColumn": "1 / 7",
+        "verticalAlign": "center"
+      },
+      "footer": {
+        "gridColumn": "1 / 13",
+        "position": "absolute",
+        "bottom": 40
+      }
+    }
+  },
+
+  "components": {
+    "logo": {
+      "component": "logo",
+      "zone": "logo",
+      "required": true,
+      "variant": "white",
+      "maxHeight": 32
+    },
+    "backgroundImage": {
+      "component": "image-container",
+      "zone": "background",
+      "required": true,
+      "variant": "hero",
+      "aspectRatio": "16:9",
+      "fit": "cover"
+    },
+    "headline": {
+      "component": "headline",
+      "zone": "content",
+      "required": false,
+      "variant": "hero",
+      "color": "white",
+      "marginBottom": 24
+    },
+    "subline": {
+      "component": "body-text",
+      "zone": "content",
+      "required": false,
+      "variant": "lead",
+      "color": "white",
+      "maxLines": 3
+    },
+    "footer": {
+      "component": "footer",
+      "zone": "footer",
+      "required": true,
+      "variant": "minimal"
+    }
+  },
+
+  "inputSchema": {
+    "type": "object",
+    "required": ["image"],
+    "properties": {
+      "image": {
+        "type": "string",
+        "format": "uri",
+        "description": "Full-bleed background image"
+      },
+      "headline": {
+        "type": "string",
+        "maxLength": 40,
+        "description": "Optional headline overlay"
+      },
+      "subline": {
+        "type": "string",
+        "maxLength": 150,
+        "description": "Optional supporting text"
+      },
+      "overlayOpacity": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 0.8,
+        "default": 0.6,
+        "description": "Gradient overlay opacity"
+      },
+      "contentPosition": {
+        "type": "string",
+        "enum": ["left", "center", "right"],
+        "default": "left"
+      },
+      "pageNumber": {
+        "type": "integer",
+        "minimum": 1
+      }
+    }
+  },
+
+  "validation": {
+    "rules": [
+      {
+        "name": "imageRequired",
+        "check": "image !== undefined && image !== ''",
+        "message": "Full image slide requires a background image"
+      },
+      {
+        "name": "imageQuality",
+        "check": "image.width >= 1920 && image.height >= 1080",
+        "message": "Image must be at least 1920x1080 for full-bleed"
+      },
+      {
+        "name": "textContrast",
+        "check": "Ensure text is readable over image",
+        "severity": "warning"
+      }
+    ]
+  }
+}

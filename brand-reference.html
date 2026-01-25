@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E.ON Brand Reference</title>
+  <style>
+    /* ==================== E.ON FONTS ==================== */
+    @font-face {
+      font-family: 'EON Head';
+      src: url('assets/fonts/EONScreen-Head.woff2') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+    }
+
+    @font-face {
+      font-family: 'EON Brix Sans';
+      src: url('assets/fonts/EONBrixSans-Regular.woff2') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+    }
+
+    @font-face {
+      font-family: 'EON Brix Sans';
+      src: url('assets/fonts/EONBrixSans-Bold.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+    }
+
+    /* ==================== BASE ==================== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'EON Brix Sans', Arial, sans-serif;
+      background: #F5F5F5;
+      color: #1A1A1A;
+      padding: 40px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-family: 'EON Head', Georgia, serif;
+      font-size: 48px;
+      font-style: normal;
+      margin-bottom: 40px;
+      color: #1A1A1A;
+    }
+
+    h1 em {
+      color: #EA1B0A;
+      font-style: normal;
+    }
+
+    section {
+      background: white;
+      padding: 40px;
+      margin-bottom: 24px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      font-family: 'EON Head', Georgia, serif;
+      font-size: 28px;
+      font-style: normal;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid #E8E8E8;
+    }
+
+    /* ==================== FARBEN ==================== */
+    .color-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    .color-card {
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #E8E8E8;
+    }
+
+    .color-swatch {
+      height: 100px;
+    }
+
+    .color-info {
+      padding: 16px;
+    }
+
+    .color-name {
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .color-hex {
+      font-family: monospace;
+      color: #737373;
+    }
+
+    /* ==================== TYPOGRAFIE ==================== */
+    .type-sample {
+      margin-bottom: 32px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid #E8E8E8;
+    }
+
+    .type-sample:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .type-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #737373;
+      margin-bottom: 8px;
+    }
+
+    .type-head {
+      font-family: 'EON Head', Georgia, serif;
+      font-style: normal;
+    }
+
+    .type-sans {
+      font-family: 'EON Brix Sans', Arial, sans-serif;
+    }
+
+    /* ==================== REGELN ==================== */
+    .rules-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .rule-box {
+      padding: 24px;
+      border-radius: 8px;
+    }
+
+    .rule-box.do {
+      background: rgba(0, 200, 83, 0.1);
+      border: 2px solid #00C853;
+    }
+
+    .rule-box.dont {
+      background: rgba(234, 27, 10, 0.1);
+      border: 2px solid #EA1B0A;
+    }
+
+    .rule-title {
+      font-weight: 700;
+      font-size: 18px;
+      margin-bottom: 16px;
+    }
+
+    .rule-box.do .rule-title {
+      color: #00C853;
+    }
+
+    .rule-box.dont .rule-title {
+      color: #EA1B0A;
+    }
+
+    .rule-list {
+      list-style: none;
+    }
+
+    .rule-list li {
+      padding: 8px 0;
+      padding-left: 24px;
+      position: relative;
+    }
+
+    .rule-list li::before {
+      position: absolute;
+      left: 0;
+      font-weight: bold;
+    }
+
+    .rule-box.do .rule-list li::before {
+      content: '✓';
+      color: #00C853;
+    }
+
+    .rule-box.dont .rule-list li::before {
+      content: '✗';
+      color: #EA1B0A;
+    }
+
+    /* ==================== CODE ==================== */
+    pre {
+      background: #1A1A1A;
+      color: #FFFFFF;
+      padding: 24px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    code {
+      font-family: 'SF Mono', Monaco, monospace;
+    }
+
+    .inline-code {
+      background: #E8E8E8;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-family: monospace;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>E.ON Brand <em>Reference</em></h1>
+
+    <!-- FARBEN -->
+    <section>
+      <h2>Farben</h2>
+      <div class="color-grid">
+        <div class="color-card">
+          <div class="color-swatch" style="background: #EA1B0A;"></div>
+          <div class="color-info">
+            <div class="color-name">E.ON Rot</div>
+            <div class="color-hex">#EA1B0A</div>
+          </div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch" style="background: #1A1A1A;"></div>
+          <div class="color-info">
+            <div class="color-name">E.ON Dunkel</div>
+            <div class="color-hex">#1A1A1A</div>
+          </div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch" style="background: #FFFFFF; border-bottom: 1px solid #E8E8E8;"></div>
+          <div class="color-info">
+            <div class="color-name">Weiß</div>
+            <div class="color-hex">#FFFFFF</div>
+          </div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch" style="background: #737373;"></div>
+          <div class="color-info">
+            <div class="color-name">Grau</div>
+            <div class="color-hex">#737373</div>
+          </div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch" style="background: #E8E8E8;"></div>
+          <div class="color-info">
+            <div class="color-name">Hellgrau</div>
+            <div class="color-hex">#E8E8E8</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TYPOGRAFIE -->
+    <section>
+      <h2>Typografie</h2>
+
+      <div class="type-sample">
+        <div class="type-label">EON Head - Headlines</div>
+        <div class="type-head" style="font-size: 72px; line-height: 1.1;">
+          Energie neu denken
+        </div>
+      </div>
+
+      <div class="type-sample">
+        <div class="type-label">EON Head - Mit Betonung</div>
+        <div class="type-head" style="font-size: 48px; line-height: 1.1;">
+          Willkommen zur <em style="color: #EA1B0A; font-style: normal;">eXPEDITION</em> 2026
+        </div>
+      </div>
+
+      <div class="type-sample">
+        <div class="type-label">EON Brix Sans - Regular (400)</div>
+        <div class="type-sans" style="font-size: 18px;">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+        </div>
+      </div>
+
+      <div class="type-sample">
+        <div class="type-label">EON Brix Sans - Bold (700)</div>
+        <div class="type-sans" style="font-size: 18px; font-weight: 700;">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+        </div>
+      </div>
+    </section>
+
+    <!-- REGELN -->
+    <section>
+      <h2>Regeln</h2>
+      <div class="rules-grid">
+        <div class="rule-box do">
+          <div class="rule-title">Richtig</div>
+          <ul class="rule-list">
+            <li>EON Head nur für Headlines</li>
+            <li>font-style: normal bei EON Head</li>
+            <li>font-style: normal bei &lt;em&gt; Tags</li>
+            <li>Farbe #1A1A1A für Dunkel</li>
+            <li>Farbe #EA1B0A für Rot</li>
+            <li>Fallback-Fonts definieren</li>
+          </ul>
+        </div>
+        <div class="rule-box dont">
+          <div class="rule-title">Falsch</div>
+          <ul class="rule-list">
+            <li>font-style: italic bei EON Head</li>
+            <li>Farbe #2D2D2D verwenden</li>
+            <li>Andere Rottöne als #EA1B0A</li>
+            <li>EON Head für Fließtext</li>
+            <li>Kursive Headlines</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CODE -->
+    <section>
+      <h2>CSS Vorlage</h2>
+      <pre><code>/* EON Head für Headlines */
+.headline {
+  font-family: 'EON Head', Georgia, serif;
+  font-style: normal;  /* WICHTIG! */
+  font-weight: 400;
+}
+
+/* Betonung in Headlines */
+.headline em {
+  color: #EA1B0A;
+  font-style: normal;  /* WICHTIG! */
+}
+
+/* Body Text */
+body {
+  font-family: 'EON Brix Sans', Arial, sans-serif;
+  color: #1A1A1A;
+}</code></pre>
+    </section>
+
+    <!-- DATEIEN -->
+    <section>
+      <h2>Font-Dateien</h2>
+      <table style="width: 100%; border-collapse: collapse;">
+        <tr style="border-bottom: 1px solid #E8E8E8;">
+          <td style="padding: 12px 0;"><strong>EON Head</strong></td>
+          <td style="padding: 12px 0;"><span class="inline-code">EONScreen-Head.woff2</span></td>
+          <td style="padding: 12px 0; color: #737373;">Headlines</td>
+        </tr>
+        <tr style="border-bottom: 1px solid #E8E8E8;">
+          <td style="padding: 12px 0;"><strong>EON Brix Sans</strong></td>
+          <td style="padding: 12px 0;"><span class="inline-code">EONBrixSans-Regular.woff2</span></td>
+          <td style="padding: 12px 0; color: #737373;">Fließtext</td>
+        </tr>
+        <tr style="border-bottom: 1px solid #E8E8E8;">
+          <td style="padding: 12px 0;"><strong>EON Brix Sans Bold</strong></td>
+          <td style="padding: 12px 0;"><span class="inline-code">EONBrixSans-Bold.woff2</span></td>
+          <td style="padding: 12px 0; color: #737373;">Fett</td>
+        </tr>
+      </table>
+    </section>
+
+  </div>
+</body>
+</html>

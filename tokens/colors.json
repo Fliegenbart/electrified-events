@@ -1,0 +1,139 @@
+{
+  "$schema": "https://eon-design-machine.local/schemas/colors.json",
+  "version": "1.0.0",
+  "brand": "E.ON",
+  "lastUpdated": "2026-01-23",
+
+  "colors": {
+    "primary": {
+      "eonRed": {
+        "hex": "#EA1B0A",
+        "rgb": [234, 27, 10],
+        "usage": ["headlines", "cta", "logo", "accents"],
+        "forbidden": ["body-text", "large-backgrounds-without-gradient"],
+        "minContrast": 4.5
+      }
+    },
+
+    "secondary": {
+      "eonDarkRed": {
+        "hex": "#B81702",
+        "rgb": [184, 23, 2],
+        "usage": ["gradient-end", "hover-states", "depth"],
+        "forbidden": ["standalone-text"]
+      },
+      "eonBrightRed": {
+        "hex": "#FF2511",
+        "rgb": [255, 37, 17],
+        "usage": ["gradient-start", "highlights"],
+        "forbidden": ["body-text"]
+      }
+    },
+
+    "neutral": {
+      "white": {
+        "hex": "#FFFFFF",
+        "rgb": [255, 255, 255],
+        "usage": ["backgrounds", "text-on-red", "cards"],
+        "forbidden": []
+      },
+      "black": {
+        "hex": "#000000",
+        "rgb": [0, 0, 0],
+        "usage": ["body-text", "headlines-on-white"],
+        "forbidden": ["backgrounds"]
+      },
+      "warmGray100": {
+        "hex": "#F5F5F5",
+        "rgb": [245, 245, 245],
+        "usage": ["section-backgrounds", "cards"],
+        "forbidden": []
+      },
+      "warmGray200": {
+        "hex": "#E8E8E8",
+        "rgb": [232, 232, 232],
+        "usage": ["dividers", "borders"],
+        "forbidden": ["text"]
+      },
+      "warmGray400": {
+        "hex": "#BFBFBF",
+        "rgb": [191, 191, 191],
+        "usage": ["disabled-states", "placeholders"],
+        "forbidden": ["important-text"]
+      },
+      "warmGray600": {
+        "hex": "#737373",
+        "rgb": [115, 115, 115],
+        "usage": ["secondary-text", "captions"],
+        "forbidden": ["headlines"]
+      },
+      "warmGray800": {
+        "hex": "#404040",
+        "rgb": [64, 64, 64],
+        "usage": ["body-text", "sublines"],
+        "forbidden": []
+      }
+    },
+
+    "validation": {
+      "success": {
+        "hex": "#00A651",
+        "rgb": [0, 166, 81],
+        "usage": ["success-states", "positive-indicators"],
+        "forbidden": ["decorative"]
+      },
+      "warning": {
+        "hex": "#FFB800",
+        "rgb": [255, 184, 0],
+        "usage": ["warning-states"],
+        "forbidden": ["decorative"]
+      },
+      "error": {
+        "hex": "#EA1B0A",
+        "rgb": [234, 27, 10],
+        "usage": ["error-states"],
+        "note": "Uses primary red for brand consistency"
+      }
+    },
+
+    "gradients": {
+      "eonPrimaryGradient": {
+        "type": "linear",
+        "angle": 135,
+        "stops": [
+          { "color": "#FF2511", "position": 0 },
+          { "color": "#EA1B0A", "position": 50 },
+          { "color": "#B81702", "position": 100 }
+        ],
+        "usage": ["hero-backgrounds", "cta-buttons", "key-visuals"],
+        "forbidden": ["text-fills", "small-elements"]
+      },
+      "eonSubtleGradient": {
+        "type": "linear",
+        "angle": 180,
+        "stops": [
+          { "color": "#EA1B0A", "position": 0 },
+          { "color": "#C41808", "position": 100 }
+        ],
+        "usage": ["secondary-backgrounds", "cards"],
+        "forbidden": []
+      }
+    }
+  },
+
+  "colorCombinations": {
+    "allowed": [
+      { "background": "white", "text": "black", "accent": "eonRed" },
+      { "background": "white", "text": "warmGray800", "accent": "eonRed" },
+      { "background": "eonRed", "text": "white", "accent": "white" },
+      { "background": "eonPrimaryGradient", "text": "white", "accent": "white" },
+      { "background": "warmGray100", "text": "black", "accent": "eonRed" },
+      { "background": "black", "text": "white", "accent": "eonRed" }
+    ],
+    "forbidden": [
+      { "background": "eonRed", "text": "black", "reason": "Insufficient contrast" },
+      { "background": "warmGray200", "text": "warmGray400", "reason": "Insufficient contrast" },
+      { "background": "eonRed", "text": "eonDarkRed", "reason": "No red on red" }
+    ]
+  }
+}

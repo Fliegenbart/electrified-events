@@ -1,0 +1,37 @@
+{
+  "name": "eon-design-machine",
+  "version": "1.0.0",
+  "description": "A deterministic design system compiler for E.ON brand-compliant outputs",
+  "main": "index.js",
+  "bin": {
+    "eon-design": "./index.js"
+  },
+  "scripts": {
+    "build": "node index.js build",
+    "validate": "node index.js validate",
+    "templates": "node index.js templates",
+    "example": "node index.js build inputs/example-presentation.yaml",
+    "test-invalid": "node index.js validate inputs/example-invalid.yaml"
+  },
+  "keywords": [
+    "design-system",
+    "brand-compliance",
+    "presentation",
+    "e.on",
+    "design-tokens"
+  ],
+  "author": "E.ON Design Machine",
+  "license": "PROPRIETARY",
+  "dependencies": {
+    "js-yaml": "^4.1.1",
+    "pdf-lib": "^1.17.1",
+    "playwright": "^1.58.0",
+    "pptxgenjs": "^4.0.1",
+    "puppeteer": "^24.36.0",
+    "qrcode": "^1.5.4",
+    "yaml": "^2.3.0"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}

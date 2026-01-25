@@ -1,0 +1,243 @@
+{
+  "title": "Einladung zur E.ON eXPEDITION 2026",
+  "event": {
+    "type": "Einladung",
+    "headline": "eXPEDITION 2026",
+    "subheadline": "1 Tag. 4 exklusive Touren.",
+    "venue": "E.ON TestingLab",
+    "date": "22. April 2026",
+    "weekday": "Mittwoch",
+    "dateShort": "22.04.2026",
+    "time": "12:30–21:00 Uhr",
+    "address": "Daniel-Eckhardt-Straße 5, 45356 Essen",
+    "einlass": "12:30 Uhr",
+    "programm": "13:00–21:00 Uhr",
+    "cta": "eon-drive.de/expedition2026",
+    "audience": "Für unsere neuen Kunden und Partner"
+  },
+  "highlights": [
+    {
+      "title": "eXPEDITION Touren",
+      "text": "Geführte Rundgänge durch Europas größtes TestingLab mit Live-Demonstrationen."
+    },
+    {
+      "title": "Workshops",
+      "text": "Praxisorientierte Sessions zu aktuellen Herausforderungen in Energie und Mobilität."
+    },
+    {
+      "title": "Bühnenprogramm",
+      "text": "Keynotes und Panels mit Branchenexperten und Innovationsführern."
+    },
+    {
+      "title": "Networking",
+      "text": "Vernetzen Sie sich mit Gleichgesinnten und knüpfen Sie wertvolle Kontakte."
+    },
+    {
+      "title": "Expertenberatung",
+      "text": "Individuelle Gespräche mit unseren Spezialisten zu Ihren Anforderungen."
+    },
+    {
+      "title": "Live erleben",
+      "text": "Testen Sie neueste Ladetechnologien und Energielösungen im Praxiseinsatz."
+    }
+  ],
+  "agenda": {
+    "overview": [
+      { "time": "12:30–13:00", "title": "Einlass & Registrierung" },
+      { "time": "13:00–13:50", "title": "Bühnenprogramm" },
+      { "time": "14:00–17:50", "title": "Touren & Workshops" },
+      { "time": "18:00–21:00", "title": "Networking Dinner" }
+    ],
+    "blocks": [
+      {
+        "id": "einlass",
+        "time": "12:30–13:00",
+        "title": "Einlass und Registrierung",
+        "description": "Herzlich willkommen! Unsere Gastgeber empfangen Sie am Eingang, wo Sie Ihre Veranstaltungsunterlagen und Tourpläne erhalten. Nutzen Sie die Gelegenheit für einen ersten Austausch und entspannte Gespräche im Basecamp."
+      },
+      {
+        "id": "buehne",
+        "time": "13:00–13:50",
+        "title": "E.ON eXPEDITION Bühnenprogramm",
+        "items": [
+          {
+            "title": "Begrüßung durch den Host",
+            "speaker": "Patrice Bouédibéla",
+            "description": "Willkommen zur E.ON eXPERIENCE 2026. Unser Host führt Sie durch den Tag, gibt einen Überblick über Programm und Ziele und teilt hilfreiche Hinweise für ein optimales Event-Erlebnis."
+          },
+          {
+            "title": "Die Energiezukunft beginnt jetzt!",
+            "speaker": "Christoph Ebert",
+            "speakerTitle": "Head of E.ON Drive DACH",
+            "description": "Wirtschaftlichkeit entsteht nicht an der Ladesäule, sondern im Energiesystem dahinter. Christoph Ebert zeigt, warum Ladeinfrastruktur Commodity ist und Energie, Tarife, Lasten und Skalierung über den Erfolg entscheiden."
+          },
+          {
+            "title": "Optimierter Energieeinkauf trifft auf intelligente Solar-Lösungen",
+            "speaker": "Rolf Heiermann",
+            "speakerTitle": "Vertriebsleiter Energielösungen B2B, E.ON Energie Deutschland",
+            "description": "Volatile Energiemärkte erfordern neue Strategien in Beschaffung und Eigenerzeugung. Rolf Heiermann zeigt, wie Unternehmen mit passgenauen Lieferkonzepten, intelligenter Beschaffung und Solar-Lösungen ihre Energiekosten senken."
+          },
+          {
+            "title": "E.ON Drive & DHL: Schnellladen für eine grüne Logistikzukunft",
+            "speaker": "Andreas Mündel",
+            "speakerTitle": "Senior Vice President Strategy & Operation Programs, DHL Group",
+            "description": "DHL und E.ON Drive zeigen, wie Schnellladen im Schwerlastverkehr wirtschaftlich funktioniert. Der Case demonstriert DC-Ladeinfrastruktur an Logistikstandorten mit intelligenter Energiearchitektur."
+          },
+          {
+            "title": "Unternehmen der Zukunft – Energie, die verbindet",
+            "speaker": "Alexander Fenzl",
+            "speakerTitle": "CEO, E.ON Business Solutions Deutschland",
+            "description": "Das Unternehmen der Zukunft denkt Energie ganzheitlich. Alexander Fenzl zeigt, wie Solaranlagen, Speicher, Lastmanagement und Ladeinfrastruktur zusammenspielen."
+          },
+          {
+            "title": "Evailable: KI für den Betrieb von Ladeinfrastruktur",
+            "speaker": "Dr. Lioudmila Simon",
+            "speakerTitle": "Managing Director, Evailable",
+            "description": "Künstliche Intelligenz macht Ladeinfrastruktur zuverlässiger und effizienter. Evailable zeigt, wie Predictive Maintenance und automatisierte Fehlererkennung Ausfälle reduzieren."
+          },
+          {
+            "title": "Truck Charging der nächsten Generation – Megawattladen im Praxiseinsatz",
+            "speaker": "Dr. Lioudmila Simon",
+            "speakerTitle": "Director Innovation Projects, E.ON Group Innovation",
+            "partner": "MAN Truck & Bus SE",
+            "description": "Megawattladen stellt neue Anforderungen an Energie, Netz und Systemintegration. Gemeinsam zeigen E.ON Group Innovation, E.ON Drive und MAN Truck & Bus, wie MCS als Teil eines integrierten Energiesystems funktioniert."
+          }
+        ]
+      },
+      {
+        "id": "touren",
+        "time": "14:00–17:50",
+        "title": "E.ON eXPEDITION Touren",
+        "description": "Erleben Sie, wie Wirtschaftlichkeit in der elektrischen Mobilität wirklich entsteht. Die E.ON eXPEDITION Touren führen Sie durch vier Stationen im E.ON TestingLab, in denen Energie, Ladeinfrastruktur, digitale Steuerung und integrierte Energiesysteme zusammen gedacht werden.",
+        "schedule": [
+          { "time": "14:00–14:50", "title": "eXPEDITION Tour 1" },
+          { "time": "15:00–15:50", "title": "eXPEDITION Tour 2" },
+          { "time": "16:00–16:50", "title": "eXPEDITION Tour 3" },
+          { "time": "17:00–17:50", "title": "eXPEDITION Tour 4" }
+        ],
+        "stations": [
+          {
+            "id": "S1",
+            "title": "Wirtschaftlichkeit beginnt bei Energie",
+            "subtitle": "Green Electricity & Smart Energy Tariffs",
+            "description": "Energie entscheidet über die Wirtschaftlichkeit von Ladeinfrastruktur – nicht die Hardware. In dieser Station zeigen wir, wie Unternehmen mit grünem Strom, dynamischen Tarifen und intelligenter Steuerung ihre Total Cost of Ownership deutlich senken.",
+            "role": "E.ON agiert als Energie-Architekt und Marktintegrator."
+          },
+          {
+            "id": "S2",
+            "title": "Digitale Steuerung als wirtschaftlicher Hebel",
+            "subtitle": "Digitale Services, Smart Pass & Energy OS",
+            "description": "Skalierbares Laden funktioniert nur mit digitaler Steuerung. Diese Station zeigt, wie E.ON Energie, Ladeinfrastruktur, Nutzer und Flotten in einem zentralen System zusammenführt – transparent, automatisiert und rechtssicher.",
+            "role": "E.ON übernimmt als Systemorchestrator Betrieb, Datenintelligenz und regulatorische Sicherheit."
+          },
+          {
+            "id": "S3",
+            "title": "Schwerlast & Skalierung",
+            "subtitle": "Schnellladelösungen, eTransport & Green Logistics Network",
+            "description": "Hier erleben Sie die Elektrifizierung von eLKW, eBussen und großen Flotten – dort, wo Leistung und Wirtschaftlichkeit entscheidend sind. E.ON zeigt, wie Schnellladen, Netzanschluss, Energieversorgung und Tarife zu einem funktionierenden Gesamtsystem kombiniert werden.",
+            "role": "E.ON ist Enabler für Transport und Logistik."
+          },
+          {
+            "id": "S4",
+            "title": "Das integrierte Energie-Ökosystem",
+            "subtitle": "PV, Batterie, Laden & intelligente Energieflüsse",
+            "description": "Der Höhepunkt der Tour zeigt das große Ganze: Ladeinfrastruktur als Teil eines ganzheitlichen Energie-Ökosystems. Photovoltaik, Batteriespeicher, Energiemanagement und Mobilität werden intelligent verknüpft.",
+            "role": "E.ON gestaltet und betreibt ganzheitliche Energie-Ökosysteme."
+          }
+        ]
+      },
+      {
+        "id": "workshops",
+        "time": "14:00–17:50",
+        "title": "E.ON eXPEDITION Workshops",
+        "description": "Gestalten Sie die Zukunft elektrischer Flotten und Logistik aktiv mit. In den interaktiven eXPEDITION Workshops diskutieren Sie mit Expertinnen und Experten, wie Elektromobilität im realen Betrieb wirtschaftlich umgesetzt und skaliert werden kann.",
+        "items": [
+          {
+            "id": "W1",
+            "time": "14:00–14:50",
+            "title": "Elektrifizierung aus OEM-Perspektive",
+            "subtitle": "Der Truck als Teil des Systems",
+            "partners": ["Volvo", "IVECO", "MAN"],
+            "description": "Elektrische Trucks verändern Fahrzeugkonzepte, Einsatzstrategien und die Anforderungen an Ladeleistung und Energieversorgung. OEMs zeigen, wie Fahrzeugtechnik, Software und Ladeinfrastruktur zusammengedacht werden müssen."
+          },
+          {
+            "id": "W2",
+            "time": "15:00–15:50",
+            "title": "Elektrifizierung aus Logistiker-Perspektive",
+            "subtitle": "Betrieb unter realen Bedingungen",
+            "partners": ["DHL Group"],
+            "description": "Am Beispiel der DHL Group wird sichtbar, wie Elektromobilität im Logistikalltag umgesetzt wird. Im Fokus stehen reale Herausforderungen wie Tourenplanung, Zeitfenster, Ladefenster im Depot und Wirtschaftlichkeit."
+          },
+          {
+            "id": "W3",
+            "time": "16:00–16:50",
+            "title": "Elektrifizierung aus Energie-Perspektive",
+            "subtitle": "Wirtschaftlichkeit steuern statt nur laden",
+            "partners": ["E.ON Energie Deutschland"],
+            "description": "Elektrische Flotten funktionieren nur mit dem richtigen Energiesystem. Expert:innen zeigen, wie Energieeinkauf, Tarife, Netzanschluss und Lastmanagement zusammenspielen."
+          },
+          {
+            "id": "W4",
+            "time": "17:00–17:50",
+            "title": "Elektrifizierung aus Bau-, Immobilien- und Depot-Perspektive",
+            "subtitle": "Heute planen, was morgen funktioniert",
+            "partners": ["Bayerischer Bauindustrieverband e.V."],
+            "description": "Depot- und Immobilienentscheidungen bestimmen den Erfolg der Elektrifizierung langfristig. Es wird diskutiert, wie Depots, Logistikimmobilien und Bestandsgebäude geplant werden müssen."
+          }
+        ]
+      },
+      {
+        "id": "basecamp",
+        "time": "14:00–21:00",
+        "title": "Networking und Beratung im Basecamp",
+        "description": "Das Basecamp ist der zentrale Anlaufpunkt der eXPEDITION – ein offener Raum für Austausch, Beratung und vertiefende Gespräche.",
+        "items": [
+          { "time": "Ab 14:00", "title": "Individuelle Beratungsgespräche", "description": "Unsere Energie- und Mobilitätsexperten stehen für persönliche Gespräche bereit." },
+          { "time": "Ab 14:00", "title": "Kaffee & Snacks", "description": "Eine kurze Pause zum Netzwerken und Austauschen." },
+          { "time": "Ab 18:00", "title": "Abendessen & Networking", "description": "Lassen Sie den Tag bei einem gemeinsamen Abendessen ausklingen." },
+          { "time": "21:00", "title": "Veranstaltungsende", "description": "Ein Tag voller praxisnaher Einblicke geht zu Ende." }
+        ]
+      }
+    ]
+  },
+  "badge": {
+    "agendaCompact": [
+      { "time": "12:30", "title": "Einlass & Registrierung" },
+      { "time": "13:00", "title": "Bühnenprogramm" },
+      { "time": "14:00", "title": "Tour 1 / Workshop 1" },
+      { "time": "15:00", "title": "Tour 2 / Workshop 2" },
+      { "time": "16:00", "title": "Tour 3 / Workshop 3" },
+      { "time": "17:00", "title": "Tour 4 / Workshop 4" },
+      { "time": "18:00", "title": "Networking Dinner" },
+      { "time": "21:00", "title": "Ende" }
+    ],
+    "toursShort": [
+      { "id": "T1", "title": "Energie & Tarife" },
+      { "id": "T2", "title": "Digitale Services" },
+      { "id": "T3", "title": "Schwerlast & Logistik" },
+      { "id": "T4", "title": "Energie-Ökosystem" }
+    ],
+    "workshopsShort": [
+      { "id": "W1", "title": "OEM-Perspektive" },
+      { "id": "W2", "title": "Logistiker-Perspektive" },
+      { "id": "W3", "title": "Energie-Perspektive" },
+      { "id": "W4", "title": "Depot-Perspektive" }
+    ],
+    "wifi": {
+      "ssid": "EON-Guest",
+      "password": "expedition2026"
+    }
+  },
+  "letter": {
+    "salutation": "Sehr geehrte Damen und Herren,",
+    "intro": "die Energiewelt verändert sich rasant – und wir bei E.ON gestalten diese Transformation aktiv mit. Wir laden Sie herzlich ein, Teil unserer E.ON eXPEDITION 2026 zu sein: ein Tag voller Inspiration, Innovation und echtem Austausch.",
+    "highlight": "Exklusive Einblicke in unser integriertes Energie-Ökosystem, Live-Demonstrationen zukunftsweisender Technologien, inspirierende Keynotes von Branchenpionieren und ein direkter Dialog mit unseren Experten.",
+    "closing": "Selbstverständlich ist die Teilnahme für Sie kostenfrei – it's on us. Wir freuen uns darauf, Sie persönlich in Essen begrüßen zu dürfen.",
+    "senderName": "Ihr E.ON Team",
+    "senderTitle": ""
+  },
+  "brand": {
+    "statement": "it's on us",
+    "tagline": "Erleben Sie die Zukunft der Energie & Mobilität"
+  }
+}

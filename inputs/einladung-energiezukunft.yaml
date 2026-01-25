@@ -1,0 +1,20 @@
+document:
+  type: invitation
+  title: Einladung Energiezukunft Summit
+  author: E.ON Events
+  date: 2025-03-15
+
+  slides:
+    - template: event-card
+      eyebrow: Sie sind herzlich eingeladen
+      headline: E.ON Energiezukunft Summit 2025
+      date: Donnerstag, 15. Mai 2025
+      time: 14:00 - 20:00 Uhr
+      location: E.ON Zentrale
+      address: Brüsseler Platz 1, 45131 Essen
+      description: Erleben Sie die Zukunft der Energie. Hochkarätige Referenten präsentieren innovative Lösungen für eine nachhaltige Energiewende. Im Anschluss laden wir Sie zu einem exklusiven Networking-Dinner ein.
+      ctaText: Jetzt anmelden
+      ctaUrl: https://events.eon.com/energiezukunft-2025
+      contactName: Maria Schmidt
+      contactEmail: events@eon.com
+      backgroundStyle: gradient

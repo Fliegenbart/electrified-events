@@ -1,0 +1,123 @@
+{
+  "$schema": "https://eon-design-machine.local/schemas/component.json",
+  "component": "logo",
+  "version": "1.0.0",
+  "description": "E.ON logo component with strict brand rules",
+
+  "variants": {
+    "primary": {
+      "file": "assets/eon-logo-red.svg",
+      "color": "eonRed",
+      "background": ["white", "warmGray100", "light-images"],
+      "minWidth": 80,
+      "minHeight": 32
+    },
+    "white": {
+      "file": "assets/eon-logo-white.svg",
+      "color": "white",
+      "background": ["eonRed", "eonPrimaryGradient", "dark-images", "black"],
+      "minWidth": 80,
+      "minHeight": 32
+    },
+    "black": {
+      "file": "assets/eon-logo-black.svg",
+      "color": "black",
+      "background": ["white", "warmGray100"],
+      "usage": "Fallback only when red not possible",
+      "minWidth": 80,
+      "minHeight": 32
+    }
+  },
+
+  "clearSpace": {
+    "unit": "x-height",
+    "multiplier": 1.5,
+    "description": "Minimum clear space = 1.5× the height of the 'e' in e.on",
+    "enforced": true
+  },
+
+  "sizing": {
+    "minWidth": 80,
+    "maxWidthPercent": 15,
+    "maxHeightPercent": 8,
+    "aspectRatioLocked": true,
+    "ratio": "2.5:1"
+  },
+
+  "placement": {
+    "allowed": [
+      "top-left",
+      "top-right",
+      "bottom-left",
+      "bottom-right"
+    ],
+    "preferred": "top-left",
+    "forbidden": [
+      "center (except for special brand moments)",
+      "overlapping content",
+      "rotated",
+      "distorted"
+    ],
+    "margin": {
+      "min": 24,
+      "recommended": 40
+    }
+  },
+
+  "cobranding": {
+    "allowed": true,
+    "rules": [
+      "E.ON logo always on the left",
+      "Partner logo maximum same height as E.ON logo",
+      "Minimum separation: 2× E.ON logo width",
+      "Both logos must have same clear space rules"
+    ],
+    "separator": {
+      "type": "vertical-line",
+      "color": "warmGray200",
+      "height": "80% of logo height",
+      "thickness": 1
+    }
+  },
+
+  "rules": {
+    "forbidden": [
+      "Changing logo colors",
+      "Adding effects (shadows, gradients, glows)",
+      "Stretching or distorting",
+      "Rotating",
+      "Placing on busy backgrounds without proper contrast",
+      "Recreating or modifying the logo",
+      "Using outdated logo versions",
+      "Animating the logo (except approved animations)"
+    ],
+    "required": [
+      "Always use official logo files",
+      "Maintain clear space",
+      "Ensure sufficient contrast",
+      "Use appropriate color variant for background"
+    ]
+  },
+
+  "validation": {
+    "onViolation": "error",
+    "checks": [
+      {
+        "name": "minSize",
+        "message": "Logo width {width}px is below minimum {min}px"
+      },
+      {
+        "name": "clearSpace",
+        "message": "Logo clear space violated. Required: {required}px, Actual: {actual}px"
+      },
+      {
+        "name": "colorMatch",
+        "message": "Logo variant '{variant}' not suitable for background '{background}'"
+      },
+      {
+        "name": "aspectRatio",
+        "message": "Logo aspect ratio has been modified. This is forbidden."
+      }
+    ]
+  }
+}

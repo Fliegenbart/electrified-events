@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>E.ON eXPEDITION 2026 – Präsentation</title>
+  <style>
+    @font-face {
+      font-family: 'EON Brix Sans';
+      src: url('../../assets/fonts/EONBrixSans-Regular.woff2') format('woff2');
+      font-weight: 400;
+    }
+    @font-face {
+      font-family: 'EON Brix Sans';
+      src: url('../../assets/fonts/EONBrixSans-Bold.woff2') format('woff2');
+      font-weight: 700;
+    }
+    @font-face {
+      font-family: 'EON Head';
+      src: url('../../assets/fonts/EONScreen-Head.woff2') format('woff2');
+      font-style: normal;
+      font-weight: 400;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #1a1a1a;
+      font-family: 'EON Brix Sans', Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .slides-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 40px;
+      padding: 40px;
+    }
+
+    .slide {
+      width: 1920px;
+      height: 1080px;
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    }
+
+    /* Slide number indicator */
+    .slide::after {
+      content: attr(data-slide);
+      position: absolute;
+      bottom: 20px;
+      right: 40px;
+      font-family: 'EON Brix Sans', Arial, sans-serif;
+      font-size: 14px;
+      color: rgba(255,255,255,0.3);
+    }
+
+    /* E.ON Logo - consistent position */
+    .eon-logo {
+      position: absolute;
+      top: 48px;
+      right: 64px;
+      width: 120px;
+      z-index: 10;
+    }
+
+    .eon-logo svg {
+      width: 100%;
+      height: auto;
+    }
+
+    /* ==================== SLIDE TYPE: TITLE ==================== */
+    .slide-title {
+      background: #000000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .slide-title .expedition-logo {
+      width: 600px;
+      margin-bottom: 48px;
+    }
+
+    .slide-title .expedition-logo img {
+      width: 100%;
+      height: auto;
+    }
+
+    .slide-title .event-info {
+      text-align: center;
+    }
+
+    .slide-title .date-venue {
+      font-size: 32px;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+    }
+
+    .slide-title .separator {
+      width: 2px;
+      height: 28px;
+      background: rgba(255,255,255,0.4);
+    }
+
+    .slide-title .tagline {
+      font-family: 'EON Head', Georgia, serif;
+      font-size: 42px;
+      font-style: normal;
+      color: rgba(255,255,255,0.85);
+      line-height: 1.2;
+    }
+
+    /* Red accent line at bottom */
+    .accent-line {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: linear-gradient(135deg, #EA1B0A 0%, #B81702 50%, #8B0A4A 100%);
+    }
+
+    /* ==================== SLIDE TYPE: STATEMENT ==================== */
+    .slide-statement {
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 120px;
+    }
+
+    .slide-statement .statement-text {
+      font-family: 'EON Head', Georgia, serif;
+      font-size: 80px;
+      font-style: normal;
+      color: #000000;
+      text-align: center;
+      line-height: 1.15;
+      max-width: 1500px;
+    }
+
+    /* Größerer Text für wenige Wörter */
+    .slide-statement .statement-text.large {
+      font-size: 96px;
+    }
+
+    .slide-statement .statement-text.mega {
+      font-size: 120px;
+      line-height: 1.1;
+    }
+
+    /* Betonung einzelner Wörter */
+    .slide-statement .statement-text em {
+      color: #EA1B0A;
+      font-style: normal;
+    }
+
+    .slide-statement .statement-text .big {
+      font-size: 1.3em;
+      display: inline;
+    }
+
+    .slide-statement .eon-logo path {
+      fill: #EA1B0A;
+    }
+
+    .slide-statement .accent-line {
+      background: linear-gradient(135deg, #EA1B0A 0%, #B81702 100%);
+    }
+
+    /* ==================== SLIDE TYPE: STATEMENT DARK ==================== */
+    .slide-statement-dark {
+      background: #000000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 120px;
+    }
+
+    .slide-statement-dark .statement-text {
+      font-family: 'EON Head', Georgia, serif;
+      font-size: 80px;
+      font-style: normal;
+      color: #FFFFFF;
+      text-align: center;
+      line-height: 1.15;
+      max-width: 1500px;
+    }
+
+    .slide-statement-dark .statement-text.large {
+      font-size: 96px;
+    }
+
+    .slide-statement-dark .statement-text.mega {
+      font-size: 120px;
+      line-height: 1.1;
+    }
+
+    .slide-statement-dark .statement-text em {
+      color: #EA1B0A;
+      font-style: normal;
+    }
+
+    .slide-statement-dark .statement-text .big {
+      font-size: 1.3em;
+      display: inline;
+    }
+
+    /* ==================== SLIDE TYPE: SPEAKER ==================== */
+    .slide-speaker {
+      background: linear-gradient(135deg, #EA1B0A 0%, #B81702 50%, #8B0A4A 100%);
+      display: flex;
+      padding: 0;
+    }
+
+    .slide-speaker .content-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 100px 80px 100px 120px;
+    }
+
+    .slide-speaker .speaker-title {
+      font-family: 'EON Head', Georgia, serif;
+      font-size: 72px;
+      font-style: normal;
+      color: #FFFFFF;
+      line-height: 1.1;
+      margin-bottom: 48px;
+      max-width: 900px;
+    }
+
+    .slide-speaker .speaker-name {
+      font-size: 28px;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 8px;
+    }
+
+    .slide-speaker .speaker-role {
+      font-size: 20px;
+      color: rgba(255,255,255,0.8);
+    }
+
+    .slide-speaker .photo-area {
+      width: 500px;
+      background: rgba(0,0,0,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .slide-speaker .photo-placeholder {
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.1);
+      border: 3px solid rgba(255,255,255,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      color: rgba(255,255,255,0.5);
+    }
+
+    /* ==================== SLIDE TYPE: 4-POINTS ==================== */
+    .slide-points {
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      padding: 100px 120px;
+    }
+
+    .slide-points .points-header {
+      font-family: 'EON Head', Georgia, serif;
+      font-size: 64px;
+      font-style: normal;
+      color: #000000;
+      margin-bottom: 60px;
+      line-height: 1.1;
+    }
+
+    .slide-points .points-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px 80px;
+      flex: 1;
+    }
+
+    .slide-points .point {
+      display: flex;
+      align-items: flex-start;
+      gap: 24px;
+    }
+
+    .slide-points .point-number {
+      width: 56px;
+      height: 56px;
+      background: linear-gradient(135deg, #EA1B0A 0%, #B81702 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 700;
+      color: #FFFFFF;
+      flex-shrink: 0;
+    }
+
+    .slide-points .point-content {
+      padding-top: 8px;
+    }
+
+    .slide-points .point-title {
+      font-size: 28px;
+      font-weight: 700;
+      color: #000000;
+      margin-bottom: 8px;
+    }
+
+    .slide-points .point-desc {
+      font-size: 20px;
+      color: #737373;
+      line-height: 1.5;
+    }
+
+    .slide-points .eon-logo path {
+      fill: #EA1B0A;
+    }
+
+    /* ==================== SLIDE TYPE: STATION ==================== */
+    .slide-station {
+      background: #000000;
+      display: flex;
+      padding: 100px 120px;
+    }
+
+    .slide-station .station-number {
+      font-size: 200px;
+      font-weight: 700;
+      color: rgba(234, 27, 10, 0.15);
+      line-height: 1;
+      margin-right: 60px;
+    }
+
+    .slide-station .station-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .slide-station .station-label {
+      font-size: 16px;
+      font-weight: 700;
+      color: #EA1B0A;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 16px;
+    }
+
+    .slide-station .station-title {
+      font-family: 'EON Head', Georgia, serif;
+      font-size: 72px;
+      font-style: normal;
+      color: #FFFFFF;
+      line-height: 1.1;
+      margin-bottom: 24px;
+      max-width: 1000px;
+    }
+
+    .slide-station .station-subtitle {
+      font-size: 24px;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 40px;
+    }
+
+    .slide-station .station-desc {
+      font-size: 20px;
+      color: rgba(255,255,255,0.8);
+      line-height: 1.6;
+      max-width: 800px;
+    }
+
+    /* ==================== SLIDE TYPE: AGENDA ==================== */
+    .slide-agenda {
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      padding: 80px 120px;
+    }
+
+    .slide-agenda .agenda-header {
+      font-family: 'EON Head', Georgia, serif;
+      font-size: 64px;
+      font-style: normal;
+      color: #000000;
+      margin-bottom: 56px;
+      line-height: 1.1;
+    }
+
+    .slide-agenda .agenda-timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      flex: 1;
+    }
+
+    .slide-agenda .agenda-item {
+      display: flex;
+      align-items: center;
+      padding: 20px 0;
+      border-bottom: 1px solid #E8E8E8;
+    }
+
+    .slide-agenda .agenda-item:last-child {
+      border-bottom: none;
+    }
+
+    .slide-agenda .agenda-time {
+      width: 140px;
+      font-size: 24px;
+      font-weight: 700;
+      color: #EA1B0A;
+      flex-shrink: 0;
+    }
+
+    .slide-agenda .agenda-title {
+      font-size: 24px;
+      color: #000000;
+      flex: 1;
+    }
+
+    .slide-agenda .agenda-item.highlight {
+      background: #F5F5F5;
+      margin: 0 -40px;
+      padding: 20px 40px;
+      border-left: 4px solid #EA1B0A;
+    }
+
+    .slide-agenda .eon-logo path {
+      fill: #EA1B0A;
+    }
+
+    /* ==================== SLIDE TYPE: CHAPTER ==================== */
+    .slide-chapter {
+      background: linear-gradient(135deg, #EA1B0A 0%, #B81702 50%, #8B0A4A 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .slide-chapter .chapter-label {
+      font-size: 18px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.6);
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      margin-bottom: 24px;
+    }
+
+    .slide-chapter .chapter-title {
+      font-family: 'EON Head', Georgia, serif;
+      font-size: 96px;
+      font-style: normal;
+      color: #FFFFFF;
+      line-height: 1.1;
+      max-width: 1400px;
+    }
+
+    .slide-chapter .chapter-time {
+      font-size: 28px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.8);
+      margin-top: 40px;
+    }
+
+    /* ==================== SLIDE TYPE: PROGRESS ==================== */
+    .slide-progress {
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      padding: 80px 120px;
+    }
+
+    .slide-progress .progress-header {
+      font-family: 'EON Head', Georgia, serif;
+      font-size: 48px;
+      font-style: normal;
+      color: #000000;
+      margin-bottom: 60px;
+    }
+
+    .slide-progress .progress-timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      flex: 1;
+    }
+
+    .slide-progress .progress-item {
+      display: flex;
+      align-items: center;
+      padding: 24px 0;
+      border-bottom: 1px solid #E8E8E8;
+      opacity: 0.4;
+    }
+
+    .slide-progress .progress-item:last-child {
+      border-bottom: none;
+    }
+
+    .slide-progress .progress-item.done {
+      opacity: 0.3;
+    }
+
+    .slide-progress .progress-item.done .progress-time::after {
+      content: '✓';
+      margin-left: 8px;
+      color: #4CAF50;
+    }
+
+    .slide-progress .progress-item.active {
+      opacity: 1;
+      background: linear-gradient(90deg, rgba(234,27,10,0.1) 0%, transparent 100%);
+      margin: 0 -40px;
+      padding: 24px 40px;
+      border-left: 6px solid #EA1B0A;
+    }
+
+    .slide-progress .progress-time {
+      width: 180px;
+      font-size: 24px;
+      font-weight: 700;
+      color: #EA1B0A;
+      flex-shrink: 0;
+    }
+
+    .slide-progress .progress-title {
+      font-size: 28px;
+      font-weight: 700;
+      color: #000000;
+      flex: 1;
+    }
+
+    .slide-progress .progress-item.active .progress-title {
+      font-size: 32px;
+    }
+
+    .slide-progress .eon-logo path {
+      fill: #EA1B0A;
+    }
+
+    /* ==================== SLIDE TYPE: WORKSHOP ==================== */
+    .slide-workshop {
+      background: #000000;
+      display: flex;
+      padding: 100px 120px;
+    }
+
+    .slide-workshop .workshop-id {
+      font-size: 120px;
+      font-weight: 700;
+      color: rgba(234, 27, 10, 0.2);
+      line-height: 1;
+      margin-right: 60px;
+      min-width: 180px;
+    }
+
+    .slide-workshop .workshop-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      flex: 1;
+    }
+
+    .slide-workshop .workshop-time {
+      font-size: 18px;
+      font-weight: 700;
+      color: #EA1B0A;
+      margin-bottom: 16px;
+    }
+
+    .slide-workshop .workshop-title {
+      font-family: 'EON Head', Georgia, serif;
+      font-size: 56px;
+      font-style: normal;
+      color: #FFFFFF;
+      line-height: 1.15;
+      margin-bottom: 16px;
+      max-width: 900px;
+    }
+
+    .slide-workshop .workshop-subtitle {
+      font-size: 24px;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 32px;
+    }
+
+    .slide-workshop .workshop-partners {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .slide-workshop .partner-tag {
+      background: rgba(255,255,255,0.1);
+      padding: 8px 20px;
+      border-radius: 20px;
+      font-size: 16px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.8);
+    }
+  </style>
+</head>
+<body>
+  <div class="slides-container">
+
+    <!-- SLIDE 1: Title -->
+    <div class="slide slide-title" data-slide="01">
+      <div class="eon-logo">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 103 30"><path fill="#FFFFFF" d="M102.303 11.1c0 3.431-4.078 15.178-4.747 16.94-.44 1.159-1.283 1.323-2.374 1.323-1.976 0-3.466-.471-4.193-1.053a.66.66 0 0 1-.21-.754c.742-2.215 3.562-10.192 3.562-11.916 0-.943-.28-1.652-1.22-1.652-5.707 0-16.19 12.184-18.137 14.362-.637.712-1.57.862-2.66.862-1.35 0-2.787-.716-2.924-.787-.427-.22-.447-.465-.32-.98l.358-1.457c.655-2.668 4.052-12.539 6.407-17.888.1-.226.198-.414.71-.494.237-.037 1.016-.219 2.101-.219.796 0 2.343.057 3.118.473 0 0 .006-.012.006 1.29 0 .563.062 2.475 1.86 2.475 3.035 0 8.544-5.213 13.415-5.213 4.283 0 5.248 2.645 5.248 4.689m-60.595 4.313c0 .712-.83 2.672-.946 2.962-.746 1.84-2.7 2.138-4.076 2.138-2.064 0-2.773-.742-2.773-1.913 0-.905.762-2.47.862-2.7.93-2.13 2.593-2.362 4.234-2.362 1.392 0 2.699.58 2.699 1.875m-17.65-4.5c0-1.357-.064-3.3-1.124-3.3-3.45 0-9.51 5.28-10.118 5.887-.45.45-.114.412.487.412h7.757c2.748 0 2.998-.462 2.998-3m8.281.712c0 6.647-4.086 8.025-8.619 8.025h-3.184c-3.184 0-9.594-.188-9.594-.188-.514-.01-.9-.112-.9.188 0 2.168 2.451 5.438 6.184 5.438 2.94 0 4.834-1.838 5.246-2.273 0 0 3.378-.39 5.546-.39 2.105 0 5.209.337 5.209 1.537 0 2.342-7.6 6.038-13.977 6.038C8.648 30 0 24.78 0 18.488 0 7.943 20.337 0 26.269 0c5.342 0 6.07 8.514 6.07 11.625m25.482-.225c-.723 0-1.798.113-2.286.787-1.826 2.53-3.035 8.854-3.035 10.613 0 1.201.834 1.125 1.948 1.125.649 0 1.695.016 2.286-.6 1.604-1.671 2.988-9.247 2.988-10.615 0-.973-.07-1.31-1.9-1.31m12.066-.338c0 2.888-2.849 9.227-3.764 10.988-3.827 7.362-8.939 7.313-14.71 7.313-2.82 0-9.106.032-9.106-5.25 0-2.363 2.057-6.694 3.747-10.8.719-1.746 3.78-7.613 14.203-7.613 4.299 0 9.63.675 9.63 5.362"/></svg>
+      </div>
+      <div class="expedition-logo">
+        <img src="expedition-logo-gradient-x.png" alt="eXPEDITION 2026">
+      </div>
+      <div class="event-info">
+        <div class="date-venue">
+          <span>22. April 2026</span>
+          <div class="separator"></div>
+          <span>E.ON TestingLab, Essen</span>
+        </div>
+        <div class="tagline">Erleben Sie die Zukunft der Energie & Mobilität</div>
+      </div>
+      <div class="accent-line"></div>
+    </div>
+
+    <!-- SLIDE 2: Statement (Christoph Ebert Keynote) - wenige Wörter = große Schrift -->
+    <div class="slide slide-statement" data-slide="02">
+      <div class="eon-logo">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 103 30"><path fill="#EA1B0A" d="M102.303 11.1c0 3.431-4.078 15.178-4.747 16.94-.44 1.159-1.283 1.323-2.374 1.323-1.976 0-3.466-.471-4.193-1.053a.66.66 0 0 1-.21-.754c.742-2.215 3.562-10.192 3.562-11.916 0-.943-.28-1.652-1.22-1.652-5.707 0-16.19 12.184-18.137 14.362-.637.712-1.57.862-2.66.862-1.35 0-2.787-.716-2.924-.787-.427-.22-.447-.465-.32-.98l.358-1.457c.655-2.668 4.052-12.539 6.407-17.888.1-.226.198-.414.71-.494.237-.037 1.016-.219 2.101-.219.796 0 2.343.057 3.118.473 0 0 .006-.012.006 1.29 0 .563.062 2.475 1.86 2.475 3.035 0 8.544-5.213 13.415-5.213 4.283 0 5.248 2.645 5.248 4.689m-60.595 4.313c0 .712-.83 2.672-.946 2.962-.746 1.84-2.7 2.138-4.076 2.138-2.064 0-2.773-.742-2.773-1.913 0-.905.762-2.47.862-2.7.93-2.13 2.593-2.362 4.234-2.362 1.392 0 2.699.58 2.699 1.875m-17.65-4.5c0-1.357-.064-3.3-1.124-3.3-3.45 0-9.51 5.28-10.118 5.887-.45.45-.114.412.487.412h7.757c2.748 0 2.998-.462 2.998-3m8.281.712c0 6.647-4.086 8.025-8.619 8.025h-3.184c-3.184 0-9.594-.188-9.594-.188-.514-.01-.9-.112-.9.188 0 2.168 2.451 5.438 6.184 5.438 2.94 0 4.834-1.838 5.246-2.273 0 0 3.378-.39 5.546-.39 2.105 0 5.209.337 5.209 1.537 0 2.342-7.6 6.038-13.977 6.038C8.648 30 0 24.78 0 18.488 0 7.943 20.337 0 26.269 0c5.342 0 6.07 8.514 6.07 11.625m25.482-.225c-.723 0-1.798.113-2.286.787-1.826 2.53-3.035 8.854-3.035 10.613 0 1.201.834 1.125 1.948 1.125.649 0 1.695.016 2.286-.6 1.604-1.671 2.988-9.247 2.988-10.615 0-.973-.07-1.31-1.9-1.31m12.066-.338c0 2.888-2.849 9.227-3.764 10.988-3.827 7.362-8.939 7.313-14.71 7.313-2.82 0-9.106.032-9.106-5.25 0-2.363 2.057-6.694 3.747-10.8.719-1.746 3.78-7.613 14.203-7.613 4.299 0 9.63.675 9.63 5.362"/></svg>
+      </div>
+      <div class="statement-text large">
+        Wirtschaftlichkeit entsteht<br><em>nicht</em> an der Ladesäule.
+      </div>
+      <div class="accent-line"></div>
+    </div>
+
+    <!-- SLIDE 3: Statement Dark - nur 3 Wörter = mega groß -->
+    <div class="slide slide-statement-dark" data-slide="03">
+      <div class="eon-logo">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 103 30"><path fill="#FFFFFF" d="M102.303 11.1c0 3.431-4.078 15.178-4.747 16.94-.44 1.159-1.283 1.323-2.374 1.323-1.976 0-3.466-.471-4.193-1.053a.66.66 0 0 1-.21-.754c.742-2.215 3.562-10.192 3.562-11.916 0-.943-.28-1.652-1.22-1.652-5.707 0-16.19 12.184-18.137 14.362-.637.712-1.57.862-2.66.862-1.35 0-2.787-.716-2.924-.787-.427-.22-.447-.465-.32-.98l.358-1.457c.655-2.668 4.052-12.539 6.407-17.888.1-.226.198-.414.71-.494.237-.037 1.016-.219 2.101-.219.796 0 2.343.057 3.118.473 0 0 .006-.012.006 1.29 0 .563.062 2.475 1.86 2.475 3.035 0 8.544-5.213 13.415-5.213 4.283 0 5.248 2.645 5.248 4.689m-60.595 4.313c0 .712-.83 2.672-.946 2.962-.746 1.84-2.7 2.138-4.076 2.138-2.064 0-2.773-.742-2.773-1.913 0-.905.762-2.47.862-2.7.93-2.13 2.593-2.362 4.234-2.362 1.392 0 2.699.58 2.699 1.875m-17.65-4.5c0-1.357-.064-3.3-1.124-3.3-3.45 0-9.51 5.28-10.118 5.887-.45.45-.114.412.487.412h7.757c2.748 0 2.998-.462 2.998-3m8.281.712c0 6.647-4.086 8.025-8.619 8.025h-3.184c-3.184 0-9.594-.188-9.594-.188-.514-.01-.9-.112-.9.188 0 2.168 2.451 5.438 6.184 5.438 2.94 0 4.834-1.838 5.246-2.273 0 0 3.378-.39 5.546-.39 2.105 0 5.209.337 5.209 1.537 0 2.342-7.6 6.038-13.977 6.038C8.648 30 0 24.78 0 18.488 0 7.943 20.337 0 26.269 0c5.342 0 6.07 8.514 6.07 11.625m25.482-.225c-.723 0-1.798.113-2.286.787-1.826 2.53-3.035 8.854-3.035 10.613 0 1.201.834 1.125 1.948 1.125.649 0 1.695.016 2.286-.6 1.604-1.671 2.988-9.247 2.988-10.615 0-.973-.07-1.31-1.9-1.31m12.066-.338c0 2.888-2.849 9.227-3.764 10.988-3.827 7.362-8.939 7.313-14.71 7.313-2.82 0-9.106.032-9.106-5.25 0-2.363 2.057-6.694 3.747-10.8.719-1.746 3.78-7.613 14.203-7.613 4.299 0 9.63.675 9.63 5.362"/></svg>
+      </div>
+      <div class="statement-text mega">
+        Im <em>Energiesystem</em>.
+      </div>
+      <div class="accent-line"></div>
+    </div>
+
+    <!-- SLIDE 4: 4-Points -->
+    <div class="slide slide-points" data-slide="04">
+      <div class="eon-logo">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 103 30"><path fill="#EA1B0A" d="M102.303 11.1c0 3.431-4.078 15.178-4.747 16.94-.44 1.159-1.283 1.323-2.374 1.323-1.976 0-3.466-.471-4.193-1.053a.66.66 0 0 1-.21-.754c.742-2.215 3.562-10.192 3.562-11.916 0-.943-.28-1.652-1.22-1.652-5.707 0-16.19 12.184-18.137 14.362-.637.712-1.57.862-2.66.862-1.35 0-2.787-.716-2.924-.787-.427-.22-.447-.465-.32-.98l.358-1.457c.655-2.668 4.052-12.539 6.407-17.888.1-.226.198-.414.71-.494.237-.037 1.016-.219 2.101-.219.796 0 2.343.057 3.118.473 0 0 .006-.012.006 1.29 0 .563.062 2.475 1.86 2.475 3.035 0 8.544-5.213 13.415-5.213 4.283 0 5.248 2.645 5.248 4.689m-60.595 4.313c0 .712-.83 2.672-.946 2.962-.746 1.84-2.7 2.138-4.076 2.138-2.064 0-2.773-.742-2.773-1.913 0-.905.762-2.47.862-2.7.93-2.13 2.593-2.362 4.234-2.362 1.392 0 2.699.58 2.699 1.875m-17.65-4.5c0-1.357-.064-3.3-1.124-3.3-3.45 0-9.51 5.28-10.118 5.887-.45.45-.114.412.487.412h7.757c2.748 0 2.998-.462 2.998-3m8.281.712c0 6.647-4.086 8.025-8.619 8.025h-3.184c-3.184 0-9.594-.188-9.594-.188-.514-.01-.9-.112-.9.188 0 2.168 2.451 5.438 6.184 5.438 2.94 0 4.834-1.838 5.246-2.273 0 0 3.378-.39 5.546-.39 2.105 0 5.209.337 5.209 1.537 0 2.342-7.6 6.038-13.977 6.038C8.648 30 0 24.78 0 18.488 0 7.943 20.337 0 26.269 0c5.342 0 6.07 8.514 6.07 11.625m25.482-.225c-.723 0-1.798.113-2.286.787-1.826 2.53-3.035 8.854-3.035 10.613 0 1.201.834 1.125 1.948 1.125.649 0 1.695.016 2.286-.6 1.604-1.671 2.988-9.247 2.988-10.615 0-.973-.07-1.31-1.9-1.31m12.066-.338c0 2.888-2.849 9.227-3.764 10.988-3.827 7.362-8.939 7.313-14.71 7.313-2.82 0-9.106.032-9.106-5.25 0-2.363 2.057-6.694 3.747-10.8.719-1.746 3.78-7.613 14.203-7.613 4.299 0 9.63.675 9.63 5.362"/></svg>
+      </div>
+      <div class="points-header">Was über den Erfolg entscheidet</div>
+      <div class="points-grid">
+        <div class="point">
+          <div class="point-number">1</div>
+          <div class="point-content">
+            <div class="point-title">Energie</div>
+            <div class="point-desc">Grüner Strom, dynamische Tarife, intelligente Beschaffung</div>
+          </div>
+        </div>
+        <div class="point">
+          <div class="point-number">2</div>
+          <div class="point-content">
+            <div class="point-title">Tarife</div>
+            <div class="point-desc">Optimierte Energiekosten durch Smart Energy Tariffs</div>
+          </div>
+        </div>
+        <div class="point">
+          <div class="point-number">3</div>
+          <div class="point-content">
+            <div class="point-title">Lasten</div>
+            <div class="point-desc">Intelligentes Lastmanagement und Netzintegration</div>
+          </div>
+        </div>
+        <div class="point">
+          <div class="point-number">4</div>
+          <div class="point-content">
+            <div class="point-title">Skalierung</div>
+            <div class="point-desc">Vom Einzelstandort zum unternehmensweiten System</div>
+          </div>
+        </div>
+      </div>
+      <div class="accent-line"></div>
+    </div>
+
+    <!-- SLIDE 5: Speaker (Keynote) -->
+    <div class="slide slide-speaker" data-slide="05">
+      <div class="eon-logo">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 103 30"><path fill="#FFFFFF" d="M102.303 11.1c0 3.431-4.078 15.178-4.747 16.94-.44 1.159-1.283 1.323-2.374 1.323-1.976 0-3.466-.471-4.193-1.053a.66.66 0 0 1-.21-.754c.742-2.215 3.562-10.192 3.562-11.916 0-.943-.28-1.652-1.22-1.652-5.707 0-16.19 12.184-18.137 14.362-.637.712-1.57.862-2.66.862-1.35 0-2.787-.716-2.924-.787-.427-.22-.447-.465-.32-.98l.358-1.457c.655-2.668 4.052-12.539 6.407-17.888.1-.226.198-.414.71-.494.237-.037 1.016-.219 2.101-.219.796 0 2.343.057 3.118.473 0 0 .006-.012.006 1.29 0 .563.062 2.475 1.86 2.475 3.035 0 8.544-5.213 13.415-5.213 4.283 0 5.248 2.645 5.248 4.689m-60.595 4.313c0 .712-.83 2.672-.946 2.962-.746 1.84-2.7 2.138-4.076 2.138-2.064 0-2.773-.742-2.773-1.913 0-.905.762-2.47.862-2.7.93-2.13 2.593-2.362 4.234-2.362 1.392 0 2.699.58 2.699 1.875m-17.65-4.5c0-1.357-.064-3.3-1.124-3.3-3.45 0-9.51 5.28-10.118 5.887-.45.45-.114.412.487.412h7.757c2.748 0 2.998-.462 2.998-3m8.281.712c0 6.647-4.086 8.025-8.619 8.025h-3.184c-3.184 0-9.594-.188-9.594-.188-.514-.01-.9-.112-.9.188 0 2.168 2.451 5.438 6.184 5.438 2.94 0 4.834-1.838 5.246-2.273 0 0 3.378-.39 5.546-.39 2.105 0 5.209.337 5.209 1.537 0 2.342-7.6 6.038-13.977 6.038C8.648 30 0 24.78 0 18.488 0 7.943 20.337 0 26.269 0c5.342 0 6.07 8.514 6.07 11.625m25.482-.225c-.723 0-1.798.113-2.286.787-1.826 2.53-3.035 8.854-3.035 10.613 0 1.201.834 1.125 1.948 1.125.649 0 1.695.016 2.286-.6 1.604-1.671 2.988-9.247 2.988-10.615 0-.973-.07-1.31-1.9-1.31m12.066-.338c0 2.888-2.849 9.227-3.764 10.988-3.827 7.362-8.939 7.313-14.71 7.313-2.82 0-9.106.032-9.106-5.25 0-2.363 2.057-6.694 3.747-10.8.719-1.746 3.78-7.613 14.203-7.613 4.299 0 9.63.675 9.63 5.362"/></svg>
+      </div>
+      <div class="content-area">
+        <div class="speaker-title">Die Energiezukunft beginnt jetzt!</div>
+        <div class="speaker-name">Christoph Ebert</div>
+        <div class="speaker-role">Head of E.ON Drive DACH</div>
+      </div>
+      <div class="photo-area">
+        <div class="photo-placeholder">Foto</div>
+      </div>
+    </div>
+
+    <!-- SLIDE 6: Station -->
+    <div class="slide slide-station" data-slide="06">
+      <div class="eon-logo">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 103 30"><path fill="#FFFFFF" d="M102.303 11.1c0 3.431-4.078 15.178-4.747 16.94-.44 1.159-1.283 1.323-2.374 1.323-1.976 0-3.466-.471-4.193-1.053a.66.66 0 0 1-.21-.754c.742-2.215 3.562-10.192 3.562-11.916 0-.943-.28-1.652-1.22-1.652-5.707 0-16.19 12.184-18.137 14.362-.637.712-1.57.862-2.66.862-1.35 0-2.787-.716-2.924-.787-.427-.22-.447-.465-.32-.98l.358-1.457c.655-2.668 4.052-12.539 6.407-17.888.1-.226.198-.414.71-.494.237-.037 1.016-.219 2.101-.219.796 0 2.343.057 3.118.473 0 0 .006-.012.006 1.29 0 .563.062 2.475 1.86 2.475 3.035 0 8.544-5.213 13.415-5.213 4.283 0 5.248 2.645 5.248 4.689m-60.595 4.313c0 .712-.83 2.672-.946 2.962-.746 1.84-2.7 2.138-4.076 2.138-2.064 0-2.773-.742-2.773-1.913 0-.905.762-2.47.862-2.7.93-2.13 2.593-2.362 4.234-2.362 1.392 0 2.699.58 2.699 1.875m-17.65-4.5c0-1.357-.064-3.3-1.124-3.3-3.45 0-9.51 5.28-10.118 5.887-.45.45-.114.412.487.412h7.757c2.748 0 2.998-.462 2.998-3m8.281.712c0 6.647-4.086 8.025-8.619 8.025h-3.184c-3.184 0-9.594-.188-9.594-.188-.514-.01-.9-.112-.9.188 0 2.168 2.451 5.438 6.184 5.438 2.94 0 4.834-1.838 5.246-2.273 0 0 3.378-.39 5.546-.39 2.105 0 5.209.337 5.209 1.537 0 2.342-7.6 6.038-13.977 6.038C8.648 30 0 24.78 0 18.488 0 7.943 20.337 0 26.269 0c5.342 0 6.07 8.514 6.07 11.625m25.482-.225c-.723 0-1.798.113-2.286.787-1.826 2.53-3.035 8.854-3.035 10.613 0 1.201.834 1.125 1.948 1.125.649 0 1.695.016 2.286-.6 1.604-1.671 2.988-9.247 2.988-10.615 0-.973-.07-1.31-1.9-1.31m12.066-.338c0 2.888-2.849 9.227-3.764 10.988-3.827 7.362-8.939 7.313-14.71 7.313-2.82 0-9.106.032-9.106-5.25 0-2.363 2.057-6.694 3.747-10.8.719-1.746 3.78-7.613 14.203-7.613 4.299 0 9.63.675 9.63 5.362"/></svg>
+      </div>
+      <div class="station-number">S1</div>
+      <div class="station-content">
+        <div class="station-label">Station 1</div>
+        <div class="station-title">Wirtschaftlichkeit beginnt bei Energie</div>
+        <div class="station-subtitle">Green Electricity & Smart Energy Tariffs</div>
+        <div class="station-desc">Energie entscheidet über die Wirtschaftlichkeit von Ladeinfrastruktur – nicht die Hardware. In dieser Station zeigen wir, wie Unternehmen mit grünem Strom, dynamischen Tarifen und intelligenter Steuerung ihre Total Cost of Ownership deutlich senken.</div>
+      </div>
+      <div class="accent-line"></div>
+    </div>
+
+    <!-- SLIDE 7: Agenda -->
+    <div class="slide slide-agenda" data-slide="07">
+      <div class="eon-logo">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 103 30"><path fill="#EA1B0A" d="M102.303 11.1c0 3.431-4.078 15.178-4.747 16.94-.44 1.159-1.283 1.323-2.374 1.323-1.976 0-3.466-.471-4.193-1.053a.66.66 0 0 1-.21-.754c.742-2.215 3.562-10.192 3.562-11.916 0-.943-.28-1.652-1.22-1.652-5.707 0-16.19 12.184-18.137 14.362-.637.712-1.57.862-2.66.862-1.35 0-2.787-.716-2.924-.787-.427-.22-.447-.465-.32-.98l.358-1.457c.655-2.668 4.052-12.539 6.407-17.888.1-.226.198-.414.71-.494.237-.037 1.016-.219 2.101-.219.796 0 2.343.057 3.118.473 0 0 .006-.012.006 1.29 0 .563.062 2.475 1.86 2.475 3.035 0 8.544-5.213 13.415-5.213 4.283 0 5.248 2.645 5.248 4.689m-60.595 4.313c0 .712-.83 2.672-.946 2.962-.746 1.84-2.7 2.138-4.076 2.138-2.064 0-2.773-.742-2.773-1.913 0-.905.762-2.47.862-2.7.93-2.13 2.593-2.362 4.234-2.362 1.392 0 2.699.58 2.699 1.875m-17.65-4.5c0-1.357-.064-3.3-1.124-3.3-3.45 0-9.51 5.28-10.118 5.887-.45.45-.114.412.487.412h7.757c2.748 0 2.998-.462 2.998-3m8.281.712c0 6.647-4.086 8.025-8.619 8.025h-3.184c-3.184 0-9.594-.188-9.594-.188-.514-.01-.9-.112-.9.188 0 2.168 2.451 5.438 6.184 5.438 2.94 0 4.834-1.838 5.246-2.273 0 0 3.378-.39 5.546-.39 2.105 0 5.209.337 5.209 1.537 0 2.342-7.6 6.038-13.977 6.038C8.648 30 0 24.78 0 18.488 0 7.943 20.337 0 26.269 0c5.342 0 6.07 8.514 6.07 11.625m25.482-.225c-.723 0-1.798.113-2.286.787-1.826 2.53-3.035 8.854-3.035 10.613 0 1.201.834 1.125 1.948 1.125.649 0 1.695.016 2.286-.6 1.604-1.671 2.988-9.247 2.988-10.615 0-.973-.07-1.31-1.9-1.31m12.066-.338c0 2.888-2.849 9.227-3.764 10.988-3.827 7.362-8.939 7.313-14.71 7.313-2.82 0-9.106.032-9.106-5.25 0-2.363 2.057-6.694 3.747-10.8.719-1.746 3.78-7.613 14.203-7.613 4.299 0 9.63.675 9.63 5.362"/></svg>
+      </div>
+      <div class="agenda-header">Ihr Programm heute</div>
+      <div class="agenda-timeline">
+        <div class="agenda-item">
+          <div class="agenda-time">12:30</div>
+          <div class="agenda-title">Einlass & Registrierung</div>
+        </div>
+        <div class="agenda-item">
+          <div class="agenda-time">13:00</div>
+          <div class="agenda-title">Bühnenprogramm & Keynotes</div>
+        </div>
+        <div class="agenda-item highlight">
+          <div class="agenda-time">14:00–17:50</div>
+          <div class="agenda-title">eXPEDITION Touren & Workshops</div>
+        </div>
+        <div class="agenda-item">
+          <div class="agenda-time">18:00</div>
+          <div class="agenda-title">Networking Dinner</div>
+        </div>
+        <div class="agenda-item">
+          <div class="agenda-time">21:00</div>
+          <div class="agenda-title">Ende</div>
+        </div>
+      </div>
+      <div class="accent-line"></div>
+    </div>
+
+  </div>
+</body>
+</html>

@@ -1,0 +1,27 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Node
+node_modules/
+
+# Generated PDFs (can be regenerated)
+*.pdf
+
+# IDE
+.idea/
+.vscode/
+
+# Temporary files
+*.tmp
+*.log
+
+# Large asset folders (manage separately or use Git LFS)
+00_Brand-Assets/
+scraped/
+outputs/
+
+# Keep only essential images in releases
+releases/**/images/*.jpg
+releases/**/images/*.png
+!releases/**/images/.gitkeep

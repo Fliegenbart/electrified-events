@@ -1,0 +1,149 @@
+{
+  "$schema": "https://eon-design-machine.local/schemas/template.json",
+  "template": "section-divider",
+  "version": "1.0.0",
+  "type": "presentation",
+  "description": "Section divider slide with prominent headline",
+
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "format": "16:9"
+  },
+
+  "background": {
+    "type": "choice",
+    "options": [
+      {
+        "id": "red",
+        "value": "eonRed",
+        "textColor": "white",
+        "logoVariant": "white"
+      },
+      {
+        "id": "gradient",
+        "value": "eonPrimaryGradient",
+        "textColor": "white",
+        "logoVariant": "white"
+      },
+      {
+        "id": "white",
+        "value": "white",
+        "textColor": "eonRed",
+        "logoVariant": "primary"
+      }
+    ],
+    "default": "red"
+  },
+
+  "layout": {
+    "grid": {
+      "columns": 12,
+      "gutter": 24,
+      "margin": {
+        "top": 80,
+        "right": 80,
+        "bottom": 80,
+        "left": 80
+      }
+    },
+    "zones": {
+      "logo": {
+        "gridColumn": "1 / 3",
+        "position": "absolute",
+        "top": 40,
+        "left": 80
+      },
+      "content": {
+        "gridColumn": "1 / 10",
+        "verticalAlign": "center",
+        "horizontalAlign": "left"
+      },
+      "sectionNumber": {
+        "gridColumn": "11 / 13",
+        "verticalAlign": "center",
+        "horizontalAlign": "right"
+      }
+    }
+  },
+
+  "components": {
+    "logo": {
+      "component": "logo",
+      "zone": "logo",
+      "required": true,
+      "variant": "auto",
+      "maxHeight": 32
+    },
+    "headline": {
+      "component": "headline",
+      "zone": "content",
+      "required": true,
+      "variant": "hero",
+      "color": "auto"
+    },
+    "subline": {
+      "component": "body-text",
+      "zone": "content",
+      "required": false,
+      "variant": "lead",
+      "color": "auto",
+      "maxLines": 2,
+      "marginTop": 24
+    },
+    "sectionNumber": {
+      "component": "headline",
+      "zone": "sectionNumber",
+      "required": false,
+      "variant": "hero",
+      "color": "auto",
+      "opacity": 0.3,
+      "format": "two-digit"
+    }
+  },
+
+  "inputSchema": {
+    "type": "object",
+    "required": ["headline"],
+    "properties": {
+      "headline": {
+        "type": "string",
+        "maxLength": 40,
+        "description": "Section title"
+      },
+      "subline": {
+        "type": "string",
+        "maxLength": 100,
+        "description": "Optional section description"
+      },
+      "sectionNumber": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 99,
+        "description": "Section number (displayed as 01, 02, etc.)"
+      },
+      "backgroundStyle": {
+        "type": "string",
+        "enum": ["red", "gradient", "white"],
+        "default": "red"
+      }
+    }
+  },
+
+  "validation": {
+    "rules": [
+      {
+        "name": "headlineRequired",
+        "check": "headline !== ''",
+        "message": "Section divider must have a headline"
+      },
+      {
+        "name": "headlineConcise",
+        "check": "headline.length <= 40",
+        "message": "Section headline should be concise (max 40 chars)"
+      }
+    ]
+  },
+
+  "excludeFromPageNumbers": true
+}

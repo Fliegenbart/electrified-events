@@ -1,0 +1,125 @@
+{
+  "$schema": "https://eon-design-machine.local/schemas/spacing.json",
+  "version": "1.0.0",
+  "brand": "E.ON",
+
+  "baseUnit": 8,
+  "comment": "All spacing values must be multiples of 8px (4px allowed for micro-adjustments)",
+
+  "scale": {
+    "0": 0,
+    "1": 4,
+    "2": 8,
+    "3": 12,
+    "4": 16,
+    "5": 20,
+    "6": 24,
+    "7": 32,
+    "8": 40,
+    "9": 48,
+    "10": 56,
+    "11": 64,
+    "12": 80,
+    "13": 96,
+    "14": 120,
+    "15": 160
+  },
+
+  "semantic": {
+    "component-padding-xs": "3",
+    "component-padding-sm": "4",
+    "component-padding-md": "6",
+    "component-padding-lg": "8",
+    "component-padding-xl": "10",
+
+    "section-margin-sm": "9",
+    "section-margin-md": "11",
+    "section-margin-lg": "13",
+    "section-margin-xl": "15",
+
+    "element-gap-xs": "2",
+    "element-gap-sm": "3",
+    "element-gap-md": "4",
+    "element-gap-lg": "6",
+
+    "text-stack-tight": "2",
+    "text-stack-normal": "3",
+    "text-stack-loose": "4"
+  },
+
+  "grid": {
+    "presentation": {
+      "format": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "columns": 12,
+      "gutter": 24,
+      "margin": {
+        "top": 80,
+        "right": 80,
+        "bottom": 80,
+        "left": 80
+      },
+      "safeArea": {
+        "top": 100,
+        "right": 100,
+        "bottom": 120,
+        "left": 100
+      }
+    },
+    "document-a4": {
+      "format": "A4",
+      "width": 210,
+      "height": 297,
+      "unit": "mm",
+      "columns": 12,
+      "gutter": 5,
+      "margin": {
+        "top": 20,
+        "right": 15,
+        "bottom": 20,
+        "left": 15
+      }
+    },
+    "web": {
+      "maxWidth": 1440,
+      "columns": 12,
+      "gutter": 24,
+      "margin": {
+        "desktop": 80,
+        "tablet": 40,
+        "mobile": 20
+      },
+      "breakpoints": {
+        "mobile": 0,
+        "tablet": 768,
+        "desktop": 1024,
+        "wide": 1440
+      }
+    }
+  },
+
+  "logoPlacement": {
+    "position": "top-left",
+    "alternativePosition": "bottom-left",
+    "minMargin": 24,
+    "minSize": {
+      "width": 80,
+      "height": 32
+    },
+    "maxSize": {
+      "widthPercent": 15,
+      "heightPercent": 8
+    },
+    "safeZone": {
+      "multiplier": 1.5,
+      "comment": "Clear space around logo = 1.5x the height of 'e' in e.on"
+    }
+  },
+
+  "constraints": {
+    "allowedValues": [0, 4, 8, 12, 16, 20, 24, 32, 40, 48, 56, 64, 80, 96, 120, 160],
+    "forbiddenValues": "Any value not in allowedValues",
+    "rule": "All spacing must use scale values. Custom values are forbidden."
+  }
+}

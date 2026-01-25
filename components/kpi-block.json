@@ -1,0 +1,137 @@
+{
+  "$schema": "https://eon-design-machine.local/schemas/component.json",
+  "component": "kpi-block",
+  "version": "1.0.0",
+  "description": "Key Performance Indicator display component",
+
+  "variants": {
+    "hero": {
+      "layout": "vertical",
+      "numberStyle": "display-xl",
+      "labelStyle": "headline-sm",
+      "numberColor": ["eonRed", "white"],
+      "labelColor": ["black", "warmGray800", "white"],
+      "maxDigits": 6,
+      "suffixAllowed": true,
+      "alignment": "center"
+    },
+    "standard": {
+      "layout": "vertical",
+      "numberStyle": "display-md",
+      "labelStyle": "body-md",
+      "numberColor": ["eonRed", "black"],
+      "labelColor": ["warmGray800"],
+      "maxDigits": 8,
+      "suffixAllowed": true,
+      "alignment": "left"
+    },
+    "compact": {
+      "layout": "horizontal",
+      "numberStyle": "headline-xl",
+      "labelStyle": "body-sm",
+      "numberColor": ["eonRed", "black"],
+      "labelColor": ["warmGray600"],
+      "maxDigits": 6,
+      "suffixAllowed": true,
+      "alignment": "left"
+    },
+    "inline": {
+      "layout": "horizontal",
+      "numberStyle": "headline-lg",
+      "labelStyle": "body-sm",
+      "numberColor": ["eonRed"],
+      "labelColor": ["warmGray800"],
+      "maxDigits": 4,
+      "suffixAllowed": false,
+      "alignment": "left"
+    }
+  },
+
+  "numberFormatting": {
+    "thousandsSeparator": ".",
+    "decimalSeparator": ",",
+    "maxDecimals": 2,
+    "allowedSuffixes": ["%", "€", "M", "Mrd.", "GW", "TWh", "kg", "t", "+", "x"],
+    "prefixes": ["+", "-", "~", ">", "<", "€"],
+    "rules": [
+      "Numbers above 999 must use thousands separator",
+      "Currency always uses € prefix",
+      "Percentages always use % suffix",
+      "No trailing zeros in decimals"
+    ]
+  },
+
+  "structure": {
+    "elements": [
+      {
+        "name": "number",
+        "required": true,
+        "type": "string",
+        "validation": "^[\\d\\.,\\+\\-€%GMTWhkgt\\s]+$"
+      },
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "maxLength": 50
+      },
+      {
+        "name": "trend",
+        "required": false,
+        "type": "enum",
+        "values": ["up", "down", "neutral"]
+      },
+      {
+        "name": "context",
+        "required": false,
+        "type": "string",
+        "maxLength": 100
+      }
+    ]
+  },
+
+  "layout": {
+    "minWidth": 120,
+    "maxWidth": 400,
+    "spacing": {
+      "numberToLabel": "element-gap-sm",
+      "kpiToKpi": "element-gap-lg"
+    },
+    "grouping": {
+      "maxPerRow": 4,
+      "alignment": "equal-width"
+    }
+  },
+
+  "rules": {
+    "forbiddenProperties": [
+      "Decorative borders",
+      "Background colors (use card container instead)",
+      "Icons within KPI (use separate icon component)"
+    ],
+    "semanticRules": [
+      "KPI numbers must represent real data",
+      "Labels must be concise and clear",
+      "Group related KPIs together",
+      "Maximum 4 KPIs per row"
+    ]
+  },
+
+  "validation": {
+    "onViolation": "error",
+    "checks": [
+      {
+        "name": "numberFormat",
+        "message": "Number '{value}' does not match allowed format"
+      },
+      {
+        "name": "labelLength",
+        "message": "Label exceeds {max} characters"
+      },
+      {
+        "name": "colorCompliance",
+        "message": "Color '{color}' not allowed for KPI {element}"
+      }
+    ]
+  }
+}

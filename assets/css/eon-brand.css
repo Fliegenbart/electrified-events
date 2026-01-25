@@ -1,0 +1,486 @@
+/**
+ * E.ON Brand Styles - Official Reference
+ * =======================================
+ * Based on: E.ON Brand Portal (brand.eon.com)
+ * Version: 3.0.0 - Januar 2026
+ *
+ * Verwendung:
+ * <link rel="stylesheet" href="assets/css/eon-brand.css">
+ */
+
+/* ==================== E.ON FONTS ==================== */
+
+/**
+ * E.ON Head - Headline Font
+ * - AUSSCHLIESSLICH für Headlines
+ * - Max 5-7 Wörter pro Headline
+ * - NIEMALS italic!
+ */
+@font-face {
+  font-family: 'EON Head';
+  src: url('../fonts/EONScreen-Head.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/**
+ * E.ON Brix Sans - Body Font
+ * - Regular: Body Text
+ * - Bold: Subheadings, Betonungen
+ * - Italic: NUR für Zweitsprache oder Zitate
+ */
+@font-face {
+  font-family: 'EON Brix Sans';
+  src: url('../fonts/EONBrixSans-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'EON Brix Sans';
+  src: url('../fonts/EONBrixSans-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'EON Brix Sans';
+  src: url('../fonts/EONBrixSans-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'EON Brix Sans';
+  src: url('../fonts/EONBrixSans-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* ==================== E.ON COLORS (Official Brand Portal) ==================== */
+
+:root {
+  /* Primary Colors */
+  --eon-red: #EA1B0A;           /* E.ON Red (Red 500) - Primary */
+  --eon-purple: #6B2D5B;        /* Purple 500 - Gradient secondary */
+
+  /* Neutral Colors */
+  --eon-white: #FFFFFF;
+  --eon-black: #000000;
+  --eon-grey-100: #F5F5F5;      /* Background */
+  --eon-grey-200: #E8E8E8;      /* Background, Dividers */
+  --eon-grey-300: #D1D1D1;      /* Background */
+  --eon-grey-600: #737373;      /* Secondary text */
+  --eon-grey-800: #404040;      /* Body text */
+
+  /* Gradient Colors */
+  --eon-gradient-red: #EA1B0A;
+  --eon-gradient-purple: #6B2D5B;
+
+  /* Validation Colors */
+  --eon-success: #00A651;
+  --eon-warning: #FFB800;
+  --eon-error: #EA1B0A;
+
+  /* E.ON Gradient - Playmaker Dot derived */
+  /* Red ~80%, Purple max 20% */
+  --eon-gradient: radial-gradient(
+    ellipse at var(--gradient-position, bottom left),
+    var(--eon-purple) 0%,
+    var(--eon-red) 20%,
+    var(--eon-red) 100%
+  );
+
+  /* Linear gradient for images */
+  --eon-image-gradient: linear-gradient(
+    135deg,
+    rgba(107, 45, 91, 0.7) 0%,
+    rgba(234, 27, 10, 0.5) 30%,
+    transparent 60%
+  );
+
+  /* Font Stacks */
+  --font-head: 'EON Head', Georgia, serif;
+  --font-body: 'EON Brix Sans', Arial, Helvetica, sans-serif;
+
+  /* 4-Unit Spacing System */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-9: 36px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-14: 56px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-32: 128px;
+
+  /* Line Heights */
+  --line-height-headline: 1.15;   /* 115% */
+  --line-height-body: 1.15;       /* 115% */
+  --line-height-subline: 1.20;    /* 120% */
+  --line-height-min: 0.70;        /* 70% minimum */
+
+  /* Logo */
+  --logo-min-height-digital: 16px;
+  --logo-safe-zone-multiplier: 0.5;
+}
+
+/* ==================== BASE TYPOGRAPHY ==================== */
+
+body {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: var(--line-height-body);
+  color: var(--eon-black);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/**
+ * Headlines - E.ON Head
+ * CRITICAL: font-style must ALWAYS be normal!
+ * Max 5-7 words per headline
+ */
+h1, h2, h3, h4, h5, h6,
+.eon-headline {
+  font-family: var(--font-head);
+  font-weight: 400;
+  font-style: normal; /* REQUIRED - NEVER italic */
+  line-height: var(--line-height-headline);
+  margin: 0;
+  /* No letter-spacing changes allowed */
+  letter-spacing: normal;
+  /* No uppercase allowed */
+  text-transform: none;
+}
+
+/**
+ * Emphasized text in Headlines
+ * Red color, but NO italic!
+ */
+h1 em, h2 em, h3 em, h4 em, h5 em, h6 em,
+.eon-headline em {
+  color: var(--eon-red);
+  font-style: normal; /* REQUIRED - prevents italic */
+}
+
+/* Sublines - 120% line height */
+.eon-subline {
+  font-family: var(--font-body);
+  font-weight: 700;
+  line-height: var(--line-height-subline);
+}
+
+/* Body text - 115% line height */
+.eon-body {
+  font-family: var(--font-body);
+  font-weight: 400;
+  line-height: var(--line-height-body);
+}
+
+/* Italic ONLY for second language or quotations */
+.eon-second-language,
+.eon-quotation,
+blockquote {
+  font-family: var(--font-body);
+  font-style: italic;
+}
+
+/* ==================== COLOR UTILITY CLASSES ==================== */
+
+/* Text Colors */
+.eon-text-red { color: var(--eon-red); }
+.eon-text-black { color: var(--eon-black); }
+.eon-text-white { color: var(--eon-white); }
+.eon-text-grey { color: var(--eon-grey-600); }
+.eon-text-grey-800 { color: var(--eon-grey-800); }
+
+/* Background Colors - ONLY these are allowed */
+.eon-bg-red { background-color: var(--eon-red); }
+.eon-bg-white { background-color: var(--eon-white); }
+.eon-bg-grey-100 { background-color: var(--eon-grey-100); }
+.eon-bg-grey-200 { background-color: var(--eon-grey-200); }
+.eon-bg-grey-300 { background-color: var(--eon-grey-300); }
+.eon-bg-black { background-color: var(--eon-black); }
+
+/* Gradient Backgrounds */
+.eon-bg-gradient {
+  background: var(--eon-gradient);
+}
+
+/* Gradient positions based on logo placement */
+.eon-bg-gradient--top-left { --gradient-position: top left; }
+.eon-bg-gradient--top-right { --gradient-position: top right; }
+.eon-bg-gradient--bottom-left { --gradient-position: bottom left; }
+.eon-bg-gradient--bottom-right { --gradient-position: bottom right; }
+
+/* ==================== 4-UNIT SPACING SYSTEM ==================== */
+
+/* Padding */
+.eon-p-1 { padding: var(--space-1); }
+.eon-p-2 { padding: var(--space-2); }
+.eon-p-3 { padding: var(--space-3); }
+.eon-p-4 { padding: var(--space-4); }
+.eon-p-5 { padding: var(--space-5); }
+.eon-p-6 { padding: var(--space-6); }
+.eon-p-8 { padding: var(--space-8); }
+.eon-p-10 { padding: var(--space-10); }
+.eon-p-12 { padding: var(--space-12); }
+.eon-p-16 { padding: var(--space-16); }
+.eon-p-20 { padding: var(--space-20); }
+
+/* Margin */
+.eon-m-1 { margin: var(--space-1); }
+.eon-m-2 { margin: var(--space-2); }
+.eon-m-3 { margin: var(--space-3); }
+.eon-m-4 { margin: var(--space-4); }
+.eon-m-5 { margin: var(--space-5); }
+.eon-m-6 { margin: var(--space-6); }
+.eon-m-8 { margin: var(--space-8); }
+.eon-m-10 { margin: var(--space-10); }
+.eon-m-12 { margin: var(--space-12); }
+.eon-m-16 { margin: var(--space-16); }
+.eon-m-20 { margin: var(--space-20); }
+
+/* Gap */
+.eon-gap-1 { gap: var(--space-1); }
+.eon-gap-2 { gap: var(--space-2); }
+.eon-gap-3 { gap: var(--space-3); }
+.eon-gap-4 { gap: var(--space-4); }
+.eon-gap-6 { gap: var(--space-6); }
+.eon-gap-8 { gap: var(--space-8); }
+
+/* ==================== LOGO ==================== */
+
+.eon-logo {
+  /* Minimum height: 16px digital */
+  min-height: var(--logo-min-height-digital);
+  /* Size in multiples of 4 */
+  height: calc(var(--space-4) * var(--logo-scale, 2));
+}
+
+/* Logo safe zone: 0.5x height */
+.eon-logo-container {
+  padding: calc(var(--logo-height, 32px) * var(--logo-safe-zone-multiplier));
+}
+
+/* Logo positions */
+.eon-logo--top-left { position: absolute; top: 0; left: 0; }
+.eon-logo--top-right { position: absolute; top: 0; right: 0; }
+.eon-logo--bottom-left { position: absolute; bottom: 0; left: 0; }
+.eon-logo--bottom-right { position: absolute; bottom: 0; right: 0; }
+.eon-logo--center { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+
+/* ==================== COMPONENTS ==================== */
+
+/**
+ * Button - Primary
+ */
+.eon-button {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 16px;
+  padding: var(--space-4) var(--space-8);
+  background: var(--eon-red);
+  color: var(--eon-white);
+  border: none;
+  border-radius: var(--space-1);
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: background 0.2s ease;
+}
+
+.eon-button:hover {
+  background: #C51708;
+}
+
+/**
+ * Button - Secondary (Outline)
+ */
+.eon-button-secondary {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 16px;
+  padding: var(--space-4) var(--space-8);
+  background: transparent;
+  color: var(--eon-red);
+  border: 2px solid var(--eon-red);
+  border-radius: var(--space-1);
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: all 0.2s ease;
+}
+
+.eon-button-secondary:hover {
+  background: var(--eon-red);
+  color: var(--eon-white);
+}
+
+/**
+ * Eye-Catcher
+ * - Corner smoothing
+ * - Square proportions
+ * - 4-Unit System
+ */
+.eon-eye-catcher {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  aspect-ratio: 1;
+  border-radius: 20%;
+  /* Text: left or center aligned */
+  text-align: center;
+}
+
+.eon-eye-catcher--red {
+  background: var(--eon-red);
+  color: var(--eon-white);
+}
+
+.eon-eye-catcher--purple {
+  background: var(--eon-purple);
+  color: var(--eon-white);
+}
+
+.eon-eye-catcher--black {
+  background: var(--eon-black);
+  color: var(--eon-white);
+}
+
+.eon-eye-catcher--white {
+  background: var(--eon-white);
+  color: var(--eon-red);
+}
+
+/**
+ * Divider
+ */
+.eon-divider {
+  height: 1px;
+  background: var(--eon-grey-200);
+  border: none;
+  margin: var(--space-6) 0;
+}
+
+/**
+ * Card
+ */
+.eon-card {
+  background: var(--eon-white);
+  padding: var(--space-6);
+  /* No border-radius per brand guidelines */
+}
+
+.eon-card--grey {
+  background: var(--eon-grey-100);
+}
+
+/**
+ * Image with gradient overlay
+ * Gradient opacity: 40-80% depending on image brightness
+ */
+.eon-image-overlay {
+  position: relative;
+}
+
+.eon-image-overlay::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--eon-image-gradient);
+  pointer-events: none;
+}
+
+/* ==================== ICONS & PICTOGRAMS ==================== */
+
+/**
+ * Icons: 24px canvas (20px live + 2px safe)
+ * Stroke: 2pt, rounded terminals
+ * Corner radius: 4pt
+ */
+.eon-icon {
+  width: 24px;
+  height: 24px;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.eon-icon--red { color: var(--eon-red); }
+.eon-icon--black { color: var(--eon-black); }
+.eon-icon--white { color: var(--eon-white); }
+.eon-icon--grey { color: var(--eon-grey-600); }
+
+/**
+ * Pictograms: 96px canvas (80px live)
+ * Stroke: 2pt, rounded terminals
+ */
+.eon-pictogram {
+  width: 96px;
+  height: 96px;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ==================== LAYOUT GRID ==================== */
+
+/**
+ * 4/8/12 Column Grid System
+ */
+.eon-grid {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.eon-grid--4 { grid-template-columns: repeat(4, 1fr); }
+.eon-grid--8 { grid-template-columns: repeat(8, 1fr); }
+.eon-grid--12 { grid-template-columns: repeat(12, 1fr); }
+
+/* Container - max 2 areas per layout */
+.eon-container {
+  padding: var(--space-20);
+}
+
+/* ==================== ACCESSIBILITY ==================== */
+
+.eon-button:focus,
+.eon-button-secondary:focus {
+  outline: 2px solid var(--eon-red);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eon-button,
+  .eon-button-secondary {
+    transition: none;
+  }
+}
+
+/* ==================== VALIDATION STATES ==================== */
+
+.eon-success { color: var(--eon-success); }
+.eon-warning { color: var(--eon-warning); }
+.eon-error { color: var(--eon-error); }
+
+.eon-bg-success { background-color: var(--eon-success); }
+.eon-bg-warning { background-color: var(--eon-warning); }
+.eon-bg-error { background-color: var(--eon-error); }

@@ -1,0 +1,97 @@
+{
+  "$schema": "https://eon-design-machine.local/schemas/component.json",
+  "component": "headline",
+  "version": "1.0.0",
+  "description": "Primary headline component for all E.ON materials",
+
+  "variants": {
+    "hero": {
+      "typeStyle": "display-xl",
+      "allowedColors": ["eonRed", "white"],
+      "alignment": ["left", "center"],
+      "maxLines": 3,
+      "maxCharacters": 40,
+      "required": true,
+      "constraints": {
+        "minFontSize": 56,
+        "maxFontSize": 72,
+        "lineHeightRange": [1.05, 1.15]
+      }
+    },
+    "section": {
+      "typeStyle": "display-lg",
+      "allowedColors": ["eonRed", "black"],
+      "alignment": ["left"],
+      "maxLines": 2,
+      "maxCharacters": 50,
+      "required": false,
+      "constraints": {
+        "minFontSize": 44,
+        "maxFontSize": 56
+      }
+    },
+    "page": {
+      "typeStyle": "display-md",
+      "allowedColors": ["eonRed", "black", "white"],
+      "alignment": ["left", "center"],
+      "maxLines": 2,
+      "maxCharacters": 60,
+      "required": false
+    },
+    "card": {
+      "typeStyle": "headline-lg",
+      "allowedColors": ["black", "eonRed", "white"],
+      "alignment": ["left"],
+      "maxLines": 2,
+      "maxCharacters": 80,
+      "required": false
+    },
+    "module": {
+      "typeStyle": "headline-md",
+      "allowedColors": ["black", "warmGray800"],
+      "alignment": ["left"],
+      "maxLines": 2,
+      "maxCharacters": 100,
+      "required": false
+    }
+  },
+
+  "rules": {
+    "forbiddenProperties": [
+      "text-decoration: underline",
+      "font-style: italic",
+      "text-shadow",
+      "text-transform: lowercase"
+    ],
+    "requiredProperties": [
+      "font-family",
+      "font-size",
+      "line-height",
+      "color"
+    ],
+    "semanticRules": [
+      "Only one hero headline per slide/page",
+      "Headlines must not be orphaned (single word on last line)",
+      "No periods at end of headlines",
+      "No all-caps except for overlines"
+    ]
+  },
+
+  "validation": {
+    "onViolation": "error",
+    "checks": [
+      {
+        "name": "maxCharacters",
+        "message": "Headline exceeds maximum character limit of {max}. Current: {current}"
+      },
+      {
+        "name": "colorCompliance",
+        "message": "Color '{color}' is not allowed for headline variant '{variant}'"
+      },
+      {
+        "name": "fontCompliance",
+        "message": "Font must be from EON Brix family"
+      }
+    ]
+  }
+}

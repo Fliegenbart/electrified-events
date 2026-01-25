@@ -1,0 +1,120 @@
+document:
+  type: invitation-4page
+  title: E.ON eXPEDITION 2025 Einladung
+  format: DIN lang quer (4-seitig)
+  author: E.ON Drive
+  date: 2025-01-23
+
+  event:
+    name: E.ON eXPEDITION 2025
+    tagline: Erleben Sie die Zukunft der Energie & Mobilität für Ihr Unternehmen
+    date: Mittwoch, 12. März 2025
+    einlass: ab 12:30 Uhr
+    programm: 13:00 - 18:00 Uhr
+    networking: 18:00 - 21:00 Uhr
+    location:
+      name: E.ON Drive TestingLab
+      street: Daniel-Eckhardt-Straße 5
+      city: 45356 Essen
+    organizer:
+      company: E.ON Drive GmbH
+      address: Brüsseler Platz 1, 45131 Essen
+    website: www.eon-drive.de/expedition2025
+    ctaText: Jetzt anmelden
+
+  pages:
+    # SEITE 1 - Außen links (Titel/Hero)
+    - page: 1
+      type: hero
+      background:
+        type: image
+        image: solar-panels-workers.jpg
+        overlay: darkGradient
+      content:
+        overline: Erleben Sie die Zukunft der
+        headline: Energie & Mobilität für Ihr Unternehmen
+        logo:
+          variant: white
+          position: bottom-left
+
+    # SEITE 2 - Innen links (Brief)
+    - page: 2
+      type: letter
+      background:
+        type: split
+        top: gradient
+        bottom: image
+        bottomImage: testing-lab-car.jpg
+      content:
+        salutation: Sehr geehrte Kunden und Partner,
+        body: |
+          wir laden Sie herzlich ein zur E.ON eXPEDITION 2025. In Europas größtem TestingLab präsentieren wir Ihnen zukunftsweisende Technologien und geben Ihnen einen exklusiven Einblick in das E.ON Energie-Ökosystem. Erleben Sie, wie wir die Lösungen von morgen bereits heute umsetzen.
+
+          **Innovation live erleben**
+          In unseren eXPEDITION Touren erfahren Sie, wie unser Energie-Ökosystem – von Ladestationen über Batteriespeicher bis hin zu Solarmodulen, smarten Tarifen und Services – Ihr Unternehmen für die Zukunft stärkt.
+
+          **Impulse für Ihr Business**
+          Entdecken Sie in praxisorientierten Workshops neue Potenziale für Ihr Unternehmen und profitieren Sie von bewährten Energie- und Mobilitätslösungen.
+
+          **Gemeinsam mehr erreichen**
+          Vernetzen Sie sich mit den Vordenkern der Branche und nutzen Sie persönliche Beratungsgespräche, um individuelle Herausforderungen und Ziele Ihres Unternehmens zu besprechen.
+
+          Wir freuen uns darauf, Sie und Ihr Team am Mittwoch, den 12. März 2025, in Essen persönlich zu begrüßen.
+        sender:
+          name: Christoph Ebert
+          title: E.ON Drive
+        eventLogo: expedition-2025-logo.svg
+        cta:
+          text: Jetzt anmelden
+          showQR: true
+
+    # SEITE 3 - Innen rechts (Details)
+    - page: 3
+      type: details
+      background:
+        type: white
+      content:
+        image:
+          src: event-photo-people.jpg
+          position: top
+        headline: Ihr exklusiver Tag im E.ON Energie-Ökosystem
+        highlights:
+          - icon: tour
+            label: eXPEDITION Touren
+          - icon: workshop
+            label: Interaktive Workshops
+          - icon: innovation
+            label: Innovationen in Aktion
+          - icon: networking
+            label: Inspiration & Networking
+          - icon: stage
+            label: Spannendes Bühnenprogramm
+          - icon: expert
+            label: Persönliche Expertenberatung
+        infographic:
+          type: ecosystem-illustration
+          elements:
+            - car
+            - windmill
+            - solar
+            - charging
+            - building
+
+    # SEITE 4 - Außen rechts (Rückseite)
+    - page: 4
+      type: cover-back
+      background:
+        type: image-gradient
+        image: event-x-sculpture.jpg
+        gradient: primary
+      content:
+        eventLogo:
+          position: top-left
+        headline: Exklusive Einladung
+        logo:
+          variant: white
+          position: bottom-right
+
+  contact:
+    email: events@eon-drive.de
+    phone: +49 201 123 4567
