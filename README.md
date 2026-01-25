@@ -49,8 +49,26 @@ eon-design-machine/
 ## Installation
 
 ```bash
+git clone https://github.com/jonas-consulting/eon-design-machine.git
 cd eon-design-machine
 npm install
+```
+
+### Brand Assets (Required)
+
+Die Brand-Assets (Fonts, Logos, Fotos) sind zu groß für Git (21GB) und werden separat bereitgestellt:
+
+**Google Drive:** [00_Brand-Assets](https://drive.google.com/drive/folders/1EBWgMtyO4ZLQb4RZpy52UlJtV7a9S-3M)
+
+1. Ordner herunterladen
+2. In das Hauptverzeichnis kopieren als `00_Brand-Assets/`
+
+```
+eon-design-machine/
+├── 00_Brand-Assets/     ← Hier einfügen
+├── assets/
+├── releases/
+└── ...
 ```
 
 ## Usage
