@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>E.ON eXPEDITION 2026 - Einladung EDG Bestandskunden</title>
+  <style>
+    /* E.ON Brand Fonts */
+    @font-face {
+      font-family: 'EON Brix Sans';
+      src: url('file:///Users/jbc/eon-design-machine/assets/fonts/EONBrixSans-Regular.woff2') format('woff2'),
+           url('file:///Users/jbc/eon-design-machine/assets/fonts/EON_BrixSans-Regular.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'EON Brix Sans';
+      src: url('file:///Users/jbc/eon-design-machine/assets/fonts/EONBrixSans-Bold.woff2') format('woff2'),
+           url('file:///Users/jbc/eon-design-machine/assets/fonts/EON_BrixSans-Bold.ttf') format('truetype');
+      font-weight: 700;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'EON Brix Head';
+      src: url('file:///Users/jbc/eon-design-machine/assets/fonts/EONBrixHead-Italic.woff2') format('woff2');
+      font-weight: 400;
+      font-style: italic;
+    }
+
+    @page {
+      size: A4;
+      margin: 0;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'EON Brix Sans', Arial, sans-serif;
+      font-size: 10pt;
+      line-height: 1.5;
+      color: #000000;
+      background: white;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      padding: 20mm 25mm 25mm 25mm;
+      background: white;
+      position: relative;
+      page-break-after: always;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+    }
+
+    /* Header with Logo */
+    .header {
+      margin-bottom: 15mm;
+    }
+
+    .logo {
+      width: 80px;
+      height: auto;
+    }
+
+    /* Sender Line */
+    .sender-line {
+      font-size: 7pt;
+      color: #737373;
+      margin-bottom: 8mm;
+      padding-bottom: 2mm;
+      border-bottom: 0.5pt solid #ccc;
+    }
+
+    /* Address Block */
+    .address-section {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 15mm;
+    }
+
+    .recipient {
+      font-size: 10pt;
+      line-height: 1.6;
+    }
+
+    .sender-info {
+      text-align: right;
+      font-size: 9pt;
+      color: #404040;
+      line-height: 1.5;
+    }
+
+    .sender-info .company {
+      font-weight: 700;
+      margin-bottom: 2mm;
+    }
+
+    .contact-info {
+      margin-top: 5mm;
+    }
+
+    .contact-info .label {
+      color: #737373;
+      font-size: 8pt;
+    }
+
+    .contact-icon {
+      display: inline-block;
+      width: 14px;
+      text-align: center;
+      margin-right: 4px;
+    }
+
+    .date-line {
+      margin-top: 5mm;
+      color: #737373;
+      font-size: 8pt;
+    }
+
+    /* Letter Content */
+    .letter-content {
+      margin-top: 10mm;
+    }
+
+    .subject {
+      font-family: 'EON Brix Head', Georgia, serif;
+      font-size: 18pt;
+      font-weight: 400;
+      font-style: italic;
+      color: #EA1B0A;
+      margin-bottom: 8mm;
+      line-height: 1.2;
+    }
+
+    .salutation {
+      margin-bottom: 5mm;
+    }
+
+    .intro {
+      font-weight: 600;
+      margin-bottom: 5mm;
+    }
+
+    .body-text {
+      margin-bottom: 5mm;
+    }
+
+    .highlights-title {
+      margin-top: 5mm;
+      margin-bottom: 3mm;
+    }
+
+    .highlights {
+      margin-left: 5mm;
+      margin-bottom: 5mm;
+    }
+
+    .highlights li {
+      margin-bottom: 2mm;
+    }
+
+    .closing {
+      margin-top: 8mm;
+    }
+
+    .signature {
+      margin-top: 10mm;
+    }
+
+    .signature-placeholder {
+      color: #737373;
+      font-style: italic;
+    }
+
+    /* Ticket Badge */
+    .ticket-badge {
+      position: absolute;
+      right: 25mm;
+      bottom: 80mm;
+      width: 70px;
+      height: 70px;
+      background: #EA1B0A;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-align: center;
+      font-size: 7pt;
+      line-height: 1.3;
+    }
+
+    .ticket-badge .label {
+      font-weight: 600;
+    }
+
+    .ticket-badge .code {
+      font-family: monospace;
+      font-size: 6pt;
+      margin-top: 2px;
+    }
+
+    /* Page 2 - Event Info */
+    .page-2 {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cta-section {
+      background: linear-gradient(135deg, #EA1B0A 0%, #c41508 100%);
+      color: white;
+      padding: 15mm 20mm;
+      margin: -20mm -25mm 0 -25mm;
+      min-height: 140mm;
+    }
+
+    .cta-title {
+      font-size: 20pt;
+      font-weight: 700;
+      margin-bottom: 3mm;
+    }
+
+    .cta-url {
+      font-size: 16pt;
+      font-weight: 600;
+      margin-bottom: 15mm;
+    }
+
+    .illustration {
+      margin: 10mm 0;
+      text-align: center;
+    }
+
+    .illustration img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .event-details {
+      padding: 10mm 0;
+    }
+
+    .event-details h3 {
+      color: #EA1B0A;
+      font-size: 11pt;
+      font-weight: 700;
+      margin-bottom: 2mm;
+    }
+
+    .event-details p {
+      margin-bottom: 5mm;
+    }
+
+    .qr-section {
+      margin-top: 10mm;
+    }
+
+    .qr-code {
+      width: 80px;
+      height: 80px;
+      background: white;
+      padding: 5px;
+      border-radius: 8px;
+    }
+
+    .qr-label {
+      background: #EA1B0A;
+      color: white;
+      font-size: 8pt;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 4px;
+      display: inline-block;
+      margin-bottom: 5px;
+    }
+
+    /* Page 3 - Privacy */
+    .privacy-section {
+      padding-top: 20mm;
+    }
+
+    .privacy-title {
+      font-weight: 700;
+      margin-bottom: 3mm;
+    }
+
+    .privacy-text {
+      font-size: 8pt;
+      line-height: 1.6;
+      color: #333;
+      text-align: justify;
+    }
+
+    @media print {
+      body {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .page {
+        margin: 0;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- SEITE 1: Anschreiben -->
+<div class="page">
+  <div class="header">
+    <svg class="logo" viewBox="0 0 103 30">
+      <path fill="#EA1B0A" d="M102.303 11.1c0 3.431-4.078 15.178-4.747 16.94-.44 1.159-1.283 1.323-2.374 1.323-1.976 0-3.466-.471-4.193-1.053a.66.66 0 0 1-.21-.754c.742-2.215 3.562-10.192 3.562-11.916 0-.943-.28-1.652-1.22-1.652-5.707 0-16.19 12.184-18.137 14.362-.637.712-1.57.862-2.66.862-1.35 0-2.787-.716-2.924-.787-.427-.22-.447-.465-.32-.98l.358-1.457c.655-2.668 4.052-12.539 6.407-17.888.1-.226.198-.414.71-.494.237-.037 1.016-.219 2.101-.219.796 0 2.343.057 3.118.473 0 0 .006-.012.006 1.29 0 .563.062 2.475 1.86 2.475 3.035 0 8.544-5.213 13.415-5.213 4.283 0 5.248 2.645 5.248 4.689m-60.595 4.313c0 .712-.83 2.672-.946 2.962-.746 1.84-2.7 2.138-4.076 2.138-2.064 0-2.773-.742-2.773-1.913 0-.905.762-2.47.862-2.7.93-2.13 2.593-2.362 4.234-2.362 1.392 0 2.699.58 2.699 1.875m-17.65-4.5c0-1.357-.064-3.3-1.124-3.3-3.45 0-9.51 5.28-10.118 5.887-.45.45-.114.412.487.412h7.757c2.748 0 2.998-.462 2.998-3m8.281.712c0 6.647-4.086 8.025-8.619 8.025h-3.184c-3.184 0-9.594-.188-9.594-.188-.514-.01-.9-.112-.9.188 0 2.168 2.451 5.438 6.184 5.438 2.94 0 4.834-1.838 5.246-2.273 0 0 3.378-.39 5.546-.39 2.105 0 5.209.337 5.209 1.537 0 2.342-7.6 6.038-13.977 6.038C8.648 30 0 24.78 0 18.488 0 7.943 20.337 0 26.269 0c5.342 0 6.07 8.514 6.07 11.625m25.482-.225c-.723 0-1.798.113-2.286.787-1.826 2.53-3.035 8.854-3.035 10.613 0 1.201.834 1.125 1.948 1.125.649 0 1.695.016 2.286-.6 1.604-1.671 2.988-9.247 2.988-10.615 0-.973-.07-1.31-1.9-1.31m12.066-.338c0 2.888-2.849 9.227-3.764 10.988-3.827 7.362-8.939 7.313-14.71 7.313-2.82 0-9.106.032-9.106-5.25 0-2.363 2.057-6.694 3.747-10.8.719-1.746 3.78-7.613 14.203-7.613 4.299 0 9.63.675 9.63 5.362"/>
+    </svg>
+  </div>
+
+  <div class="sender-line">
+    E.ON Energie Deutschland GmbH &middot; Bruesseler Platz 1 &middot; 45131 Essen
+  </div>
+
+  <div class="address-section">
+    <div class="recipient">
+      Musterfirma GmbH<br>
+      Herrn Max Mustermann<br>
+      Musterstrasse 123<br>
+      12345 Musterstadt
+    </div>
+    <div class="sender-info">
+      <div class="company">
+        E.ON Energie Deutschland<br>
+        GmbH<br>
+        Bruesseler Platz 1<br>
+        45131 Essen
+      </div>
+      <div class="contact-info">
+        <div class="label">&lt;Name KAM&gt;</div>
+        <div><span class="contact-icon">&#9742;</span> &lt;Telefon KAM&gt;</div>
+        <div><span class="contact-icon">&#9993;</span> &lt;Email KAM&gt;</div>
+      </div>
+      <div class="date-line">&lt;Datum&gt;</div>
+    </div>
+  </div>
+
+  <div class="letter-content">
+    <h1 class="subject">Persoenliche Einladung: E.ON eXPEDITION 2026</h1>
+
+    <p class="salutation">&lt;Briefanrede&gt;,</p>
+
+    <p class="intro">
+      als langjähriger Geschäftspartner laden wir Sie herzlich zur E.ON eXPEDITION 2026 am Dienstag, den 22. April 2026 in das TestingLab in Essen ein. Wir stellen Ihnen hier die neuesten Entwicklungen vor, mit denen wir als E.ON die Mobilitaets- und Energiewende vorantreiben.
+    </p>
+
+    <p class="body-text">
+      Lassen Sie uns ins Gespraech kommen, wie Ihr Unternehmen von unseren individuellen Energieloesungen nachhaltig profitieren kann.
+    </p>
+
+    <p class="highlights-title">Was Sie erwartet:</p>
+    <ul class="highlights">
+      <li>Live-Praesentationen der neuesten Technologien fuer intelligente Energiesysteme</li>
+      <li>Praxisnahe Workshops zu Flotten-Elektrifizierung, Ladeinfrastruktur und Photovoltaik</li>
+      <li>Networking mit E.ON-Experten und Branchenfuehrern</li>
+      <li>Exklusive Fuehrungen durch das groesste TestingLab seiner Art in Europa</li>
+    </ul>
+
+    <p class="body-text">
+      Entdecken Sie das umfassende E.ON-Oekosystem fuer Energie und Mobilitaet und gewinnen Sie wertvolle Impulse fuer die Zukunft Ihres Unternehmens.
+    </p>
+
+    <p class="closing">Mit besten Gruessen,</p>
+
+    <div class="signature">
+      <p class="signature-placeholder">&lt;Unterschrift KAM/KID&gt;</p>
+      <p class="signature-placeholder">&lt;Position KAM&gt;</p>
+    </div>
+  </div>
+
+  <div class="ticket-badge">
+    <span class="label">Ihr Ticket-<br>Code:</span>
+    <span class="code">expedition_edg</span>
+  </div>
+</div>
+
+<!-- SEITE 2: Event-Details -->
+<div class="page page-2">
+  <div class="cta-section">
+    <h2 class="cta-title">Kostenlos anmelden unter:</h2>
+    <p class="cta-url">eon-drive.de/expedition2026</p>
+
+    <div class="illustration">
+      <!-- Placeholder fuer Illustration -->
+      <div style="width: 100%; height: 120px; background: rgba(255,255,255,0.1); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.5);">
+        [E.ON Energie-Oekosystem Illustration]
+      </div>
+    </div>
+  </div>
+
+  <div class="event-details">
+    <h3>Wann:</h3>
+    <p>
+      Dienstag, 22. April 2026<br>
+      Programm 12:30 - 21:00 Uhr
+    </p>
+
+    <h3>Wo:</h3>
+    <p>
+      E.ON Drive TestingLab<br>
+      Daniel-Eckhardt-Strasse 5<br>
+      45356 Essen
+    </p>
+
+    <p>
+      Fuer mehr Infos und kostenfreie Tickets<br>
+      folgen Sie diesem Link oder dem QR Code:<br>
+      www.eon-drive.de/expedition2026
+    </p>
+
+    <div class="qr-section">
+      <span class="qr-label">Jetzt anmelden</span>
+      <div class="qr-code" style="background: #f0f0f0; display: flex; align-items: center; justify-content: center; font-size: 8pt; color: #999;">
+        [QR Code]
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SEITE 3: Datenschutz -->
+<div class="page">
+  <div class="privacy-section">
+    <p class="privacy-title">Hinweise zum Datenschutz:</p>
+    <p class="privacy-text">
+      Wir, die E.ON Energie Deutschland GmbH, Arnulfstrasse 203, 80634 Muenchen, als fuer die Verarbeitung Ihrer Daten Verantwortlicher, haben das berechtigte Interesse gemaess Art. 6 Abs. 1 Lit. f) DSGVO, Sie als Kunden fuer die Belieferung mit Energieloesungen zu gewinnen, und haben Ihre personenbezogenen Daten (Strasse, Hausnummer, Postleitzahl) zu dem Zweck verarbeitet, Ihnen die umseitige Produktinformation zukommen zu lassen. Sie haben unter den gesetzlichen Voraussetzungen das Recht auf Auskunft, Berichtigung, Loeschung, Einschraenkung und Uebertragbarkeit Ihrer Daten. Zudem koennen Sie sich jederzeit mit einer Beschwerde an uns unter der unten genannten Kontaktadresse sowie an eine Aufsichtsbehoerde wenden. Fuer uns ist zustaendig das Bayerische Landesamt fuer Datenschutzaufsicht, Postfach 606, 91511 Ansbach. Gemaess Art. 21 Abs. 1 und 2 DSGVO koennen Sie bei uns jederzeit der Verwendung Ihrer Daten aufgrund unseres berechtigten Interesses oder fuer Werbezwecke widersprechen. Sie koennen den Widerspruch an E.ON Energie Deutschland GmbH (Stichwort: Datenschutz), Postfach 14 75, 84001 Landshut senden oder per E-Mail an: kundenservice@eon.de. Unseren Datenschutzbeauftragten erreichen Sie unter E.ON Energie Deutschland GmbH, Datenschutzbeauftragter, Bruesseler Platz 1, 45131 Essen, E-Mail: edg-datenschutz@eon.com. Eine automatische Entscheidungsfindung oder ein Profiling im Sinne des Art. 22 DSGVO findet nicht statt.
+    </p>
+  </div>
+</div>
+
+</body>
+</html>

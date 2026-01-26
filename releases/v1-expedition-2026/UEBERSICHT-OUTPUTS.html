@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E.ON Design Machine - Output-Übersicht</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+    :root {
+      --eon-red: #EA1B0A;
+      --eon-dark-red: #B81702;
+      --eon-purple: #7B1FA2;
+      --eon-black: #1A1A1A;
+      --eon-white: #FFFFFF;
+      --gray-50: #F9FAFB;
+      --gray-100: #F3F4F6;
+      --gray-200: #E5E7EB;
+      --gray-300: #D1D5DB;
+      --gray-500: #6B7280;
+      --gray-700: #374151;
+      --green-500: #22C55E;
+      --green-100: #DCFCE7;
+      --yellow-500: #EAB308;
+      --yellow-100: #FEF9C3;
+      --blue-500: #3B82F6;
+      --blue-100: #DBEAFE;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--gray-50);
+      color: var(--eon-black);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 48px 24px;
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+
+    .header-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--eon-red) 0%, var(--eon-purple) 100%);
+      color: white;
+      padding: 8px 20px;
+      border-radius: 100px;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+
+    .header h1 {
+      font-size: 48px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, var(--eon-black) 0%, var(--gray-700) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .header p {
+      font-size: 20px;
+      color: var(--gray-500);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Stats */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin-bottom: 64px;
+    }
+
+    .stat-card {
+      background: white;
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    .stat-number {
+      font-size: 48px;
+      font-weight: 700;
+      color: var(--eon-red);
+    }
+
+    .stat-label {
+      font-size: 14px;
+      color: var(--gray-500);
+      margin-top: 4px;
+    }
+
+    /* Legend */
+    .legend {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      margin-bottom: 48px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--gray-700);
+    }
+
+    .legend-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+
+    .legend-dot.done { background: var(--green-500); }
+    .legend-dot.progress { background: var(--yellow-500); }
+    .legend-dot.planned { background: var(--gray-300); }
+
+    /* Categories Grid */
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .category {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    .category-header {
+      background: var(--gray-100);
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      border-bottom: 1px solid var(--gray-200);
+    }
+
+    .category-number {
+      width: 40px;
+      height: 40px;
+      background: var(--eon-red);
+      color: white;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .category-title {
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .category-count {
+      margin-left: auto;
+      background: var(--gray-200);
+      padding: 4px 12px;
+      border-radius: 100px;
+      font-size: 13px;
+      color: var(--gray-700);
+    }
+
+    .category-items {
+      padding: 16px;
+    }
+
+    .item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      transition: background 0.2s;
+    }
+
+    .item:hover {
+      background: var(--gray-50);
+    }
+
+    .item:last-child {
+      margin-bottom: 0;
+    }
+
+    .item-status {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .item-status.done { background: var(--green-500); }
+    .item-status.progress { background: var(--yellow-500); }
+    .item-status.planned { background: var(--gray-300); }
+
+    .item-name {
+      flex: 1;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .item-format {
+      font-size: 12px;
+      color: var(--gray-500);
+      background: var(--gray-100);
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      margin-top: 64px;
+      padding-top: 32px;
+      border-top: 1px solid var(--gray-200);
+    }
+
+    .footer-logo {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--eon-red);
+      margin-bottom: 8px;
+    }
+
+    .footer p {
+      color: var(--gray-500);
+      font-size: 14px;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .categories { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .stats { grid-template-columns: 1fr; }
+      .header h1 { font-size: 32px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Header -->
+    <div class="header">
+      <div class="header-badge">E.ON Design Machine v1</div>
+      <h1>eXPEDITION 2026 Outputs</h1>
+      <p>Alle erstellten und geplanten Materialien für die E.ON eXPEDITION 2026 im Testing Lab Essen</p>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats">
+      <div class="stat-card">
+        <div class="stat-number">23</div>
+        <div class="stat-label">Fertige Outputs</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">10</div>
+        <div class="stat-label">Kategorien</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">6</div>
+        <div class="stat-label">Templates</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">15</div>
+        <div class="stat-label">Geplante Outputs</div>
+      </div>
+    </div>
+
+    <!-- Legend -->
+    <div class="legend">
+      <div class="legend-item">
+        <div class="legend-dot done"></div>
+        <span>Fertig</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot progress"></div>
+        <span>In Arbeit</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot planned"></div>
+        <span>Geplant</span>
+      </div>
+    </div>
+
+    <!-- Categories -->
+    <div class="categories">
+
+      <!-- 00 Brand Assets -->
+      <div class="category">
+        <div class="category-header">
+          <div class="category-number">00</div>
+          <div class="category-title">Brand Assets</div>
+          <div class="category-count">3 Dateien</div>
+        </div>
+        <div class="category-items">
+          <div class="item">
+            <div class="item-status done"></div>
+            <div class="item-name">Expedition Logo (White)</div>
+            <div class="item-format">PNG</div>
+          </div>
+          <div class="item">
+            <div class="item-status done"></div>
+            <div class="item-name">Expedition Logo (Gradient)</div>
+            <div class="item-format">PNG</div>
+          </div>
+          <div class="item">
+            <div class="item-status done"></div>
+            <div class="item-name">Expedition Logo (Dark)</div>
+            <div class="item-format">PNG</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 01 Save the Date -->
+      <div class="category">
+        <div class="category-header">
+          <div class="category-number">01</div>
+          <div class="category-title">Save the Date</div>
+          <div class="category-count">2 Dateien</div>
+        </div>
+        <div class="category-items">
+          <div class="item">
+            <div class="item-status planned"></div>
+            <div class="item-name">Save-the-Date E-Mail</div>
+            <div class="item-format">HTML</div>
+          </div>
+          <div class="item">
+            <div class="item-status planned"></div>
+            <div class="item-name">Save-the-Date Social Card</div>
+            <div class="item-format">PNG</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 02 Einladungen -->
+      <div class="category">
+        <div class="category-header">
+          <div class="category-number">02</div>
+          <div class="category-title">Einladungen</div>
+          <div class="category-count">6 Dateien</div>
+        </div>
+        <div class="category-items">
+          <div class="item">
+            <div class="item-status done"></div>
+            <div class="item-name">Formelle Einladung (4 Seiten)</div>
+            <div class="item-format">PDF</div>
+          </div>
+          <div class="item">
+            <div class="item-status done"></div>
+            <div class="item-name">Einladungs-Brief</div>
+            <div class="item-format">PDF</div>
+          </div>
+          <div class="item">
+            <div class="item-status done"></div>
+            <div class="item-name">Teaser Slide (16:9)</div>
+            <div class="item-format">PNG</div>
+          </div>
+          <div class="item">
+            <div class="item-status done"></div>
+            <div class="item-name">QR-Code Anmeldung</div>
+            <div class="item-format">PNG</div>
+          </div>
+          <div class="item">
+            <div class="item-status planned"></div>
+            <div class="item-name">Einladung Print (Druck)</div>
+            <div class="item-format">PDF</div>
+          </div>
+          <div class="item">
+            <div class="item-status planned"></div>
+            <div class="item-name">Einladung Einzelseiten</div>
+            <div class="item-format">PDF</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 03 Partner & Sponsoren -->
+      <div class="category">
+        <div class="category-header">
+          <div class="category-number">03</div>
+          <div class="category-title">Partner & Sponsoren</div>
+          <div class="category-count">3 Dateien</div>
+        </div>
+        <div class="category-items">
+          <div class="item">
+            <div class="item-status done"></div>
+            <div class="item-name">Sponsor-Broschüre (8 Seiten)</div>
+            <div class="item-format">PDF</div>
+          </div>
+          <div class="item">
+            <div class="item-status planned"></div>
+            <div class="item-name">Partner-Factsheet</div>
+            <div class="item-format">PDF</div>
+          </div>
+          <div class="item">
+            <div class="item-status planned"></div>
+            <div class="item-name">Sponsoring-Pakete Übersicht</div>
+            <div class="item-format">PDF</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 04 Social Media -->
+      <div class="category">
+        <div class="category-header">
+          <div class="category-number">04</div>
+          <div class="category-title">Social Media</div>
+          <div class="category-count">4 Dateien</div>
+        </div>
+        <div class="category-items">
+          <div class="item">
+            <div class="item-status done"></div>
+            <div class="item-name">LinkedIn Carousel (10 Slides)</div>
+            <div class="item-format">PDF</div>
+          </div>
+          <div class="item">
+            <div class="item-status done"></div>
+            <div class="item-name">LinkedIn Banner</div>
+            <div class="item-format">PNG</div>
+          </div>
+          <div class="item">
+            <div class="item-status planned"></div>
+            <div class="item-name">Instagram Story</div>
+            <div class="item-format">PNG</div>
+          </div>
+          <div class="item">
+            <div class="item-status planned"></div>
+            <div class="item-name">Event Ankündigung Post</div>
+            <div class="item-format">PNG</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 05 Presse & PR -->
+      <div class="category">
+        <div class="category-header">
+          <div class="category-number">05</div>
+          <div class="category-title">Presse & PR</div>
+          <div class="category-count">3 Dateien</div>
+        </div>
+        <div class="category-items">
+          <div class="item">
+            <div class="item-status planned"></div>
+            <div class="item-name">Pressemitteilung</div>
+            <div class="item-format">PDF</div>
+          </div>
+          <div class="item">
+            <div class="item-status planned"></div>
+            <div class="item-name">Presse-Kit</div>
+            <div class="item-format">ZIP</div>
+          </div>
+          <div class="item">
+            <div class="item-status planned"></div>
+            <div class="item-name">Fact Sheet Event</div>
+            <div class="item-format">PDF</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 06 Präsentationen -->
+      <div class="category">
+        <div class="category-header">
+          <div class="category-number">06</div>
+          <div class="category-title">Präsentationen</div>
+          <div class="category-count">3 Dateien</div>
+        </div>
+        <div class="category-items">
+          <div class="item">
+            <div class="item-status done"></div>
+            <div class="item-name">Keynote Master Template</div>
+            <div class="item-format">PDF</div>
+          </div>
+          <div class="item">
+            <div class="item-status done"></div>
+            <div class="item-name">Präsentation Beispiel</div>
+            <div class="item-format">HTML</div>
+          </div>
+          <div class="item">
+            <div class="item-status planned"></div>
+            <div class="item-name">Speaker-Präsentation</div>
+            <div class="item-format">PPTX</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 07 Vor-Ort-Materialien -->
+      <div class="category">
+        <div class="category-header">
+          <div class="category-number">07</div>
+          <div class="category-title">Vor-Ort-Materialien</div>
+          <div class="category-count">5 Dateien</div>
+        </div>
+        <div class="category-items">
+          <div class="item">
+            <div class="item-status done"></div>
+            <div class="item-name">TestingLab Screens (20 Screens)</div>
+            <div class="item-format">PDF</div>
+          </div>
+          <div class="item">
+            <div class="item-status done"></div>
+            <div class="item-name">Lageplan Testing Lab</div>
+            <div class="item-format">PNG</div>
+          </div>
+          <div class="item">
+            <div class="item-status done"></div>
+            <div class="item-name">Namensschilder (Gast + E.ON)</div>
+            <div class="item-format">PNG</div>
+          </div>
+          <div class="item">
+            <div class="item-status planned"></div>
+            <div class="item-name">Roll-Up Banner</div>
+            <div class="item-format">PDF</div>
+          </div>
+          <div class="item">
+            <div class="item-status planned"></div>
+            <div class="item-name">Wegweiser / Signage</div>
+            <div class="item-format">PDF</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 08 E-Mail-Kommunikation -->
+      <div class="category">
+        <div class="category-header">
+          <div class="category-number">08</div>
+          <div class="category-title">E-Mail-Kommunikation</div>
+          <div class="category-count">4 Dateien</div>
+        </div>
+        <div class="category-items">
+          <div class="item">
+            <div class="item-status done"></div>
+            <div class="item-name">Einladungs-E-Mail</div>
+            <div class="item-format">HTML</div>
+          </div>
+          <div class="item">
+            <div class="item-status done"></div>
+            <div class="item-name">E-Mail Hero Image</div>
+            <div class="item-format">PNG</div>
+          </div>
+          <div class="item">
+            <div class="item-status planned"></div>
+            <div class="item-name">Reminder E-Mail</div>
+            <div class="item-format">HTML</div>
+          </div>
+          <div class="item">
+            <div class="item-status planned"></div>
+            <div class="item-name">Thank-You E-Mail</div>
+            <div class="item-format">HTML</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 09 Nachbereitung -->
+      <div class="category">
+        <div class="category-header">
+          <div class="category-number">09</div>
+          <div class="category-title">Nachbereitung</div>
+          <div class="category-count">3 Dateien</div>
+        </div>
+        <div class="category-items">
+          <div class="item">
+            <div class="item-status planned"></div>
+            <div class="item-name">Event-Zusammenfassung</div>
+            <div class="item-format">PDF</div>
+          </div>
+          <div class="item">
+            <div class="item-status planned"></div>
+            <div class="item-name">Foto-Galerie Highlights</div>
+            <div class="item-format">PDF</div>
+          </div>
+          <div class="item">
+            <div class="item-status planned"></div>
+            <div class="item-name">Follow-Up Material</div>
+            <div class="item-format">PDF</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <div class="footer-logo">E.ON Design Machine</div>
+      <p>Stand: 25. Januar 2026 | eXPEDITION 2026 - Testing Lab Essen</p>
+    </div>
+
+  </div>
+</body>
+</html>

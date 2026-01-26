@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Einladung zur E.ON eXPEDITION 2026</title>
+  <style>
+    /* E.ON Brand Fonts */
+    @font-face {
+      font-family: 'EON Brix Sans';
+      src: url('file:///Users/jbc/eon-design-machine/assets/fonts/EONBrixSans-Regular.woff2') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'EON Brix Sans';
+      src: url('file:///Users/jbc/eon-design-machine/assets/fonts/EONBrixSans-Bold.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'EON Brix Sans';
+      src: url('file:///Users/jbc/eon-design-machine/assets/fonts/EONBrixSans-Medium.woff2') format('woff2');
+      font-weight: 500;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'EON Brix Head';
+      src: url('file:///Users/jbc/eon-design-machine/assets/fonts/EONBrixHead-Italic.woff2') format('woff2');
+      font-weight: 400;
+      font-style: italic;
+    }
+
+    @page {
+      size: A4;
+      margin: 0;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'EON Brix Sans', Arial, sans-serif;
+      font-size: 9.5pt;
+      line-height: 1.45;
+      color: #1a1a1a;
+      background: white;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      width: 210mm;
+      height: 297mm;
+      padding: 20mm 25mm 15mm 25mm;
+      background: white;
+      position: relative;
+      page-break-after: always;
+      overflow: hidden;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+    }
+
+    /* Header with Logo */
+    .header {
+      margin-bottom: 8mm;
+    }
+
+    .logo {
+      width: 70px;
+      height: auto;
+    }
+
+    /* Sender Line */
+    .sender-line {
+      font-size: 7pt;
+      color: #737373;
+      margin-bottom: 5mm;
+      padding-bottom: 1.5mm;
+      border-bottom: 0.5pt solid #ccc;
+    }
+
+    /* Address Block */
+    .address-section {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8mm;
+    }
+
+    .recipient {
+      font-size: 9.5pt;
+      line-height: 1.5;
+    }
+
+    .sender-info {
+      text-align: right;
+      font-size: 8pt;
+      color: #404040;
+      line-height: 1.4;
+    }
+
+    .sender-info .company {
+      font-weight: 700;
+      margin-bottom: 1.5mm;
+    }
+
+    .contact-info {
+      margin-top: 3mm;
+    }
+
+    .contact-info .label {
+      color: #737373;
+      font-size: 7pt;
+    }
+
+    .date-line {
+      margin-top: 3mm;
+      font-size: 8pt;
+    }
+
+    /* Title */
+    .title {
+      font-family: 'EON Brix Head', Georgia, serif;
+      font-size: 18pt;
+      font-weight: 400;
+      font-style: italic;
+      color: #EA1B0A;
+      margin-bottom: 5mm;
+      line-height: 1.1;
+    }
+
+    /* Salutation & Intro */
+    .salutation {
+      margin-bottom: 3mm;
+    }
+
+    .intro {
+      margin-bottom: 5mm;
+      line-height: 1.5;
+    }
+
+    /* Event Info Box */
+    .event-box {
+      background: #f5f5f5;
+      padding: 3.5mm 5mm;
+      margin-bottom: 5mm;
+      border-left: 3px solid #EA1B0A;
+    }
+
+    .event-box-title {
+      font-weight: 700;
+      font-size: 10pt;
+      color: #EA1B0A;
+      margin-bottom: 1mm;
+    }
+
+    .event-box-details {
+      font-size: 9pt;
+      line-height: 1.4;
+    }
+
+    /* Highlights Grid */
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5mm 6mm;
+      margin-bottom: 5mm;
+    }
+
+    .highlight-item {
+      display: flex;
+      gap: 2mm;
+      align-items: flex-start;
+    }
+
+    .highlight-icon {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      color: #EA1B0A;
+      margin-top: 1px;
+    }
+
+    .highlight-content h3 {
+      font-size: 8.5pt;
+      font-weight: 700;
+      color: #EA1B0A;
+      margin-bottom: 0.5mm;
+    }
+
+    .highlight-content p {
+      font-size: 8pt;
+      line-height: 1.35;
+      color: #404040;
+    }
+
+    /* CTA Section */
+    .cta-section {
+      background: linear-gradient(135deg, #EA1B0A 0%, #6B2D5B 100%);
+      color: white;
+      padding: 3.5mm 5mm;
+      margin-bottom: 5mm;
+      border-radius: 3px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cta-text {
+      font-size: 9pt;
+    }
+
+    .cta-text strong {
+      font-weight: 700;
+    }
+
+    .cta-code {
+      background: rgba(255,255,255,0.2);
+      padding: 2mm 4mm;
+      border-radius: 3px;
+      font-family: monospace;
+      font-size: 9pt;
+      font-weight: 700;
+    }
+
+    .cta-url {
+      font-weight: 700;
+      font-size: 10pt;
+    }
+
+    /* Closing */
+    .closing {
+      margin-bottom: 4mm;
+      line-height: 1.5;
+      font-size: 9pt;
+    }
+
+    .signature {
+      margin-top: 4mm;
+    }
+
+    .signature-line {
+      font-weight: 500;
+    }
+
+    /* Page 2 - Privacy */
+    .page-2 {
+      padding: 15mm 25mm;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .page-2 .header {
+      margin-bottom: 10mm;
+    }
+
+    .privacy-section {
+      flex: 1;
+    }
+
+    .privacy-title {
+      font-weight: 700;
+      font-size: 8pt;
+      margin-bottom: 4mm;
+      color: #404040;
+    }
+
+    .privacy-text {
+      font-size: 6.5pt;
+      line-height: 1.6;
+      color: #606060;
+      text-align: justify;
+      hyphens: auto;
+      column-count: 2;
+      column-gap: 8mm;
+    }
+
+    .footer-note {
+      margin-top: auto;
+      padding-top: 8mm;
+      border-top: 0.5pt solid #e0e0e0;
+      font-size: 6.5pt;
+      color: #737373;
+      text-align: center;
+    }
+
+    @media print {
+      body {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .page {
+        margin: 0;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- SEITE 1: Einladung (DIN Brief) -->
+<div class="page">
+  <div class="header">
+    <svg class="logo" viewBox="0 0 103 30">
+      <path fill="#EA1B0A" d="M102.303 11.1c0 3.431-4.078 15.178-4.747 16.94-.44 1.159-1.283 1.323-2.374 1.323-1.976 0-3.466-.471-4.193-1.053a.66.66 0 0 1-.21-.754c.742-2.215 3.562-10.192 3.562-11.916 0-.943-.28-1.652-1.22-1.652-5.707 0-16.19 12.184-18.137 14.362-.637.712-1.57.862-2.66.862-1.35 0-2.787-.716-2.924-.787-.427-.22-.447-.465-.32-.98l.358-1.457c.655-2.668 4.052-12.539 6.407-17.888.1-.226.198-.414.71-.494.237-.037 1.016-.219 2.101-.219.796 0 2.343.057 3.118.473 0 0 .006-.012.006 1.29 0 .563.062 2.475 1.86 2.475 3.035 0 8.544-5.213 13.415-5.213 4.283 0 5.248 2.645 5.248 4.689m-60.595 4.313c0 .712-.83 2.672-.946 2.962-.746 1.84-2.7 2.138-4.076 2.138-2.064 0-2.773-.742-2.773-1.913 0-.905.762-2.47.862-2.7.93-2.13 2.593-2.362 4.234-2.362 1.392 0 2.699.58 2.699 1.875m-17.65-4.5c0-1.357-.064-3.3-1.124-3.3-3.45 0-9.51 5.28-10.118 5.887-.45.45-.114.412.487.412h7.757c2.748 0 2.998-.462 2.998-3m8.281.712c0 6.647-4.086 8.025-8.619 8.025h-3.184c-3.184 0-9.594-.188-9.594-.188-.514-.01-.9-.112-.9.188 0 2.168 2.451 5.438 6.184 5.438 2.94 0 4.834-1.838 5.246-2.273 0 0 3.378-.39 5.546-.39 2.105 0 5.209.337 5.209 1.537 0 2.342-7.6 6.038-13.977 6.038C8.648 30 0 24.78 0 18.488 0 7.943 20.337 0 26.269 0c5.342 0 6.07 8.514 6.07 11.625m25.482-.225c-.723 0-1.798.113-2.286.787-1.826 2.53-3.035 8.854-3.035 10.613 0 1.201.834 1.125 1.948 1.125.649 0 1.695.016 2.286-.6 1.604-1.671 2.988-9.247 2.988-10.615 0-.973-.07-1.31-1.9-1.31m12.066-.338c0 2.888-2.849 9.227-3.764 10.988-3.827 7.362-8.939 7.313-14.71 7.313-2.82 0-9.106.032-9.106-5.25 0-2.363 2.057-6.694 3.747-10.8.719-1.746 3.78-7.613 14.203-7.613 4.299 0 9.63.675 9.63 5.362"/>
+    </svg>
+  </div>
+
+  <div class="sender-line">
+    E.ON Energie Deutschland GmbH · Brüsseler Platz 1 · 45131 Essen
+  </div>
+
+  <div class="address-section">
+    <div class="recipient">
+      {{Firma}}<br>
+      {{Anrede}} {{Titel}} {{Vorname}} {{Nachname}}<br>
+      {{Straße}} {{Hausnummer}}<br>
+      {{PLZ}} {{Ort}}
+    </div>
+    <div class="sender-info">
+      <div class="company">
+        E.ON Energie Deutschland<br>
+        GmbH
+      </div>
+      Brüsseler Platz 1<br>
+      45131 Essen
+      <div class="contact-info">
+        <div class="label">{{Name Absender}}</div>
+        <div>{{Telefon}}</div>
+        <div>{{E-Mail}}</div>
+      </div>
+      <div class="date-line">{{Datum}}</div>
+    </div>
+  </div>
+
+  <h1 class="title">Einladung zur eXPEDITION 2026</h1>
+
+  <p class="salutation">{{Anrede}} {{Titel}} {{Nachname}},</p>
+
+  <p class="intro">
+    die Energiewelt verändert sich rasant – und wir bei E.ON gestalten diese Transformation aktiv mit. Wir laden Sie herzlich ein, Teil unserer E.ON eXPEDITION 2026 zu sein: ein exklusiver Tag voller Inspiration, Innovation und echtem Austausch.
+  </p>
+
+  <div class="event-box">
+    <div class="event-box-title">E.ON eXPEDITION 2026</div>
+    <div class="event-box-details">
+      <strong>22. April 2026</strong> · 13:00–21:00 Uhr · E.ON TestingLab · Daniel-Eckhardt-Straße 5, 45356 Essen
+    </div>
+  </div>
+
+  <div class="highlights-grid">
+    <div class="highlight-item">
+      <!-- E.ON Icon: compass -->
+      <svg class="highlight-icon" viewBox="0 0 96 96"><path fill="#EA1B0A" d="m67.989 26.529-26.32 14.85a1 1 0 0 0-.38.38l-14.86 26.35a1 1 0 0 0 1.364 1.361l26.35-14.93c.158-.09.288-.221.378-.38l14.83-26.268a1 1 0 0 0-1.362-1.363M42.359 43.93l1.772 1.766A4.34 4.34 0 0 0 43.46 48a4.385 4.385 0 0 0 4.38 4.38c.86 0 1.658-.258 2.336-.688l1.782 1.787-22.019 12.476zm5.48 6.45A2.38 2.38 0 0 1 45.46 48a2.38 2.38 0 0 1 2.38-2.38A2.38 2.38 0 0 1 50.22 48a2.383 2.383 0 0 1-2.38 2.38zm5.555 1.707-1.821-1.828c.402-.662.647-1.43.647-2.26a4.385 4.385 0 0 0-4.38-4.38c-.843 0-1.624.25-2.293.665l-1.792-1.787 22.09-12.462z"/><path fill="#EA1B0A" d="M87.8 47.89zC87.794 25.893 69.897 8 47.9 8 25.899 8 8 25.899 8 47.9l.002.08-.002.01q.002.006.003.013C8.059 69.956 25.933 87.8 47.9 87.8c22 0 39.9-17.9 39.9-39.9zM48.9 85.775V79.73a1 1 0 1 0-2 0v6.045C26.827 85.25 10.599 69.052 10.028 48.99h5.912a1 1 0 1 0 0-2h-5.917c.479-20.145 16.744-36.44 36.877-36.965v5.915a1 1 0 1 0 2 0v-5.915C69 10.55 85.245 26.792 85.775 46.89H79.86a1 1 0 1 0 0 2h5.915c-.52 20.108-16.769 36.36-36.875 36.885"/></svg>
+      <div class="highlight-content">
+        <h3>eXPEDITION Touren</h3>
+        <p>Geführte Rundgänge durch Europas größtes TestingLab mit Live-Demos.</p>
+      </div>
+    </div>
+
+    <div class="highlight-item">
+      <!-- E.ON Piktogramm: assembler -->
+      <svg class="highlight-icon" viewBox="0 0 96 96"><path fill="#EA1B0A" d="M55.824 68.496a1 1 0 1 0 1.713-1.031c-2.47-4.105-6.805-6.555-11.597-6.555H44.7c-2.09 0-3.79-1.7-3.79-3.79v-1.643c5.1-2.492 8.63-7.718 8.63-13.766v-9.39h.83a3.064 3.064 0 0 0 3.06-3.06v-.83a3.055 3.055 0 0 0-2.65-3.02v-2.75c0-6.248-5.015-13.51-11.48-13.51h-1.608A2.75 2.75 0 0 0 35.46 8h-3.49c-.92 0-1.73.457-2.232 1.15H28.18c-3.431 0-6.444 2.054-8.526 4.908q-.01.01-.023.02c-.007.01-.008.023-.015.033-1.817 2.514-2.916 5.638-2.916 8.55v2.75a3.054 3.054 0 0 0-2.65 3.02v.83a3.063 3.063 0 0 0 3.06 3.06h.82v9.39c0 6.052 3.535 11.28 8.64 13.77v1.64c0 2.089-1.7 3.79-3.79 3.79h-1.24C14.074 60.91 8 66.983 8 74.45v2.96a1 1 0 1 0 2 0v-2.96c0-6.364 5.177-11.54 11.54-11.54h1.24a5.75 5.75 0 0 0 2.846-.755c2.224.917 5.012 1.424 7.894 1.424 3.003 0 5.864-.549 8.14-1.542.885.55 1.924.872 3.04.872h1.24c4.084 0 7.78 2.088 9.884 5.586zM48.78 25.37h-5.292c.022-1.489.34-6.245 3.349-9.193 1.214 2.002 1.943 4.332 1.943 6.483zM31.97 10h3.49c.419 0 .76.34.76.76v7.76a.76.76 0 0 1-.76.76h-3.49a.76.76 0 0 1-.76-.76v-7.76c0-.42.34-.76.76-.76m-3.79 1.15h1.03v7.37a2.763 2.763 0 0 0 2.76 2.76h3.49a2.763 2.763 0 0 0 2.76-2.76v-7.37h1.08c2.46 0 4.687 1.39 6.368 3.394-3.795 3.492-4.169 9.046-4.184 10.826H25.975c-.013-1.756-.373-7.325-4.164-10.826 1.682-2.004 3.91-3.394 6.37-3.394zM18.7 22.66c0-2.15.727-4.477 1.94-6.477 3.003 2.957 3.312 7.723 3.332 9.187H18.7zm-2.65 6.6v-.83c0-.584.475-1.06 1.06-1.06h33.26c.585 0 1.06.476 1.06 1.06v.83a1.06 1.06 0 0 1-1.06 1.06h-1.78c-.017 0-.032-.01-.05-.01H18.93c-.018 0-.033.01-.05.01h-1.77a1.06 1.06 0 0 1-1.06-1.06m3.88 12.45v-9.39h27.61v9.39c0 7.35-5.98 13.33-13.33 13.33h-.95c-7.35 0-13.33-5.98-13.33-13.33m7.43 18.939a5.75 5.75 0 0 0 1.21-3.529v-.82c1.48.477 3.054.74 4.69.74h.95c1.64 0 3.218-.265 4.7-.744v.824c0 1.277.42 2.455 1.124 3.414-1.88.676-4.138 1.046-6.514 1.046-2.221 0-4.35-.337-6.16-.931"/><path fill="#EA1B0A" d="M36.922 49.34a1 1 0 0 0-1.023-1.72c-2.099 1.25-4.226.059-4.332-.002a1 1 0 0 0-1.017 1.723c.086.05 1.462.848 3.292.848.944 0 2.01-.213 3.08-.85zm50.558 3.457a1 1 0 0 0-1.657-.393l-3.609 3.608-2.362-.923-.923-2.363 3.598-3.598a1 1 0 0 0-.397-1.658c-3.064-1.002-6.398-.197-8.697 2.103a8.51 8.51 0 0 0-2.291 7.992l-13.71 13.71a8.52 8.52 0 0 0-7.99 2.289c-2.304 2.305-3.107 5.65-2.092 8.73a.998.998 0 0 0 1.657.394l3.608-3.609 2.362.924.924 2.362-3.598 3.598a1 1 0 0 0 .397 1.657 8.5 8.5 0 0 0 2.648.424 8.54 8.54 0 0 0 6.049-2.526c2.128-2.128 2.969-5.054 2.308-7.928L77.46 63.833a8.57 8.57 0 0 0 7.926-2.305c2.306-2.306 3.108-5.65 2.093-8.73zm-3.505 7.315a6.57 6.57 0 0 1-6.527 1.65 1 1 0 0 0-.995.252l-14.57 14.57a1 1 0 0 0-.25.996c.71 2.342.093 4.78-1.65 6.524a6.56 6.56 0 0 1-4.926 1.933l2.72-2.72a1 1 0 0 0 .224-1.07l-1.32-3.38a1 1 0 0 0-.567-.568l-3.38-1.32a1 1 0 0 0-1.071.224l-2.736 2.736a6.55 6.55 0 0 1 1.93-4.961 6.54 6.54 0 0 1 6.576-1.632 1 1 0 0 0 1.004-.248l14.53-14.53a1 1 0 0 0 .247-1.007 6.51 6.51 0 0 1 1.633-6.574 6.56 6.56 0 0 1 4.925-1.933l-2.719 2.72a1 1 0 0 0-.224 1.07l1.319 3.38a1 1 0 0 0 .567.568l3.38 1.32a1 1 0 0 0 1.072-.224l2.736-2.736a6.55 6.55 0 0 1-1.928 4.96"/></svg>
+      <div class="highlight-content">
+        <h3>Workshops</h3>
+        <p>Praxisorientierte Sessions zu Energie und Mobilität.</p>
+      </div>
+    </div>
+
+    <div class="highlight-item">
+      <!-- E.ON Piktogramm: bulb -->
+      <svg class="highlight-icon" viewBox="0 0 96 96"><path fill="#EA1B0A" fill-rule="evenodd" d="M47 21a1 1 0 1 0 2 0V9a1 1 0 1 0-2 0zM22 48a1 1 0 0 1-1 1H9a1 1 0 1 1 0-2h12a1 1 0 0 1 1 1m66 0a1 1 0 0 1-1 1H75a1 1 0 1 1 0-2h12a1 1 0 0 1 1 1M66.293 29.707a1 1 0 0 1 0-1.414l8.5-8.5a1 1 0 0 1 1.414 1.414l-8.5 8.5a1 1 0 0 1-1.414 0M44 77a1 1 0 1 0 0 2h8a1 1 0 1 0 0-2zm4-47c-9.954 0-18 7.96-18 17.75 0 3.816.963 7.316 2.814 10.17C34.822 61.017 37 64.61 37 68.663A4.337 4.337 0 0 0 41.337 73h13.326A4.337 4.337 0 0 0 59 68.663c0-4.053 2.178-7.646 4.186-10.743C65.036 55.066 66 51.566 66 47.75 66 37.96 57.954 30 48 30M35 68.663a6.34 6.34 0 0 0 4 5.892V80c0 1.403.963 2.58 2.264 2.909a7.002 7.002 0 0 0 13.472 0A3 3 0 0 0 57 80v-5.445c2.343-.93 4-3.217 4-5.892 0-3.385 1.825-6.51 3.864-9.655C66.95 55.788 68 51.901 68 47.75 68 36.83 59.033 28 48 28s-20 8.83-20 19.75c0 4.15 1.049 8.039 3.136 11.258C33.175 62.152 35 65.278 35 68.663M52.584 83h-9.168a5.002 5.002 0 0 0 9.168 0M41 75v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5zM29.707 28.293a1 1 0 0 1-1.414 1.414l-8.5-8.5a1 1 0 0 1 1.414-1.414z" clip-rule="evenodd"/></svg>
+      <div class="highlight-content">
+        <h3>Bühnenprogramm</h3>
+        <p>Keynotes und Panels mit Branchenexperten.</p>
+      </div>
+    </div>
+
+    <div class="highlight-item">
+      <!-- E.ON Piktogramm: dialogue -->
+      <svg class="highlight-icon" viewBox="0 0 96 96"><path fill="#EA1B0A" fill-rule="evenodd" d="M40.818 27A2.82 2.82 0 0 0 38 29.818v5.455a2.82 2.82 0 0 0 2.818 2.818h.515v3.695c0 .933 1.09 1.443 1.806.844l5.428-4.54h3.615A2.82 2.82 0 0 0 55 35.274v-5.455A2.82 2.82 0 0 0 52.182 27zM40 29.818c0-.452.366-.818.818-.818h11.364c.452 0 .818.366.818.818v5.455a.82.82 0 0 1-.818.818H48.24a1.1 1.1 0 0 0-.706.256l-4.202 3.513v-2.67a1.1 1.1 0 0 0-1.1-1.1h-1.415a.82.82 0 0 1-.818-.817zm-11.821 6.221a3.77 3.77 0 0 0-2.428.883 3.8 3.8 0 0 0-1.507-.313c-1.981 0-3.59 1.522-3.79 3.448-1.92.21-3.394 1.858-3.394 3.832 0 .73.201 1.415.551 1.998a3.87 3.87 0 0 0-.551 1.998c0 2.115 1.691 3.855 3.81 3.855h.074c.34 1.795 1.046 3.172 2.093 4.147a4.525 4.525 0 0 1-4.513 4.202A6.524 6.524 0 0 0 12 66.613V79.04a1 1 0 1 0 2 0V66.613a4.524 4.524 0 0 1 4.524-4.524 6.5 6.5 0 0 0 2.899-.678c1.99 1.622 4.447 2.59 7.113 2.59 2.65 0 5.093-.957 7.078-2.561.86.416 1.825.649 2.844.649A4.54 4.54 0 0 1 43 66.63v12.408a1 1 0 1 0 2 0V66.63a6.54 6.54 0 0 0-6.542-6.542 4.54 4.54 0 0 1-4.542-4.542v-.239q0-.06-.007-.12c.747-.91 1.276-2.062 1.552-3.448h.027c2.119 0 3.81-1.74 3.81-3.855 0-.933-.328-1.79-.876-2.46a3.9 3.9 0 0 0 .316-1.536 3.85 3.85 0 0 0-2.823-3.724c-.15-1.977-1.781-3.556-3.8-3.556-.535 0-1.045.112-1.507.314a3.77 3.77 0 0 0-2.429-.884zm-1.445 2.736c.335-.453.86-.736 1.445-.736s1.11.284 1.445.736a1 1 0 0 0 1.41.2 1.77 1.77 0 0 1 1.081-.366c.986 0 1.811.816 1.811 1.855q0 .194-.037.375a1 1 0 0 0 1.037 1.195c.986 0 1.812.816 1.812 1.855 0 .422-.137.808-.367 1.118a1 1 0 0 0 .197 1.39c.443.338.73.876.73 1.488 0 1.039-.825 1.855-1.81 1.855s-1.811-.816-1.811-1.855c0-.422.136-.808.366-1.118a1 1 0 0 0-.197-1.39 2 2 0 0 1-.274-.257 1 1 0 0 0-1.226-.228 1.61 1.61 0 0 1-1.94-.341 1 1 0 0 0-1.659.285c-.54 1.274-1.781 2.152-3.211 2.152a3.4 3.4 0 0 1-1.45-.32 1 1 0 0 0-1.415 1.013q.01.1.01.204c0 1.039-.825 1.855-1.81 1.855s-1.811-.816-1.811-1.855c0-.51.2-.969.523-1.303a1 1 0 0 0 0-1.39 1.87 1.87 0 0 1-.523-1.303c0-1.039.825-1.855 1.81-1.855q.212.001.407.047a1 1 0 0 0 1.203-1.195 2 2 0 0 1-.047-.422c0-1.04.826-1.855 1.811-1.855.405 0 .778.135 1.08.366a1 1 0 0 0 1.41-.2M28.536 62c-1.981 0-3.838-.655-5.416-1.805a6.5 6.5 0 0 0 1.758-3.142c.803.327 1.675.498 2.575.556q.36.032.732.032.338 0 .665-.03c1.13-.077 2.213-.352 3.174-.873.25 1.36.92 2.572 1.872 3.497C32.33 61.36 30.494 62 28.536 62m-.35-6.368q.257 0 .503-.015a4.4 4.4 0 0 0 2.77-1.308c.763-.773 1.362-1.904 1.672-3.395a3.87 3.87 0 0 1-1.37-3.84 3.6 3.6 0 0 1-1.78-.379 5.47 5.47 0 0 1-5.433 2.202 3.87 3.87 0 0 1-1.352 2.041c.297 1.642.9 2.765 1.654 3.49.712.685 1.634 1.085 2.75 1.187q.286.017.586.017M70.182 16A2.82 2.82 0 0 1 73 18.818v5.455a2.82 2.82 0 0 1-2.818 2.818h-.515v3.695c0 .933-1.09 1.443-1.806.844l-5.429-4.54h-3.614A2.82 2.82 0 0 1 56 24.274v-5.455A2.82 2.82 0 0 1 58.818 16zM71 18.818a.82.82 0 0 0-.818-.818H58.818a.82.82 0 0 0-.818.818v5.455c0 .452.366.818.818.818h3.941c.258 0 .508.09.706.256l4.202 3.513v-2.67a1.1 1.1 0 0 1 1.1-1.1h1.415a.82.82 0 0 0 .818-.817z" clip-rule="evenodd"/><path fill="#EA1B0A" d="M64.35 52.074a1 1 0 0 1 1.287-.586.96.96 0 0 0 .598.003.96.96 0 0 0 .502-.328 1 1 0 0 1 .827-.405 1 1 0 0 1 .823.403.97.97 0 0 0 .505.33.96.96 0 0 0 .598-.003.997.997 0 0 1 1.285.585 1.003 1.003 0 0 1-.586 1.289 2.95 2.95 0 0 1-1.867.048 3 3 0 0 1-.762-.341q-.352.218-.763.341a2.95 2.95 0 0 1-1.866-.048 1 1 0 0 1-.582-1.288z"/><path fill="#EA1B0A" fill-rule="evenodd" d="M56.448 46.305c0 2.379 1.17 4.752 2.957 6.761a1 1 0 0 0 .172.23l2.49 2.503c-.086 2.436-2.088 4.4-4.532 4.4A6.535 6.535 0 0 0 51 66.734V79a1 1 0 0 0 2 0V66.734a4.535 4.535 0 0 1 4.535-4.535 6.5 6.5 0 0 0 2.966-.716c2 1.631 4.473 2.606 7.16 2.606 2.63 0 5.058-.936 7.035-2.507a6.5 6.5 0 0 0 2.765.617 4.535 4.535 0 0 1 4.535 4.535V79a1 1 0 0 0 2 0V66.734a6.535 6.535 0 0 0-6.535-6.535c-2.498 0-4.535-2.052-4.535-4.563q0-.086-.014-.167l1.181-1.188a13.3 13.3 0 0 0 2.844-3.568c.773-1.415 1.272-2.967 1.272-4.408C78.21 40.558 73.28 36 67.33 36c-5.952 0-10.881 4.558-10.881 10.305zm2 0c0-4.531 3.918-8.305 8.88-8.305s8.881 3.774 8.881 8.305c0 1.008-.36 2.227-1.027 3.449-.278.51-.604 1.007-.966 1.478a12.39 12.39 0 0 0-6.237-8.712 1 1 0 0 0-.962 0c-3.242 1.778-5.76 5.013-6.431 8.852-1.37-1.658-2.138-3.443-2.138-5.067m9.05-1.75c-2.956 1.825-5.05 5.084-5.088 8.753l2.519 2.532a3.376 3.376 0 0 0 4.793 0l2.586-2.6a1 1 0 0 1 .091-.126 10.38 10.38 0 0 0-4.902-8.56zM62.175 60.25a6.6 6.6 0 0 0 1.62-2.734 5.376 5.376 0 0 0 7.333-.256 6.6 6.6 0 0 0 1.828 3.124c-1.55 1.087-3.364 1.704-5.297 1.704-2.011 0-3.894-.669-5.484-1.838" clip-rule="evenodd"/></svg>
+      <div class="highlight-content">
+        <h3>Networking</h3>
+        <p>Vernetzen Sie sich und knüpfen Sie wertvolle Kontakte.</p>
+      </div>
+    </div>
+
+    <div class="highlight-item">
+      <!-- E.ON Icon: customer_service -->
+      <svg class="highlight-icon" viewBox="0 0 96 96"><path fill="#EA1B0A" d="M50.408 54.231c-2.24 1.338-4.517.057-4.62-.004a1 1 0 0 0-1.017 1.723c.089.053 1.53.889 3.443.889.988 0 2.1-.223 3.22-.89a1 1 0 1 0-1.026-1.718"/><path fill="#EA1B0A" d="M60.97 68.26h-1.31a4.054 4.054 0 0 1-4.05-4.05v-2.39a1 1 0 0 0-1.39-.92c-.715.303-1.408.538-2.12.722-1.123.29-2.3.438-3.5.438h-1c-7.786 0-14.12-6.334-14.12-14.12v-1.559c.001-.034.01-.066.01-.101V34.853l.304.002c4.21 0 16.574-.62 20.514-7.685 1.22 2.372 3.745 5.843 8.412 7.47v9.223l-.15 5.491a9.5 9.5 0 0 1-1.764 5.26 2.48 2.48 0 0 0-1.716-.694h-3.26a2.493 2.493 0 0 0-2.49 2.49v.94a2.493 2.493 0 0 0 2.49 2.49h3.26a2.493 2.493 0 0 0 2.49-2.49v-.513c1.853-2.058 2.917-4.675 2.99-7.43l.012-.433a2.9 2.9 0 0 0 1.088.216h3.18a2.914 2.914 0 0 0 2.91-2.91V31.96a2.914 2.914 0 0 0-2.91-2.91h-.65v-2.36C68.2 16.936 59.193 9 48.12 9s-20.08 7.936-20.08 17.69v2.36h-.64a2.913 2.913 0 0 0-2.91 2.91v14.32a2.913 2.913 0 0 0 2.91 2.91h3.18c.336 0 .654-.069.955-.174.393 5.913 3.98 10.952 9.055 13.417v1.777a4.054 4.054 0 0 1-4.05 4.05h-1.31C27.383 68.26 21 74.643 21 82.49v3.12a1 1 0 1 0 2 0v-3.12c0-6.744 5.486-12.23 12.23-12.23h1.31c1.095 0 2.12-.297 3.006-.807 2.34.97 5.281 1.507 8.324 1.507 3.175 0 6.192-.58 8.584-1.629.93.585 2.028.929 3.206.929h1.31c6.743 0 12.23 5.486 12.23 12.23v3.12a1 1 0 1 0 2 0v-3.12c0-7.846-6.384-14.23-14.23-14.23m-1.39-10.91c0 .27-.22.49-.49.49h-3.26a.49.49 0 0 1-.49-.49v-.94c0-.27.22-.49.49-.49h3.26c.27 0 .49.22.49.49zm-4.336-33.126a1 1 0 0 0-.964-.734h-.02c-.457.01-.85.327-.954.773-1.889 8.073-15.941 8.596-19.816 8.585v-.71c.11-7.692 6.393-13.918 14.11-13.918h1c7.786 0 14.12 6.334 14.12 14.12v.172c-5.746-2.381-7.46-8.228-7.476-8.288M69.76 31.96v14.32a.91.91 0 0 1-.91.91h-3.18a.91.91 0 0 1-.91-.91V31.96a.91.91 0 0 1 .91-.91h3.18a.91.91 0 0 1 .91.91m-39.84-5.27c0-8.718 8.164-15.81 18.2-15.81s18.2 7.092 18.2 15.81v2.36h-.65c-.445 0-.863.109-1.24.288-1.413-7.457-7.968-13.118-15.83-13.118h-1c-7.853 0-14.404 5.648-15.825 13.093a2.9 2.9 0 0 0-1.195-.263h-.66zm.66 20.5H27.4a.91.91 0 0 1-.91-.91V31.96a.91.91 0 0 1 .91-.91h3.18a.91.91 0 0 1 .91.91v.177c0 .069-.01.135-.01.203v1.334c-.006.038-.027.07-.028.11-.003.064.019.122.028.184V46.33a.906.906 0 0 1-.9.86m10.696 20.773a6 6 0 0 0 1.314-3.753v-.958c1.58.518 3.26.808 5.01.808h1a16 16 0 0 0 5.01-.797v.947a6 6 0 0 0 1.215 3.621c-2 .73-4.413 1.129-6.955 1.129-2.376 0-4.667-.353-6.594-.997"/></svg>
+      <div class="highlight-content">
+        <h3>Expertenberatung</h3>
+        <p>Individuelle Gespräche mit unseren Spezialisten.</p>
+      </div>
+    </div>
+
+    <div class="highlight-item">
+      <!-- E.ON Icon: flash -->
+      <svg class="highlight-icon" viewBox="0 0 96 96"><path fill="#EA1B0A" fill-rule="evenodd" d="M53.66 9.41c1.152-1.823 3.975-.783 3.67 1.351L53.316 38.86a1 1 0 0 0 .99 1.141h12.062c2.364 0 3.799 2.606 2.535 4.604L42.34 86.591c-1.153 1.822-3.975.782-3.67-1.352l4.014-28.098a1 1 0 0 0-.99-1.141H29.632c-2.364 0-3.8-2.606-2.535-4.604zm1.69 1.068-4.014 28.098A3 3 0 0 0 54.306 42h12.062a1 1 0 0 1 .845 1.535L40.65 85.522l4.014-28.098A3 3 0 0 0 41.694 54H29.632a1 1 0 0 1-.845-1.535z" clip-rule="evenodd"/></svg>
+      <div class="highlight-content">
+        <h3>Live erleben</h3>
+        <p>Testen Sie neueste Ladetechnologien im Praxiseinsatz.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-section">
+    <div class="cta-text">
+      <strong>Jetzt anmelden:</strong> <span class="cta-url">eon-drive.de/expedition2026</span>
+    </div>
+    <div class="cta-code">Code: expedition26</div>
+  </div>
+
+  <p class="closing">
+    Die Teilnahme ist für Sie selbstverständlich kostenfrei – it's on us. Wir freuen uns darauf, Sie persönlich in Essen begrüßen zu dürfen.
+  </p>
+
+  <div class="signature">
+    <p>Mit freundlichen Grüßen</p>
+    <p class="signature-line">Ihr E.ON Team</p>
+  </div>
+</div>
+
+<!-- SEITE 2: Datenschutz (Rückseite) -->
+<div class="page page-2">
+  <div class="header">
+    <svg class="logo" viewBox="0 0 103 30">
+      <path fill="#EA1B0A" d="M102.303 11.1c0 3.431-4.078 15.178-4.747 16.94-.44 1.159-1.283 1.323-2.374 1.323-1.976 0-3.466-.471-4.193-1.053a.66.66 0 0 1-.21-.754c.742-2.215 3.562-10.192 3.562-11.916 0-.943-.28-1.652-1.22-1.652-5.707 0-16.19 12.184-18.137 14.362-.637.712-1.57.862-2.66.862-1.35 0-2.787-.716-2.924-.787-.427-.22-.447-.465-.32-.98l.358-1.457c.655-2.668 4.052-12.539 6.407-17.888.1-.226.198-.414.71-.494.237-.037 1.016-.219 2.101-.219.796 0 2.343.057 3.118.473 0 0 .006-.012.006 1.29 0 .563.062 2.475 1.86 2.475 3.035 0 8.544-5.213 13.415-5.213 4.283 0 5.248 2.645 5.248 4.689m-60.595 4.313c0 .712-.83 2.672-.946 2.962-.746 1.84-2.7 2.138-4.076 2.138-2.064 0-2.773-.742-2.773-1.913 0-.905.762-2.47.862-2.7.93-2.13 2.593-2.362 4.234-2.362 1.392 0 2.699.58 2.699 1.875m-17.65-4.5c0-1.357-.064-3.3-1.124-3.3-3.45 0-9.51 5.28-10.118 5.887-.45.45-.114.412.487.412h7.757c2.748 0 2.998-.462 2.998-3m8.281.712c0 6.647-4.086 8.025-8.619 8.025h-3.184c-3.184 0-9.594-.188-9.594-.188-.514-.01-.9-.112-.9.188 0 2.168 2.451 5.438 6.184 5.438 2.94 0 4.834-1.838 5.246-2.273 0 0 3.378-.39 5.546-.39 2.105 0 5.209.337 5.209 1.537 0 2.342-7.6 6.038-13.977 6.038C8.648 30 0 24.78 0 18.488 0 7.943 20.337 0 26.269 0c5.342 0 6.07 8.514 6.07 11.625m25.482-.225c-.723 0-1.798.113-2.286.787-1.826 2.53-3.035 8.854-3.035 10.613 0 1.201.834 1.125 1.948 1.125.649 0 1.695.016 2.286-.6 1.604-1.671 2.988-9.247 2.988-10.615 0-.973-.07-1.31-1.9-1.31m12.066-.338c0 2.888-2.849 9.227-3.764 10.988-3.827 7.362-8.939 7.313-14.71 7.313-2.82 0-9.106.032-9.106-5.25 0-2.363 2.057-6.694 3.747-10.8.719-1.746 3.78-7.613 14.203-7.613 4.299 0 9.63.675 9.63 5.362"/>
+    </svg>
+  </div>
+
+  <div class="privacy-section">
+    <h2 class="privacy-title">Hinweise zum Datenschutz</h2>
+
+    <div class="privacy-text">
+      Wir, die E.ON Energie Deutschland GmbH, Arnulfstraße 203, 80634 München, als für die Verarbeitung Ihrer Daten Verantwortlicher, haben das berechtigte Interesse gemäß Art. 6 Abs. 1 lit. f) DSGVO, Sie als Kunden für die Belieferung mit Energielösungen zu gewinnen, und haben Ihre personenbezogenen Daten (Name, Anschrift, ggf. E-Mail-Adresse) zu dem Zweck verarbeitet, Ihnen diese Einladung zur E.ON eXPEDITION 2026 zukommen zu lassen.
+
+      Sie haben unter den gesetzlichen Voraussetzungen das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16 DSGVO), Löschung (Art. 17 DSGVO), Einschränkung der Verarbeitung (Art. 18 DSGVO) und Übertragbarkeit Ihrer Daten (Art. 20 DSGVO).
+
+      Zudem können Sie sich jederzeit mit einer Beschwerde an uns unter der unten genannten Kontaktadresse sowie an eine Aufsichtsbehörde wenden. Für uns ist zuständig das Bayerische Landesamt für Datenschutzaufsicht, Postfach 606, 91511 Ansbach.
+
+      Gemäß Art. 21 Abs. 1 und 2 DSGVO können Sie bei uns jederzeit der Verwendung Ihrer Daten aufgrund unseres berechtigten Interesses oder für Werbezwecke widersprechen. Sie können den Widerspruch an E.ON Energie Deutschland GmbH (Stichwort: Datenschutz), Postfach 14 75, 84001 Landshut senden oder per E-Mail an: kundenservice@eon.de.
+
+      Unseren Datenschutzbeauftragten erreichen Sie unter E.ON Energie Deutschland GmbH, Datenschutzbeauftragter, Brüsseler Platz 1, 45131 Essen, E-Mail: edg-datenschutz@eon.com. Eine automatische Entscheidungsfindung oder ein Profiling im Sinne des Art. 22 DSGVO findet nicht statt. Weitere Informationen zum Datenschutz finden Sie unter www.eon.de/datenschutz.
+    </div>
+  </div>
+
+  <div class="footer-note">
+    E.ON Energie Deutschland GmbH · Brüsseler Platz 1 · 45131 Essen · Geschäftsführer: Filip Thon (Vors.), Victoria Ossadnik, Thomas König · Amtsgericht München HRB 163364
+  </div>
+</div>
+
+</body>
+</html>

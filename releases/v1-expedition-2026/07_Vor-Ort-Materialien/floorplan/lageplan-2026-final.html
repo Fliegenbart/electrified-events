@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>E.ON Testing Lab - Lageplan eXPEDITION 2026</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      --eon-red: #EA1B0A;
+      --eon-dark-red: #B81702;
+      --eon-purple: #7B1FA2;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: linear-gradient(155deg, #EA1B0A 0%, #C41508 35%, #9C1B6B 100%);
+    }
+
+    .container {
+      width: 100%;
+      height: 100%;
+      display: flex;
+    }
+
+    /* ==================== MAP AREA ==================== */
+    .map-area {
+      flex: 1;
+      padding: 36px 30px 30px 44px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .title {
+      font-size: 58px;
+      font-weight: 700;
+      color: white;
+      font-style: italic;
+      margin-bottom: 16px;
+    }
+
+    .map-canvas {
+      flex: 1;
+      position: relative;
+    }
+
+    /* ==================== GEBÄUDE ==================== */
+    .building {
+      position: absolute;
+      background: #E5E1DC;
+      box-shadow: inset 0 0 0 3px #D5D0CA;
+    }
+
+    /* Hauptgebäude - horizontaler Teil oben (Station 3, 2, 1) */
+    .building-main-top {
+      top: 50px;
+      left: 60px;
+      width: 780px;
+      height: 180px;
+      border-radius: 4px;
+    }
+
+    /* Hauptgebäude - vertikaler Teil links (Teil von Station 3) */
+    .building-main-left {
+      top: 50px;
+      left: 60px;
+      width: 160px;
+      height: 320px;
+      border-radius: 4px;
+    }
+
+    /* Nebengebäude rechts (Bühne, Check-In) */
+    .building-right {
+      top: 50px;
+      left: 660px;
+      width: 200px;
+      height: 260px;
+      border-radius: 4px;
+    }
+
+    /* Station 4 - separates Gebäude */
+    .building-station4 {
+      top: 400px;
+      left: 60px;
+      width: 120px;
+      height: 140px;
+      border-radius: 4px;
+    }
+
+    /* Innenwände */
+    .wall {
+      position: absolute;
+      background: #C8C3BD;
+    }
+
+    .wall-1 { top: 50px; left: 220px; width: 4px; height: 180px; }
+    .wall-2 { top: 50px; left: 440px; width: 4px; height: 180px; }
+    .wall-3 { top: 140px; left: 660px; width: 200px; height: 4px; }
+    .wall-4 { top: 50px; left: 760px; width: 4px; height: 90px; }
+
+    /* ==================== STATIONEN ==================== */
+    .station-label {
+      position: absolute;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 15px;
+      color: white;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+    }
+
+    .station-purple { background: var(--eon-purple); }
+    .station-red { background: var(--eon-red); }
+
+    /* ==================== BÜHNE ==================== */
+    .buehne {
+      position: absolute;
+      top: 150px;
+      left: 680px;
+      width: 140px;
+      height: 65px;
+      background: var(--eon-red);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 16px;
+      box-shadow: 0 6px 20px rgba(234,27,10,0.5);
+    }
+
+    /* ==================== LOUNGE ==================== */
+    .lounge {
+      position: absolute;
+      top: 250px;
+      left: 230px;
+      width: 130px;
+      height: 70px;
+      background: var(--eon-purple);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    /* ==================== BASECAMP ==================== */
+    .basecamp {
+      position: absolute;
+      top: 250px;
+      left: 380px;
+      width: 160px;
+      height: 90px;
+      background: rgba(255,255,255,0.95);
+      border-radius: 8px;
+      border: 3px solid var(--eon-purple);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .basecamp-title {
+      background: var(--eon-purple);
+      color: white;
+      padding: 4px 14px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+
+    /* ==================== WORKSHOPS ==================== */
+    .workshops {
+      position: absolute;
+      top: 225px;
+      left: 755px;
+      width: 45px;
+      height: 130px;
+      background: var(--eon-purple);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 12px;
+      writing-mode: vertical-rl;
+    }
+
+    /* ==================== CHECK-IN ==================== */
+    .checkin {
+      position: absolute;
+      top: 225px;
+      left: 820px;
+      width: 100px;
+      height: 70px;
+      background: white;
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    }
+
+    .checkin-label {
+      font-weight: 700;
+      font-size: 14px;
+      color: #333;
+    }
+
+    /* ==================== AMENITIES ==================== */
+    .amenity {
+      position: absolute;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: white;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    .wc {
+      width: 52px;
+      height: 52px;
+      background: var(--eon-purple);
+      font-size: 16px;
+    }
+
+    .garderobe {
+      width: 52px;
+      height: 52px;
+      background: #333;
+      font-size: 22px;
+    }
+
+    .catering {
+      width: 56px;
+      height: 56px;
+      background: var(--eon-purple);
+      font-size: 26px;
+    }
+
+    .parking {
+      background: #3B82F6;
+      padding: 12px 20px;
+      border-radius: 24px;
+      font-size: 14px;
+      gap: 8px;
+    }
+
+    /* ==================== CHARGERS ==================== */
+    .charger-row {
+      position: absolute;
+      display: flex;
+      gap: 10px;
+    }
+
+    .charger {
+      width: 14px;
+      height: 14px;
+      background: #333;
+      border-radius: 50%;
+      border: 2px solid #4CAF50;
+      box-shadow: 0 0 10px rgba(76,175,80,0.7);
+    }
+
+    /* ==================== TRUCKS ==================== */
+    .truck {
+      position: absolute;
+      display: flex;
+      align-items: center;
+    }
+
+    .truck-body {
+      width: 85px;
+      height: 30px;
+      background: linear-gradient(180deg, #F5F5F5 0%, #E0E0E0 100%);
+      border-radius: 3px;
+      border: 1px solid #BDBDBD;
+    }
+
+    .truck-cab {
+      width: 30px;
+      height: 30px;
+      background: linear-gradient(180deg, #9E9E9E 0%, #757575 100%);
+      border-radius: 3px;
+      margin-left: -3px;
+    }
+
+    /* ==================== TOUR PATH ==================== */
+    .tour-path {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .tour-path path {
+      fill: none;
+      stroke: var(--eon-red);
+      stroke-width: 3;
+      stroke-dasharray: 10 6;
+      opacity: 0.7;
+    }
+
+    /* ==================== MARKERS ==================== */
+    .marker {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      background: #1A1A1A;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 800;
+      font-size: 17px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    /* ==================== EINGANG / EINFAHRT ==================== */
+    .entrance {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .entrance-arrow {
+      color: var(--eon-red);
+      font-size: 28px;
+      font-weight: 700;
+    }
+
+    .entrance-label {
+      color: white;
+      font-weight: 700;
+      font-size: 13px;
+      margin-top: 2px;
+    }
+
+    /* ==================== VEGETATION ==================== */
+    .vegetation {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 340px;
+      height: 100px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+
+    .bush {
+      border-radius: 50% 50% 45% 45%;
+      flex-shrink: 0;
+    }
+
+    /* ==================== ZUFAHRT ==================== */
+    .zufahrt-area {
+      position: absolute;
+      bottom: 50px;
+      left: 500px;
+      width: 280px;
+      height: 160px;
+    }
+
+    .zufahrt-area svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .zufahrt-area path {
+      fill: rgba(255,255,255,0.12);
+    }
+
+    /* ==================== FOOTER ==================== */
+    .map-footer {
+      position: absolute;
+      bottom: 110px;
+      left: 44px;
+    }
+
+    .expedition-logo {
+      font-family: Georgia, serif;
+      font-size: 40px;
+      font-style: italic;
+      color: white;
+    }
+
+    .expedition-logo span { font-weight: 700; }
+
+    .expedition-year {
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      color: rgba(255,255,255,0.6);
+    }
+
+    /* ==================== LEGEND ==================== */
+    .legend-area {
+      width: 320px;
+      background: white;
+      padding: 44px 28px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .legend-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--eon-red);
+      margin-bottom: 28px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .legend-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: #1A1A1A;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+
+    .legend-text-title {
+      font-size: 12px;
+      color: #666;
+    }
+
+    .legend-text-desc {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--eon-red);
+    }
+
+    .legend-footer {
+      margin-top: auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="map-area">
+      <h1 class="title">Lageplan</h1>
+
+      <div class="map-canvas">
+        <!-- GEBÄUDE -->
+        <div class="building building-main-top"></div>
+        <div class="building building-main-left"></div>
+        <div class="building building-right"></div>
+        <div class="building building-station4"></div>
+
+        <!-- INNENWÄNDE -->
+        <div class="wall wall-1"></div>
+        <div class="wall wall-2"></div>
+        <div class="wall wall-3"></div>
+        <div class="wall wall-4"></div>
+
+        <!-- STATIONEN -->
+        <div class="station-label station-purple" style="top: 70px; left: 85px;">Station 3</div>
+        <div class="station-label station-purple" style="top: 70px; left: 290px;">Station 2</div>
+        <div class="station-label station-red" style="top: 70px; left: 520px;">Station 1</div>
+        <div class="station-label station-red" style="top: 425px; left: 75px;">Station 4</div>
+
+        <!-- BÜHNE -->
+        <div class="buehne">Bühne</div>
+
+        <!-- LOUNGE -->
+        <div class="lounge">Lounge</div>
+
+        <!-- BASECAMP -->
+        <div class="basecamp">
+          <div class="basecamp-title">Basecamp</div>
+          <span style="font-size: 24px;">🍽</span>
+        </div>
+
+        <!-- WORKSHOPS -->
+        <div class="workshops">Workshops</div>
+
+        <!-- CHECK-IN -->
+        <div class="checkin">
+          <span class="checkin-label">Check In</span>
+        </div>
+
+        <!-- GARDEROBE & WC OBEN -->
+        <div class="amenity garderobe" style="top: 65px; left: 770px;">👔</div>
+        <div class="amenity wc" style="top: 65px; left: 830px;">WC</div>
+
+        <!-- WC UNTEN -->
+        <div class="amenity wc" style="top: 490px; left: 80px;">WC</div>
+
+        <!-- CATERING -->
+        <div class="amenity catering" style="top: 360px; left: 440px;">🍽</div>
+
+        <!-- CHARGERS -->
+        <div class="charger-row" style="top: 120px; left: 90px;">
+          <div class="charger"></div>
+          <div class="charger"></div>
+          <div class="charger"></div>
+          <div class="charger"></div>
+          <div class="charger"></div>
+        </div>
+        <div class="charger-row" style="top: 120px; left: 300px;">
+          <div class="charger"></div>
+          <div class="charger"></div>
+          <div class="charger"></div>
+          <div class="charger"></div>
+          <div class="charger"></div>
+        </div>
+
+        <!-- TRUCKS -->
+        <div class="truck" style="top: 280px; left: 90px; transform: rotate(-90deg);">
+          <div class="truck-body"></div>
+          <div class="truck-cab"></div>
+        </div>
+        <div class="truck" style="top: 420px; left: 250px;">
+          <div class="truck-body"></div>
+          <div class="truck-cab"></div>
+        </div>
+        <div class="truck" style="top: 460px; left: 250px;">
+          <div class="truck-body"></div>
+          <div class="truck-cab"></div>
+        </div>
+
+        <!-- TOUR PATH -->
+        <svg class="tour-path" viewBox="0 0 1000 600">
+          <path d="M 870 310
+                   C 820 310, 800 280, 800 280
+                   L 600 280
+                   L 600 340
+                   L 450 340
+                   L 450 300
+                   L 350 300
+                   L 350 340
+                   L 180 340
+                   L 180 450
+                   L 140 450"/>
+        </svg>
+
+        <!-- TOUR MARKERS -->
+        <div class="marker" style="top: 130px; left: 620px;">1</div>
+        <div class="marker" style="top: 270px; left: 290px;">2</div>
+        <div class="marker" style="top: 250px; left: 700px;">3</div>
+        <div class="marker" style="top: 355px; left: 500px;">4</div>
+
+        <!-- PARKING -->
+        <div class="amenity parking" style="top: 460px; left: 600px;">🚗 Parkplatz</div>
+
+        <!-- EINGANG -->
+        <div class="entrance" style="top: 315px; left: 870px;">
+          <div class="entrance-arrow">↑</div>
+          <div class="entrance-label">Eingang</div>
+        </div>
+
+        <!-- EINFAHRT -->
+        <div class="entrance" style="bottom: 130px; left: 560px;">
+          <div class="entrance-arrow">↑</div>
+          <div class="entrance-label">Einfahrt</div>
+        </div>
+
+        <!-- ZUFAHRT AREA -->
+        <div class="zufahrt-area">
+          <svg viewBox="0 0 280 160">
+            <path d="M 0 0 L 140 0 Q 200 0, 240 60 L 280 160 L 220 160 L 180 80 Q 160 50, 120 50 L 0 50 Z"/>
+          </svg>
+        </div>
+
+        <!-- VEGETATION -->
+        <div class="vegetation">
+          <div class="bush" style="width: 70px; height: 55px; background: #8B4513; margin-left: 0;"></div>
+          <div class="bush" style="width: 95px; height: 75px; background: #9ACD32; margin-left: -15px;"></div>
+          <div class="bush" style="width: 65px; height: 50px; background: #6B8E23; margin-left: -12px;"></div>
+          <div class="bush" style="width: 110px; height: 85px; background: #ADCF4F; margin-left: -20px;"></div>
+          <div class="bush" style="width: 55px; height: 42px; background: #8B5A2B; margin-left: -10px;"></div>
+          <div class="bush" style="width: 85px; height: 68px; background: #9ACD32; margin-left: -15px;"></div>
+          <div class="bush" style="width: 100px; height: 78px; background: #6B8E23; margin-left: -18px;"></div>
+          <div class="bush" style="width: 75px; height: 58px; background: #ADCF4F; margin-left: -14px;"></div>
+          <div class="bush" style="width: 90px; height: 72px; background: #8B4513; margin-left: -16px;"></div>
+          <div class="bush" style="width: 60px; height: 48px; background: #9ACD32; margin-left: -10px;"></div>
+          <div class="bush" style="width: 120px; height: 90px; background: #6B8E23; margin-left: -22px;"></div>
+          <div class="bush" style="width: 80px; height: 62px; background: #8B5A2B; margin-left: -15px;"></div>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="map-footer">
+          <div class="expedition-logo">e<span>X</span>PEDITION</div>
+          <div class="expedition-year">2026</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LEGEND -->
+    <div class="legend-area">
+      <h2 class="legend-title">Ihre Highlights</h2>
+
+      <div class="legend-item">
+        <div class="legend-icon">1</div>
+        <div>
+          <div class="legend-text-title">eXPEDITION</div>
+          <div class="legend-text-desc">Bühnenprogramm</div>
+        </div>
+      </div>
+
+      <div class="legend-item">
+        <div class="legend-icon">2</div>
+        <div>
+          <div class="legend-text-title">eXPEDITION</div>
+          <div class="legend-text-desc">Touren</div>
+        </div>
+      </div>
+
+      <div class="legend-item">
+        <div class="legend-icon">3</div>
+        <div>
+          <div class="legend-text-title">eXPEDITION</div>
+          <div class="legend-text-desc">Workshops</div>
+        </div>
+      </div>
+
+      <div class="legend-item">
+        <div class="legend-icon">4</div>
+        <div>
+          <div class="legend-text-title">Persönliche</div>
+          <div class="legend-text-desc">Beratung</div>
+        </div>
+      </div>
+
+      <div class="legend-footer">
+        <svg width="103" height="30" viewBox="0 0 103 30">
+          <path fill="#EA1B0A" d="M102.303 11.1c0 3.431-4.078 15.178-4.747 16.94-.44 1.159-1.283 1.323-2.374 1.323-1.976 0-3.466-.471-4.193-1.053a.66.66 0 0 1-.21-.754c.742-2.215 3.562-10.192 3.562-11.916 0-.943-.28-1.652-1.22-1.652-5.707 0-16.19 12.184-18.137 14.362-.637.712-1.57.862-2.66.862-1.35 0-2.787-.716-2.924-.787-.427-.22-.447-.465-.32-.98l.358-1.457c.655-2.668 4.052-12.539 6.407-17.888.1-.226.198-.414.71-.494.237-.037 1.016-.219 2.101-.219.796 0 2.343.057 3.118.473 0 0 .006-.012.006 1.29 0 .563.062 2.475 1.86 2.475 3.035 0 8.544-5.213 13.415-5.213 4.283 0 5.248 2.645 5.248 4.689m-60.595 4.313c0 .712-.83 2.672-.946 2.962-.746 1.84-2.7 2.138-4.076 2.138-2.064 0-2.773-.742-2.773-1.913 0-.905.762-2.47.862-2.7.93-2.13 2.593-2.362 4.234-2.362 1.392 0 2.699.58 2.699 1.875m-17.65-4.5c0-1.357-.064-3.3-1.124-3.3-3.45 0-9.51 5.28-10.118 5.887-.45.45-.114.412.487.412h7.757c2.748 0 2.998-.462 2.998-3m8.281.712c0 6.647-4.086 8.025-8.619 8.025h-3.184c-3.184 0-9.594-.188-9.594-.188-.514-.01-.9-.112-.9.188 0 2.168 2.451 5.438 6.184 5.438 2.94 0 4.834-1.838 5.246-2.273 0 0 3.378-.39 5.546-.39 2.105 0 5.209.337 5.209 1.537 0 2.342-7.6 6.038-13.977 6.038C8.648 30 0 24.78 0 18.488 0 7.943 20.337 0 26.269 0c5.342 0 6.07 8.514 6.07 11.625m25.482-.225c-.723 0-1.798.113-2.286.787-1.826 2.53-3.035 8.854-3.035 10.613 0 1.201.834 1.125 1.948 1.125.649 0 1.695.016 2.286-.6 1.604-1.671 2.988-9.247 2.988-10.615 0-.973-.07-1.31-1.9-1.31m12.066-.338c0 2.888-2.849 9.227-3.764 10.988-3.827 7.362-8.939 7.313-14.71 7.313-2.82 0-9.106.032-9.106-5.25 0-2.363 2.057-6.694 3.747-10.8.719-1.746 3.78-7.613 14.203-7.613 4.299 0 9.63.675 9.63 5.362"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
