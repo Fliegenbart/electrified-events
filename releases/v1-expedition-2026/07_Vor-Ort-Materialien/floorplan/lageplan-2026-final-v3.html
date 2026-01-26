@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>E.ON Testing Lab - Lageplan eXPEDITION 2026</title>
+  <style>
+    @font-face {
+      font-family: 'EONBrixHead';
+      src: url('/Users/jbc/eon-design-machine/assets/fonts/EONBrixHead-Regular.woff2') format('woff2');
+      font-weight: 400;
+    }
+    @font-face {
+      font-family: 'EONBrixHead';
+      src: url('/Users/jbc/eon-design-machine/assets/fonts/EONBrixHead-Italic.woff2') format('woff2');
+      font-weight: 400;
+      font-style: italic;
+    }
+    @font-face {
+      font-family: 'EONBrixHead';
+      src: url('/Users/jbc/eon-design-machine/assets/fonts/EONBrixHead-SemiBold.woff2') format('woff2');
+      font-weight: 600;
+    }
+    @font-face {
+      font-family: 'EONBrixSans';
+      src: url('/Users/jbc/eon-design-machine/00_Brand-Assets/fonts/EONBrixSans-Bold.otf') format('opentype');
+      font-weight: 700;
+    }
+    @font-face {
+      font-family: 'EONBrixSans';
+      src: url('/Users/jbc/eon-design-machine/00_Brand-Assets/fonts/EONBrixSans-Regular.otf') format('opentype');
+      font-weight: 400;
+    }
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+    :root {
+      /* E.ON Official Brand Colors (from Brand Space) */
+      --eon-red: #EA1B0A;
+      --eon-purple: #961482;
+      --eon-warning: #FFC940;
+      --eon-success: #18A087;
+      --gray-100: #F8F5F2;
+      --gray-200: #F0EBE5;
+      --gray-400: #B3ACA9;
+      --gray-600: #767676;
+      --gray-800: #404040;
+      --eon-blue: #0075C2;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body {
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      font-family: 'Inter', -apple-system, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(155deg, #EA1B0A 0%, #D41507 35%, #9A1968 100%);
+    }
+
+    .container {
+      width: 1920px;
+      height: 1080px;
+      display: flex;
+      overflow: hidden;
+    }
+
+    /* ==================== MAP AREA ==================== */
+    .map-area {
+      flex: 1;
+      padding: 40px 20px 40px 50px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .title {
+      font-family: 'EONBrixHead', Georgia, serif;
+      font-size: 72px;
+      font-weight: 400;
+      color: white;
+      font-style: italic;
+      margin-bottom: 20px;
+      letter-spacing: -1px;
+    }
+
+    .map-canvas {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .map-canvas::before {
+      content: '';
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      right: 20px;
+      bottom: 100px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-radius: 20px;
+      pointer-events: none;
+    }
+
+    /* ==================== GEBÄUDE CONTAINER ==================== */
+    .floor {
+      position: relative;
+      width: 1150px;
+      height: 500px;
+      transform: scale(1.15);
+      transform-origin: center center;
+    }
+
+    /* ==================== GEBÄUDE ==================== */
+    .building {
+      position: absolute;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.12);
+    }
+
+    /* Positionen aus Editor (skaliert für 1920x1080) */
+    .building-main {
+      top: 0;
+      left: 0;
+      width: 990px;
+      height: 198px;
+    }
+
+    .building-left {
+      top: 0;
+      left: 0;
+      width: 286px;
+      height: 341px;
+    }
+
+    .building-right {
+      top: 0;
+      left: 985px;
+      width: 127px;
+      height: 127px;
+    }
+
+    /* ==================== STATION BADGES ==================== */
+    .badge {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.95);
+      padding: 10px 14px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .badge-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--gray-200);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'EONBrixSans', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--gray-800);
+    }
+
+    .badge-text {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--gray-800);
+      white-space: nowrap;
+    }
+
+    /* ==================== BEREICHE ==================== */
+    .area {
+      position: absolute;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    }
+
+    .area-buehne {
+      top: 17px;
+      left: 809px;
+      width: 110px;
+      height: 72px;
+      background: white;
+      border: 3px solid var(--eon-red);
+    }
+
+    .area-lounge {
+      top: 94px;
+      left: 325px;
+      width: 132px;
+      height: 88px;
+      background: white;
+      border: 3px solid var(--eon-purple);
+    }
+
+    .area-basecamp {
+      top: 94px;
+      left: 710px;
+      width: 171px;
+      height: 88px;
+      background: white;
+      border: 3px solid var(--eon-warning);
+    }
+
+    .area-workshops {
+      top: 94px;
+      left: 897px;
+      width: 88px;
+      height: 88px;
+      background: white;
+      border: 3px solid var(--eon-blue);
+    }
+
+    .area-checkin {
+      top: 39px;
+      left: 1001px;
+      width: 94px;
+      height: 66px;
+      background: white;
+      border: 3px solid var(--eon-success);
+    }
+
+    .area-number {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+      color: white;
+      margin-bottom: 4px;
+    }
+    .area-number.red { background: var(--eon-red); }
+    .area-number.purple { background: var(--eon-purple); }
+    .area-number.warning { background: var(--eon-warning); color: var(--gray-800); }
+    .area-number.grey { background: var(--gray-800); }
+    .area-number.blue { background: var(--eon-blue); }
+    .area-number.success { background: var(--eon-success); }
+
+    .area-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gray-800);
+    }
+
+    .checkin-icon {
+      width: 26px;
+      height: 26px;
+      background: var(--eon-success);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 14px;
+      margin-bottom: 2px;
+    }
+
+    .checkin-text {
+      font-weight: 700;
+      font-size: 12px;
+      color: var(--gray-800);
+    }
+
+    /* ==================== AMENITIES ==================== */
+    .amenity {
+      position: absolute;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+    }
+
+    .wc {
+      width: 46px;
+      height: 46px;
+      background: var(--eon-purple);
+      color: white;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .catering {
+      width: 53px;
+      height: 53px;
+      background: var(--eon-warning);
+      color: var(--gray-800);
+    }
+
+    .catering svg {
+      width: 35px;
+      height: 35px;
+    }
+
+    .parking {
+      width: 46px;
+      height: 46px;
+      background: var(--gray-800);
+      color: white;
+      font-weight: 700;
+      font-size: 20px;
+    }
+
+    /* ==================== ENTRANCE ==================== */
+    .entrance {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .entrance-circle {
+      width: 35px;
+      height: 35px;
+      background: var(--eon-red);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 20px;
+      box-shadow: 0 4px 14px rgba(234,27,10,0.4);
+    }
+
+    .entrance-text {
+      font-weight: 700;
+      font-size: 13px;
+      color: white;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    }
+
+    /* ==================== FOOTER ==================== */
+    .footer {
+      position: absolute;
+      bottom: 40px;
+      left: 50px;
+    }
+
+    .expedition-logo svg {
+      width: 220px;
+      height: 60px;
+    }
+
+    /* ==================== LEGENDE ==================== */
+    .legend {
+      width: 380px;
+      height: 1080px;
+      background: white;
+      padding: 44px 36px 120px 36px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .legend-title {
+      font-family: 'EONBrixHead', Georgia, serif;
+      font-size: 36px;
+      font-weight: 400;
+      font-style: italic;
+      color: var(--eon-red);
+      margin-bottom: 8px;
+    }
+
+    .legend-subtitle {
+      font-size: 17px;
+      color: var(--gray-600);
+      margin-bottom: 32px;
+    }
+
+    .legend-section {
+      margin-bottom: 20px;
+    }
+
+    .legend-section-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gray-600);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 14px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .legend-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 17px;
+      color: white;
+      flex-shrink: 0;
+    }
+
+    .legend-icon.red { background: var(--eon-red); }
+    .legend-icon.purple { background: var(--eon-purple); }
+    .legend-icon.orange { background: var(--eon-warning); color: var(--gray-800); }
+    .legend-icon.gray { background: var(--gray-200); color: var(--gray-800); }
+    .legend-icon.green { background: var(--eon-success); }
+    .legend-icon.dark { background: var(--gray-800); }
+    .legend-icon.blue { background: var(--eon-blue); }
+
+    .legend-text-main {
+      font-weight: 700;
+      font-size: 17px;
+      color: #222;
+    }
+
+    .legend-text-sub {
+      font-size: 14px;
+      color: var(--gray-600);
+      margin-top: 2px;
+    }
+
+    .legend-footer {
+      position: absolute;
+      bottom: 36px;
+      left: 36px;
+      right: 36px;
+      padding-top: 16px;
+      border-top: 1px solid #EEE;
+    }
+
+    .legend-footer svg {
+      width: 120px;
+      height: 35px;
+    }
+
+    .legend-date {
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--eon-red);
+      margin-top: 16px;
+    }
+
+    .legend-location {
+      font-size: 15px;
+      color: var(--gray-600);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="map-area">
+      <h1 class="title">Lageplan</h1>
+
+      <div class="map-canvas">
+        <div class="floor">
+          <!-- GEBÄUDE -->
+          <div class="building building-main"></div>
+          <div class="building building-left"></div>
+          <div class="building building-right"></div>
+
+          <!-- STATION BADGES -->
+          <div class="badge" style="top: 22px; left: 22px;">
+            <div class="badge-icon">S3</div>
+            <span class="badge-text">Schwerlast & Skalierung</span>
+          </div>
+          <div class="badge" style="top: 22px; left: 303px;">
+            <div class="badge-icon">S2</div>
+            <span class="badge-text">Digitale Steuerung</span>
+          </div>
+          <div class="badge" style="top: 22px; left: 523px;">
+            <div class="badge-icon">S1</div>
+            <span class="badge-text">Energie & Wirtschaftlichkeit</span>
+          </div>
+          <div class="badge" style="top: 204px; left: 22px;">
+            <div class="badge-icon">S4</div>
+            <span class="badge-text">Energie-Ökosystem</span>
+          </div>
+
+          <!-- BEREICHE -->
+          <div class="area area-buehne">
+            <div class="area-number red">1</div>
+            <span class="area-label">Bühne</span>
+          </div>
+
+          <div class="area area-lounge">
+            <div class="area-number purple">2</div>
+            <span class="area-label">Lounge</span>
+          </div>
+
+          <div class="area area-basecamp">
+            <div class="area-number warning">4</div>
+            <span class="area-label">Basecamp</span>
+          </div>
+
+          <div class="area area-workshops">
+            <div class="area-number blue">3</div>
+            <span class="area-label">Workshops</span>
+          </div>
+
+          <div class="area area-checkin">
+            <div class="checkin-icon">✓</div>
+            <span class="checkin-text">Check-In</span>
+          </div>
+
+          <!-- AMENITIES -->
+          <div class="amenity wc" style="top: 17px; left: 935px;">WC</div>
+          <div class="amenity wc" style="top: 281px; left: 226px;">WC</div>
+
+          <div class="amenity catering" style="top: 127px; left: 616px;">
+            <svg viewBox="0 0 96 96" fill="currentColor"><path fill-rule="evenodd" d="M27 8a1 1 0 0 0-1 1v23.824c0 .973.304 1.922.87 2.714L31 41.321V83.5a4.5 4.5 0 1 0 9 0V41.32l4.13-5.782a4.67 4.67 0 0 0 .87-2.714V9a1 1 0 1 0-2 0v23.824c0 .556-.174 1.099-.497 1.552l-4.31 6.033a1 1 0 0 0-.193.603V54h-5V41.012a1 1 0 0 0-.193-.603l-4.31-6.033A2.67 2.67 0 0 1 28 32.824V9a1 1 0 0 0-1-1m11 48h-5v27.5a2.5 2.5 0 0 0 5 0zm29-3V10.411a.41.41 0 0 0-.411-.411h-1.786a4.645 4.645 0 0 0-4.59 3.935l-5.973 38.59a.41.41 0 0 0 .407.475zm2-42.589A2.41 2.41 0 0 0 66.589 8h-1.786a6.645 6.645 0 0 0-6.567 5.629l-5.972 38.59A2.41 2.41 0 0 0 54.647 55H61v29a4 4 0 0 0 8 0zM67 55h-4v29a2 2 0 1 0 4 0zM33 9a1 1 0 1 0-2 0v21.661a1 1 0 1 0 2 0zm5-1a1 1 0 0 1 1 1v21.661a1 1 0 1 1-2 0V9a1 1 0 0 1 1-1" clip-rule="evenodd"/></svg>
+          </div>
+
+          <div class="amenity parking" style="top: 242px; left: 572px;">P</div>
+
+          <!-- ENTRANCE -->
+          <div class="entrance" style="top: 138px; left: 1018px;">
+            <div class="entrance-circle">↑</div>
+            <span class="entrance-text">Eingang</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer">
+        <div class="expedition-logo">
+          <svg viewBox="0 0 220 60">
+            <path fill="#FFFFFF" d="M28.77,3.62c0-2.57,3.33-3.62,7.32-3.62,5.23,0,8.94,1.52,10.28,4.47l5.33,11.79c.38.86,1.05,1.33,1.62,1.33s1.14-.38,1.62-1.14l8-13.12c1.33-2.19,6.09-3.33,10.56-3.33,6,0,10.85,2.3,7.32,5.92l-21.41,21.94c-.57.67-.86,1.23-.86,1.9,0,.48.09.86.29,1.33l11.42,24.15c1.62,3.42-5.61,4.75-9.42,4.75-3.23,0-6.28-.76-7.14-2.57l-7.42-15.78c-.48-.95-1.05-1.33-1.71-1.33-.57,0-1.05.28-1.62,1.05l-11.23,15.5c-1.52,2.19-5.52,3.14-9.42,3.14-6.76,0-12.09-2.66-7.71-6.75l24.17-22.44c.67-.67.95-1.24.95-2,0-.48-.09-.86-.28-1.33L29.34,5.61c-.38-.76-.57-1.42-.57-1.99Z"/>
+            <path fill="#FFFFFF" d="M0,32.54c0-6.97,10.48-12.54,16.16-12.54,4.22,0,4.84,5.86,4.84,8.17,0,4.12-3.02,4.95-5.96,4.95H6.75c.08,1.53,1.37,3.3,4.02,3.3,1.91,0,3.15-.62,3.48-1.11,3.44-.66,6.34-.66,6.34.82s-4.97,3.88-9.2,3.88c-6.09,0-11.39-3.3-11.39-7.46ZM12.88,29.53c2.2,0,2.53-.29,2.53-1.94,0-1.28-.37-3.34-1.16-3.34-1.87,0-4.64,3.34-6.01,5.28h4.64Z"/>
+            <path fill="#FFFFFF" d="M159.09,50.68c.9-2.16.14-3.4-2.04-3.4-.95,0-2.33.26-3.57.55-.95.21-.4-2,.83-2.31,1.21-.31,2.73-.52,4.04-.52,4.66,0,6.39,2.43,4.99,5.73-1,2.4-3.28,4.45-7.13,5.82-.38.14-.4.45,0,.45h5.52c1.05,0,.24,2.73-.9,2.73h-10.1c-1.62,0-1.45-2.28-.55-2.76,3.9-2.09,7.65-3.3,8.91-6.3Z"/>
+            <path fill="#FFFFFF" d="M173.58,45c6.49,0,6.61,4.26,4.73,9.39-1.43,3.9-3.26,5.61-7.42,5.61-6.56,0-6.51-4.09-4.61-9.32,1.52-4.16,3.42-5.68,7.3-5.68ZM169.77,52.23c-1.14,3.83-1.09,5.28.88,5.28,1.83,0,3.19-1.4,4.23-4.8,1.14-3.73.88-5.23-1.09-5.23-1.83,0-3.02,1.38-4.02,4.75Z"/>
+            <path fill="#FFFFFF" d="M188.62,50.68c.9-2.16.14-3.4-2.04-3.4-.95,0-2.33.26-3.57.55-.95.21-.4-2,.83-2.31,1.21-.31,2.73-.52,4.04-.52,4.66,0,6.39,2.43,4.99,5.73-1,2.4-3.28,4.45-7.13,5.82-.38.14-.4.45,0,.45h5.52c1.05,0,.24,2.73-.9,2.73h-10.1c-1.62,0-1.45-2.28-.55-2.76,3.9-2.09,7.65-3.3,8.91-6.30Z"/>
+            <path fill="#FFFFFF" d="M205.58,45c.69,0,2.24.05,3.61.43.81.24-.14,2.57-.76,2.38-4.99-1.5-7.39.76-8.18,2.8-.21.52-.19.76.07.76.48,0,1.09-.86,3.07-.86,3.19,0,4.87,2.23,3.76,5.13-1.05,2.69-3.83,4.35-7.25,4.35-3.97,0-6.61-2.23-4.42-8.15,1.73-4.68,4.73-6.85,10.1-6.85ZM201.73,52.68c-1.5,0-2.5.78-3.04,2.4-.48,1.4.12,2.38,1.45,2.38,1.54,0,2.66-.86,3.14-2.38.47-1.47-.12-2.4-1.54-2.4Z"/>
+            <path fill="#FFFFFF" d="M96.42,22.93c-1.28-1.83-3.92-2.8-7.62-2.8h-2.22c-2.44,0-3.97.32-4.56,1.96l-5.97,16.44c-.09.26-.06.52.09.73.49.69,2.03.75,2.5.75,1.39,0,3.03-.41,3.33-1.32l.92-2.59c.45-1.28.77-1.38,2.36-1.38,5.94,0,9.93-2.32,11.54-6.72.71-1.95.59-3.71-.37-5.07ZM84.8,30.82l2.41-6.71c.15-.45.65-.51.94-.51h.56c1.09,0,1.95.37,2.43,1.05.52.73.56,1.77.12,3.01-.71,1.96-2.74,3.14-5.42,3.17h-1.03Z"/>
+            <path fill="#FFFFFF" d="M112.1,27.97h-5.79l1.14-3.09c.48-1.05,1.47-1.13,2.61-1.13h4.29c.97,0,1.83-1.7,1.83-2.72,0-.25-.05-.45-.15-.6-.12-.19-.32-.29-.56-.29h-8.47c-2.41,0-4.26,1.29-5.09,3.53l-4.94,13.38c-.28.76-.24,1.41.1,1.9.33.48.93.73,1.72.73h11.12c.96,0,1.77-1.65,1.77-2.69,0-.26-.05-.47-.15-.62-.13-.2-.33-.31-.57-.31h-7.64l1.48-4.02c.12-.31.33-.46.66-.46h5.63c.94,0,1.73-1.64,1.73-2.67,0-.25-.05-.46-.15-.62-.12-.2-.32-.31-.56-.31Z"/>
+            <path fill="#FFFFFF" d="M134.79,22.94c-1.31-1.87-3.87-2.81-7.61-2.81h-2.13c-2.46,0-4,.31-4.59,1.92l-5.59,15.3c-.22.59-.17,1.21.14,1.65.21.3.64.67,1.49.67h4.39c5.32,0,11.15-1.08,14.08-9.1,1.15-3.19,1.1-5.82-.17-7.62ZM129.27,29.75c-1.56,4.43-3.62,6.41-6.69,6.41h-1.37l4.42-12.05c.11-.34.56-.52.94-.52h.56c1.14,0,1.95.32,2.4.96.69.98.61,2.73-.26,5.2Z"/>
+            <path fill="#FFFFFF" d="M145.46,20c-1.38,0-3.02.45-3.39,1.43l-6.36,17.21c-.08.23-.06.45.08.65.46.66,2.03.71,2.5.71,1.36,0,3.07-.31,3.39-1.18l6.24-17.21c.15-.41.04-.7-.08-.87-.46-.66-1.81-.73-2.37-.73ZM135.94,38.73c-.09.25.02.46.28.62-.25-.16-.37-.37-.28-.62Z"/>
+            <path fill="#FFFFFF" d="M168.43,20.99c0-.24-.05-.44-.15-.58-.12-.18-.32-.28-.55-.28h-15.05c-1.02,0-1.87,1.82-1.87,2.75,0,.24.05.44.15.58.12.18.32.28.55.28h3.62c1.66,0,1.8.22,1.81.25.05.12-.42.63-.67.9-.5.54-1.12,1.21-1.41,2.01l-4.27,11.56c-.09.25-.06.49.09.7.44.62,1.83.85,2.89.85.58,0,2.49-.08,2.83-1.06l5.25-14.18c.27-.7.72-1.01,1.46-1.01h3.43c1.03,0,1.87-1.82,1.87-2.75Z"/>
+            <path fill="#FFFFFF" d="M177.52,20.73c-.46-.66-1.81-.73-2.37-.73-1.38,0-3.02.45-3.39,1.43l-6.36,17.21c-.08.23-.06.45.08.65.46.66,2.03.71,2.5.71,1.36,0,3.07-.31,3.39-1.18l6.24-17.21c.15-.41.04-.7-.08-.87Z"/>
+            <path fill="#FFFFFF" d="M189.92,20c-7.66,0-9.28,4.49-9.89,6.18-.04.1-.07.2-.1.28-.23.69-.46,1.38-.70,2.07-.94,2.75-1.84,5.35-1.76,6.99.23,4.47,4.48,4.47,6.52,4.47h.31c4.35,0,6.97,0,9.59-6.11.76-1.77,2.71-6.9,2.58-9.29-.17-3.05-2.38-4.60-6.55-4.60ZM190.35,24.72c.06,1.37-.97,9.56-2.29,11.23-.51.61-1.93.61-2.62.61h-.07s-.07,0-.07,0c-1,0-1.52-.05-1.59-1.03-.1-1.91.91-8.68,2.53-11.41.36-.47,1.31-.65,2.07-.65,1.78,0,1.99.38,2.04,1.25Z"/>
+            <path fill="#FFFFFF" d="M219.88,20.66c-.44-.62-1.93-.66-2.38-.66-1.16,0-2.60.24-2.86.94l-3.15,8.56c-.17.45-.41.61-.57.61-.13,0-.24-.11-.29-.28l-2.44-8.32c-.28-.94-1.27-1.51-2.65-1.51-1.03,0-2.45.14-2.89,1.34l-6.18,17.18c-.09.25-.06.49.09.69.41.58,1.65.78,2.68.78s2.14-.2,2.37-.78l3.62-9.92c.13-.35.28-.51.33-.54,0,.02.06.10.11.35l1.95,9.18c.26,1.15,1.25,1.71,3.02,1.71,1.57,0,2.54-.46,2.89-1.37l6.43-17.37c.08-.22.05-.42-.08-.60Z"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- LEGENDE -->
+    <div class="legend">
+      <h2 class="legend-title">Ihre Highlights</h2>
+      <p class="legend-subtitle">Alles auf einen Blick</p>
+
+      <div class="legend-section">
+        <div class="legend-section-title">Programm</div>
+
+        <div class="legend-item">
+          <div class="legend-icon red">1</div>
+          <div>
+            <div class="legend-text-main">Bühnenprogramm</div>
+            <div class="legend-text-sub">Keynotes, Panels & Talks</div>
+          </div>
+        </div>
+
+        <div class="legend-item">
+          <div class="legend-icon purple">2</div>
+          <div>
+            <div class="legend-text-main">Lounge & Start Führungen</div>
+            <div class="legend-text-sub">Treffpunkt für geführte Touren</div>
+          </div>
+        </div>
+
+        <div class="legend-item">
+          <div class="legend-icon blue">3</div>
+          <div>
+            <div class="legend-text-main">Workshops</div>
+            <div class="legend-text-sub">Interaktive Deep-Dives</div>
+          </div>
+        </div>
+
+        <div class="legend-item">
+          <div class="legend-icon orange">4</div>
+          <div>
+            <div class="legend-text-main">Basecamp</div>
+            <div class="legend-text-sub">Networking & Catering</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="legend-section">
+        <div class="legend-section-title">Stationen</div>
+
+        <div class="legend-item">
+          <div class="legend-icon gray">S1</div>
+          <div>
+            <div class="legend-text-main">Energie & Wirtschaftlichkeit</div>
+          </div>
+        </div>
+
+        <div class="legend-item">
+          <div class="legend-icon gray">S2</div>
+          <div>
+            <div class="legend-text-main">Digitale Steuerung</div>
+          </div>
+        </div>
+
+        <div class="legend-item">
+          <div class="legend-icon gray">S3</div>
+          <div>
+            <div class="legend-text-main">Schwerlast & Skalierung</div>
+          </div>
+        </div>
+
+        <div class="legend-item">
+          <div class="legend-icon gray">S4</div>
+          <div>
+            <div class="legend-text-main">Energie-Ökosystem</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="legend-section">
+        <div class="legend-section-title">Services</div>
+
+        <div class="legend-item">
+          <div class="legend-icon green">✓</div>
+          <div>
+            <div class="legend-text-main">Check-In</div>
+            <div class="legend-text-sub">Anmeldung & Badge</div>
+          </div>
+        </div>
+
+        <div class="legend-item">
+          <div class="legend-icon dark">P</div>
+          <div>
+            <div class="legend-text-main">Parkplatz</div>
+            <div class="legend-text-sub">Kostenfreies Parken</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="legend-footer">
+        <svg width="103" height="30" viewBox="0 0 103 30">
+          <path fill="#EA1B0A" d="M102.303 11.1c0 3.431-4.078 15.178-4.747 16.94-.44 1.159-1.283 1.323-2.374 1.323-1.976 0-3.466-.471-4.193-1.053a.66.66 0 0 1-.21-.754c.742-2.215 3.562-10.192 3.562-11.916 0-.943-.28-1.652-1.22-1.652-5.707 0-16.19 12.184-18.137 14.362-.637.712-1.57.862-2.66.862-1.35 0-2.787-.716-2.924-.787-.427-.22-.447-.465-.32-.98l.358-1.457c.655-2.668 4.052-12.539 6.407-17.888.1-.226.198-.414.71-.494.237-.037 1.016-.219 2.101-.219.796 0 2.343.057 3.118.473 0 0 .006-.012.006 1.29 0 .563.062 2.475 1.86 2.475 3.035 0 8.544-5.213 13.415-5.213 4.283 0 5.248 2.645 5.248 4.689m-60.595 4.313c0 .712-.83 2.672-.946 2.962-.746 1.84-2.7 2.138-4.076 2.138-2.064 0-2.773-.742-2.773-1.913 0-.905.762-2.47.862-2.7.93-2.13 2.593-2.362 4.234-2.362 1.392 0 2.699.58 2.699 1.875m-17.65-4.5c0-1.357-.064-3.3-1.124-3.3-3.45 0-9.51 5.28-10.118 5.887-.45.45-.114.412.487.412h7.757c2.748 0 2.998-.462 2.998-3m8.281.712c0 6.647-4.086 8.025-8.619 8.025h-3.184c-3.184 0-9.594-.188-9.594-.188-.514-.01-.9-.112-.9.188 0 2.168 2.451 5.438 6.184 5.438 2.94 0 4.834-1.838 5.246-2.273 0 0 3.378-.39 5.546-.39 2.105 0 5.209.337 5.209 1.537 0 2.342-7.6 6.038-13.977 6.038C8.648 30 0 24.78 0 18.488 0 7.943 20.337 0 26.269 0c5.342 0 6.07 8.514 6.07 11.625m25.482-.225c-.723 0-1.798.113-2.286.787-1.826 2.53-3.035 8.854-3.035 10.613 0 1.201.834 1.125 1.948 1.125.649 0 1.695.016 2.286-.6 1.604-1.671 2.988-9.247 2.988-10.615 0-.973-.07-1.31-1.9-1.31m12.066-.338c0 2.888-2.849 9.227-3.764 10.988-3.827 7.362-8.939 7.313-14.71 7.313-2.82 0-9.106.032-9.106-5.25 0-2.363 2.057-6.694 3.747-10.8.719-1.746 3.78-7.613 14.203-7.613 4.299 0 9.63.675 9.63 5.362"/>
+        </svg>
+        <div class="legend-date">22. April 2026</div>
+        <div class="legend-location">E.ON Testing Lab, Essen</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
