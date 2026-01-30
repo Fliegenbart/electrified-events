@@ -1,40 +1,6 @@
 {
-  "name": "eon-design-machine",
+  "name": "nex26-strategy",
   "version": "1.0.0",
-  "description": "A deterministic design system compiler for E.ON brand-compliant outputs",
-  "private": true,
-  "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "next lint",
-    "cli:build": "node index.js build",
-    "cli:validate": "node index.js validate",
-    "cli:templates": "node index.js templates",
-    "cli:example": "node index.js build inputs/example-presentation.yaml"
-  },
-  "keywords": [
-    "design-system",
-    "brand-compliance",
-    "presentation",
-    "e.on",
-    "design-tokens"
-  ],
-  "author": "E.ON Design Machine",
-  "license": "PROPRIETARY",
-  "dependencies": {
-    "next": "^14.0.0",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
-    "yaml": "^2.3.0"
-  },
-  "devDependencies": {
-    "@types/node": "^20.0.0",
-    "@types/react": "^18.2.0",
-    "@types/react-dom": "^18.2.0",
-    "typescript": "^5.0.0"
-  },
-  "engines": {
-    "node": ">=18.0.0"
-  }
+  "description": "NeX26 Strategy Document",
+  "private": true
 }

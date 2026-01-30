@@ -1,0 +1,4050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NeX26 – Strategy Document</title>
+  <style>
+    /* ═══════════════════════════════════════════════════════════════════════════
+       E.ON BRAND SYSTEM v3.0 – Official Design Tokens
+       Source: /Users/jbc/eon-design-machine/
+       ═══════════════════════════════════════════════════════════════════════════ */
+
+    /* ─────────────────────────────────────────────────────────────────────────
+       FONT FACES – EON Brix Family (Official Brand Fonts)
+       ───────────────────────────────────────────────────────────────────────── */
+
+    /* EON Brix Sans – Primary Body Font */
+    @font-face {
+      font-family: 'EON Brix Sans';
+      src: url('assets/fonts/EONBrixSans-Regular.woff2') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'EON Brix Sans';
+      src: url('assets/fonts/EONBrixSans-Medium.woff2') format('woff2');
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'EON Brix Sans';
+      src: url('assets/fonts/EONBrixSans-Bold.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'EON Brix Sans';
+      src: url('assets/fonts/EONBrixSans-Italic.woff2') format('woff2');
+      font-weight: 400;
+      font-style: italic;
+      font-display: swap;
+    }
+
+    /* EON Brix Head – Display Headlines (ITALIC for emphasis) */
+    @font-face {
+      font-family: 'EON Brix Head';
+      src: url('assets/fonts/EONBrixHead-Regular.woff2') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'EON Brix Head';
+      src: url('assets/fonts/EONBrixHead-Italic.woff2') format('woff2');
+      font-weight: 400;
+      font-style: italic;
+      font-display: swap;
+    }
+
+    /* EON Brix Slab – Subheadings & Quotes */
+    @font-face {
+      font-family: 'EON Brix Slab';
+      src: url('assets/fonts/EONBrixSlab-Regular.woff2') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'EON Brix Slab';
+      src: url('assets/fonts/EONBrixSlab-Bold.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    /* ─────────────────────────────────────────────────────────────────────────
+       DESIGN TOKENS – Official E.ON Brand Colors & Variables
+       ───────────────────────────────────────────────────────────────────────── */
+    :root {
+      /* ═══ PRIMARY COLORS ═══ */
+      --eon-red-500: #EA1B0A;        /* Primary E.ON Red */
+      --eon-red-600: #C41708;        /* Darker Red */
+      --eon-red-700: #9D1207;        /* Dark Red */
+      --eon-red-400: #F05B48;        /* Light Red / Error */
+      --eon-red-300: #F59A86;        /* Lighter Red */
+      --eon-red-100: #F6E5DC;        /* Lightest Red */
+
+      --eon-purple-500: #6B2D5B;     /* E.ON Purple (Official Brand Portal) */
+      --eon-purple-600: #5A2650;
+      --eon-purple-700: #4A1F42;
+
+      /* Aliases */
+      --eon-red: var(--eon-red-500);
+      --eon-purple: var(--eon-purple-500);
+
+      /* ═══ NEUTRAL COLORS ═══ */
+      --eon-white: #FFFFFF;
+      --eon-black: #000000;
+
+      /* Warm Greys (Brand Palette) */
+      --eon-grey-900: #262626;       /* Primary Text */
+      --eon-grey-800: #404040;       /* Secondary Text */
+      --eon-grey-700: #5C5C5C;
+      --eon-grey-600: #767676;       /* Tertiary Text */
+      --eon-grey-500: #958D8B;
+      --eon-grey-400: #B3ACA9;
+      --eon-grey-300: #D7D0CC;       /* Borders */
+      --eon-grey-200: #F0EBE5;       /* Light Backgrounds */
+      --eon-grey-100: #F8F5F2;       /* Lightest Background */
+
+      /* ═══ VALIDATION COLORS ═══ */
+      --eon-success: #18A087;
+      --eon-warning: #FFC940;
+      --eon-error: #F05B48;
+
+      /* ═══ GRADIENTS ═══ */
+      --eon-gradient: radial-gradient(ellipse at bottom left, var(--eon-purple-500) 0%, var(--eon-red-500) 20%, var(--eon-red-500) 100%);
+      --eon-gradient-top-left: radial-gradient(ellipse at top left, var(--eon-purple-500) 0%, var(--eon-red-500) 30%, var(--eon-red-500) 100%);
+      --eon-image-overlay: linear-gradient(135deg, rgba(107, 45, 91, 0.7) 0%, rgba(234, 27, 10, 0.5) 30%, transparent 60%);
+
+      /* ═══ SPACING (4-Unit Base System) ═══ */
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 20px;
+      --space-6: 24px;
+      --space-7: 28px;
+      --space-8: 32px;
+      --space-10: 40px;
+      --space-12: 48px;
+      --space-14: 56px;
+      --space-16: 64px;
+      --space-20: 80px;
+      --space-24: 96px;
+
+      /* ═══ TYPOGRAPHY ═══ */
+      --font-head: 'EON Brix Head', Georgia, serif;
+      --font-body: 'EON Brix Sans', Arial, Helvetica, sans-serif;
+      --font-slab: 'EON Brix Slab', Georgia, serif;
+
+      /* Line Heights (Brand Standard) */
+      --line-height-display: 1.1;
+      --line-height-headline: 1.15;
+      --line-height-subline: 1.2;
+      --line-height-body: 1.6;
+      --line-height-caption: 1.4;
+
+      /* Letter Spacing */
+      --letter-spacing-display: -0.02em;
+      --letter-spacing-headline: -0.01em;
+      --letter-spacing-body: 0;
+      --letter-spacing-overline: 0.1em;
+
+      /* ═══ LOGO SPECS ═══ */
+      --logo-min-width: 80px;
+      --logo-min-height: 32px;
+      --logo-clear-space: 1.5; /* multiplier of logo height */
+
+      /* ═══ BORDER RADIUS ═══ */
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --radius-full: 50%;
+    }
+
+    /* ─────────────────────────────────────────────────────────────────────────
+       A4 DOCUMENT SETUP – Print & Screen
+       ───────────────────────────────────────────────────────────────────────── */
+    @page {
+      size: A4;
+      margin: 15mm 20mm;  /* Brand spec: 15-20mm margins */
+    }
+
+    @media print {
+      body {
+        width: 210mm;
+        margin: 0;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .page-break { page-break-before: always; }
+      .no-print { display: none !important; }
+      .snap-section { min-height: auto !important; padding-top: 0 !important; }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-body);
+      font-size: 9pt;
+      line-height: var(--line-height-body);
+      letter-spacing: var(--letter-spacing-body);
+      color: var(--eon-grey-900);
+      background: var(--eon-white);
+      max-width: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* ─────────────────────────────────────────────────────────────────────────
+       SCROLL SNAP – Full Page Sections
+       ───────────────────────────────────────────────────────────────────────── */
+    .main-content {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 var(--space-8);
+    }
+
+    .snap-section {
+      min-height: calc(100vh - 60px);
+      padding-top: 80px;
+      padding-bottom: var(--space-10);
+      scroll-snap-align: start;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .snap-section.auto-height {
+      min-height: auto;
+    }
+
+    .snap-section-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      width: 100%;
+      padding: 0 var(--space-8);
+    }
+
+    /* Section divider */
+    .snap-section:not(:first-child) {
+      border-top: 1px solid var(--eon-grey-200);
+    }
+
+    /* Section progress indicator */
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+      margin-bottom: var(--space-6);
+    }
+
+    .section-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      background: var(--eon-gradient);
+      color: var(--eon-white);
+      border-radius: var(--radius-full);
+      font-size: 14pt;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* ─────────────────────────────────────────────────────────────────────────
+       TYPOGRAPHY SCALE – E.ON Brand Hierarchy
+       ───────────────────────────────────────────────────────────────────────── */
+
+    /* Display Headline (H1) – EON Brix Head Italic for brand impact */
+    h1 {
+      font-family: var(--font-head);
+      font-size: 28pt;
+      font-weight: 400;
+      font-style: italic;  /* Brand: Headlines use italic */
+      color: var(--eon-red);
+      line-height: var(--line-height-display);
+      letter-spacing: var(--letter-spacing-display);
+      margin-bottom: var(--space-2);
+    }
+
+    /* Section Headline (H2) */
+    h2 {
+      font-family: var(--font-body);
+      font-size: 14pt;
+      font-weight: 700;
+      color: var(--eon-red);
+      line-height: var(--line-height-headline);
+      letter-spacing: var(--letter-spacing-headline);
+      margin: var(--space-8) 0 var(--space-4) 0;
+      padding-bottom: var(--space-2);
+      border-bottom: 2px solid var(--eon-red);
+    }
+
+    /* Subsection Headline (H3) */
+    h3 {
+      font-family: var(--font-body);
+      font-size: 11pt;
+      font-weight: 700;
+      color: var(--eon-grey-900);
+      line-height: var(--line-height-headline);
+      margin: var(--space-6) 0 var(--space-3) 0;
+    }
+
+    /* Module Headline (H4) */
+    h4 {
+      font-family: var(--font-body);
+      font-size: 9pt;
+      font-weight: 700;
+      color: var(--eon-grey-800);
+      line-height: var(--line-height-subline);
+      margin: var(--space-4) 0 var(--space-2) 0;
+    }
+
+    /* Body Text */
+    p {
+      margin-bottom: var(--space-3);
+      max-width: 75ch;  /* Brand: max line length */
+    }
+
+    /* ─────────────────────────────────────────────────────────────────────────
+       HEADER – Logo & Document Info
+       ───────────────────────────────────────────────────────────────────────── */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding-bottom: var(--space-4);
+      border-bottom: 3px solid var(--eon-red);
+      margin-bottom: var(--space-6);
+    }
+
+    .logo {
+      height: 32px;  /* Brand: minimum height 32px */
+      width: auto;
+    }
+
+    .doc-info {
+      text-align: right;
+      font-size: 8pt;
+      color: var(--eon-grey-600);
+      line-height: var(--line-height-caption);
+    }
+
+    .doc-info strong {
+      color: var(--eon-grey-900);
+      font-weight: 500;
+    }
+
+    .subtitle {
+      font-family: var(--font-body);
+      font-size: 12pt;
+      font-weight: 400;
+      color: var(--eon-grey-600);
+      margin-bottom: var(--space-6);
+      line-height: var(--line-height-subline);
+    }
+
+    /* Management Summary Box */
+    .summary-box {
+      background: var(--eon-grey-100);
+      border-left: 4px solid var(--eon-red);
+      padding: var(--space-6);
+      margin-bottom: var(--space-8);
+    }
+
+    .summary-box h2 {
+      margin-top: 0;
+      border-bottom: none;
+      padding-bottom: 0;
+      margin-bottom: var(--space-4);
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-6);
+    }
+
+    .summary-item {
+      margin-bottom: var(--space-3);
+    }
+
+    .summary-item strong {
+      color: var(--eon-red);
+      display: block;
+      margin-bottom: var(--space-1);
+    }
+
+    .summary-kpi {
+      display: flex;
+      gap: var(--space-4);
+      margin-top: var(--space-4);
+      padding: var(--space-4);
+      background: var(--eon-grey-200);  /* Off-white for contrast */
+      border-radius: var(--radius-md);
+    }
+
+    .kpi {
+      text-align: center;
+      flex: 1;
+    }
+
+    .kpi-value {
+      font-family: var(--font-body);
+      font-size: 22pt;  /* Brand: KPI numbers are prominent */
+      font-weight: 700;
+      color: var(--eon-red);
+      line-height: var(--line-height-headline);
+    }
+
+    .kpi-label {
+      font-family: var(--font-body);
+      font-size: 8pt;
+      font-weight: 500;
+      color: var(--eon-grey-800);  /* Darker for better readability */
+      text-transform: uppercase;
+      letter-spacing: var(--letter-spacing-overline);
+      margin-top: var(--space-1);
+    }
+
+    /* Overline text style (Brand: uppercase, letterspaced) */
+    .overline {
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: var(--letter-spacing-overline);
+      color: var(--eon-red);
+    }
+
+    /* ─────────────────────────────────────────────────────────────────────────
+       BLOCKQUOTES – Brand Styled Callouts
+       ───────────────────────────────────────────────────────────────────────── */
+    blockquote {
+      background: var(--eon-grey-100);
+      border-left: 4px solid var(--eon-red);
+      margin: var(--space-4) 0;
+      padding: var(--space-4);
+      font-family: var(--font-body);
+    }
+
+    blockquote.highlight {
+      background: var(--eon-gradient);  /* Brand: use gradient */
+      color: var(--eon-white);
+      border-left: none;
+      font-size: 11pt;
+      font-weight: 500;
+    }
+
+    blockquote.dark {
+      background: var(--eon-grey-900);
+      color: var(--eon-white);
+      border-left: 4px solid var(--eon-red);
+    }
+
+    blockquote strong {
+      font-weight: 700;
+    }
+
+    /* ─────────────────────────────────────────────────────────────────────────
+       TABLES – Brand Styled Data Tables
+       ───────────────────────────────────────────────────────────────────────── */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: var(--space-4) 0;
+      font-size: 8pt;
+      font-family: var(--font-body);
+    }
+
+    th {
+      background: var(--eon-red);  /* Solid red - no gradient restart in boxes */
+      color: var(--eon-white);
+      font-weight: 700;
+      text-align: left;
+      padding: var(--space-2) var(--space-3);
+      font-size: 8pt;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    td {
+      padding: var(--space-2) var(--space-3);
+      border-bottom: 1px solid var(--eon-grey-300);
+      vertical-align: top;
+      line-height: var(--line-height-body);
+    }
+
+    td strong {
+      color: var(--eon-grey-900);
+      font-weight: 700;
+    }
+
+    tr:nth-child(even) { background: var(--eon-grey-100); }
+
+    /* ─────────────────────────────────────────────────────────────────────────
+       LISTS – Brand: Red disc bullets, proper indentation
+       ───────────────────────────────────────────────────────────────────────── */
+    ul, ol {
+      margin: var(--space-2) 0;
+      padding-left: var(--space-6);
+    }
+
+    ul {
+      list-style-type: disc;
+    }
+
+    ul li::marker {
+      color: var(--eon-red);  /* Brand: red bullets */
+    }
+
+    li {
+      margin-bottom: var(--space-1);
+      padding-left: var(--space-1);
+    }
+
+    /* ─────────────────────────────────────────────────────────────────────────
+       GRID LAYOUTS
+       ───────────────────────────────────────────────────────────────────────── */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-4);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: var(--space-3);
+    }
+
+    /* ─────────────────────────────────────────────────────────────────────────
+       CARDS – Brand Component
+       ───────────────────────────────────────────────────────────────────────── */
+    .card {
+      background: var(--eon-grey-100);
+      border-left: 4px solid var(--eon-red);
+      padding: var(--space-4);
+      margin: var(--space-3) 0;
+    }
+
+    .card h4 {
+      margin-top: 0;
+      color: var(--eon-red);
+      font-family: var(--font-body);
+      font-weight: 700;
+    }
+
+    /* ─────────────────────────────────────────────────────────────────────────
+       PILLAR CARDS – Strategic Theme Display
+       ───────────────────────────────────────────────────────────────────────── */
+    .pillar-card {
+      background: var(--eon-white);
+      border: 1px solid var(--eon-grey-300);
+      border-top: 4px solid var(--eon-red);
+      padding: var(--space-4);
+    }
+
+    .pillar-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--eon-gradient);  /* Brand: gradient accent */
+      color: var(--eon-white);
+      width: 22px;
+      height: 22px;
+      border-radius: var(--radius-full);
+      font-size: 10pt;
+      font-weight: 700;
+      margin-right: var(--space-2);
+    }
+
+    .pillar-card p {
+      font-size: 8pt;
+      color: var(--eon-grey-800);
+      margin-bottom: var(--space-2);
+      max-width: none;
+    }
+
+    .pillar-card p:first-of-type {
+      font-size: 9pt;
+      color: var(--eon-grey-900);
+    }
+
+    .pillar-card em {
+      color: var(--eon-grey-800);
+      font-style: italic;
+    }
+
+    .pillar-card strong {
+      color: var(--eon-grey-900);
+      font-weight: 700;
+    }
+
+    .key-message {
+      font-family: var(--font-body);
+      font-style: italic;
+      color: var(--eon-red-600);  /* Brand: darker red for emphasis */
+      font-size: 8pt;
+      margin-top: var(--space-2);
+      padding-top: var(--space-2);
+      border-top: 1px solid var(--eon-grey-300);
+    }
+
+    /* ─────────────────────────────────────────────────────────────────────────
+       INFO BOX – Clickable explanatory tooltips
+       ───────────────────────────────────────────────────────────────────────── */
+    .info-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      background: var(--eon-grey-200);
+      color: var(--eon-grey-600);
+      border-radius: var(--radius-full);
+      font-size: 11px;
+      font-weight: 700;
+      font-style: normal;
+      cursor: pointer;
+      margin-left: var(--space-2);
+      transition: all 0.2s ease;
+      vertical-align: middle;
+    }
+
+    .info-toggle:hover {
+      background: var(--eon-red);
+      color: var(--eon-white);
+    }
+
+    .info-toggle.active {
+      background: var(--eon-red);
+      color: var(--eon-white);
+    }
+
+    .info-content {
+      display: none;
+      background: var(--eon-grey-100);
+      border-left: 3px solid var(--eon-red);
+      padding: var(--space-3) var(--space-4);
+      margin-top: var(--space-3);
+      font-size: 9pt;
+      color: var(--eon-grey-700);
+      font-style: italic;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    }
+
+    .info-content.show {
+      display: block;
+    }
+
+    .hero-section .info-toggle {
+      background: rgba(255,255,255,0.3);
+      color: var(--eon-white);
+    }
+
+    .hero-section .info-toggle:hover,
+    .hero-section .info-toggle.active {
+      background: var(--eon-white);
+      color: var(--eon-red);
+    }
+
+    .hero-section .content-box .info-toggle {
+      background: var(--eon-grey-200);
+      color: var(--eon-grey-600);
+    }
+
+    .hero-section .content-box .info-toggle:hover,
+    .hero-section .content-box .info-toggle.active {
+      background: var(--eon-red);
+      color: var(--eon-white);
+    }
+
+    /* ─────────────────────────────────────────────────────────────────────────
+       E.MOTION HERO – Brand Gradient Background
+       ───────────────────────────────────────────────────────────────────────── */
+    .emotion-hero {
+      background: var(--eon-gradient);  /* Official E.ON gradient */
+      color: var(--eon-white);
+      padding: var(--space-8) var(--space-6);
+      margin: var(--space-4) 0;
+    }
+
+    .emotion-title {
+      font-family: var(--font-head);
+      font-size: 28pt;
+      font-weight: 400;
+      font-style: italic;  /* Brand: Headlines italic */
+      letter-spacing: var(--letter-spacing-display);
+      line-height: var(--line-height-display);
+    }
+
+    .emotion-title span {
+      opacity: 0.8;
+    }
+
+    .emotion-title .emotion-dash {
+      opacity: 0.7;
+      font-style: normal;
+    }
+
+    .emotion-title .emotion-subtitle-inline {
+      font-family: var(--font-body);
+      font-size: 18pt;
+      font-weight: 400;
+      font-style: normal;
+      opacity: 0.95;
+    }
+
+    .emotion-subtitle {
+      font-family: var(--font-body);
+      font-size: 14pt;
+      font-weight: 400;
+      opacity: 0.95;
+      margin-top: var(--space-2);
+      line-height: var(--line-height-subline);
+    }
+
+    /* ─────────────────────────────────────────────────────────────────────────
+       JOURNEY – Emotional Journey Flow
+       ───────────────────────────────────────────────────────────────────────── */
+    .journey {
+      background: var(--eon-grey-100);
+      padding: var(--space-5);
+      margin: var(--space-4) 0;
+      border-left: 4px solid var(--eon-red);
+    }
+
+    .journey-steps {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+    }
+
+    .journey-step {
+      flex: 1;
+    }
+
+    .journey-step strong {
+      color: var(--eon-red);
+      display: block;
+      font-size: 9pt;
+      font-weight: 700;
+      font-family: var(--font-body);
+    }
+
+    .journey-step span {
+      font-size: 7pt;
+      color: var(--eon-grey-600);
+      display: block;
+      margin-top: var(--space-1);
+    }
+
+    .journey-arrow {
+      color: var(--eon-red);
+      font-size: 16pt;
+      padding: 0 var(--space-2);
+      font-weight: 700;
+    }
+
+    /* ─────────────────────────────────────────────────────────────────────────
+       TABLE OF CONTENTS
+       ───────────────────────────────────────────────────────────────────────── */
+    .toc {
+      background: var(--eon-grey-100);
+      padding: var(--space-5);
+      margin: var(--space-4) 0;
+      column-count: 2;
+      column-gap: var(--space-6);
+      border-left: 4px solid var(--eon-red);
+    }
+
+    .toc h3 {
+      margin-top: 0;
+      color: var(--eon-red);
+      column-span: all;
+      font-family: var(--font-body);
+      font-size: 11pt;
+      font-weight: 700;
+      margin-bottom: var(--space-3);
+    }
+
+    .toc-section {
+      break-inside: avoid;
+      margin-bottom: var(--space-3);
+    }
+
+    .toc-section strong {
+      color: var(--eon-grey-900);
+      font-size: 9pt;
+      font-weight: 700;
+    }
+
+    .toc-section ul {
+      margin: var(--space-1) 0 0 0;
+      padding-left: var(--space-4);
+      font-size: 8pt;
+      list-style-type: none;
+    }
+
+    .toc-section li {
+      color: var(--eon-grey-800);
+      padding-left: 0;
+    }
+
+    .toc-section li::before {
+      content: "→ ";
+      color: var(--eon-red);
+    }
+
+    /* ─────────────────────────────────────────────────────────────────────────
+       CLUSTER – Grouped Content Blocks
+       ───────────────────────────────────────────────────────────────────────── */
+    .cluster {
+      background: var(--eon-grey-100);
+      padding: var(--space-3);
+      margin: var(--space-2) 0;
+      border-left: 3px solid var(--eon-red);
+    }
+
+    .cluster h4 {
+      margin: 0 0 var(--space-1) 0;
+      color: var(--eon-red);
+      font-size: 9pt;
+      font-family: var(--font-body);
+      font-weight: 700;
+    }
+
+    .cluster p {
+      margin: 0;
+      font-size: 8pt;
+      color: var(--eon-grey-800);
+      max-width: none;
+    }
+
+    /* ─────────────────────────────────────────────────────────────────────────
+       CTA BOX – Call to Action (Brand Compliant)
+       ───────────────────────────────────────────────────────────────────────── */
+    .cta-box {
+      background: var(--eon-grey-100);
+      color: var(--eon-grey-900);
+      padding: var(--space-6);
+      margin: var(--space-6) 0;
+      border-left: 4px solid var(--eon-red);
+      border-radius: var(--radius-md);
+    }
+
+    .cta-box h4 {
+      font-family: var(--font-body);
+      color: var(--eon-red);
+      margin-top: 0;
+      font-size: 11pt;
+      font-weight: 700;
+    }
+
+    .cta-box p {
+      max-width: none;
+      color: var(--eon-grey-800);
+    }
+
+    .cta-box a {
+      color: var(--eon-red);
+      text-decoration: underline;
+    }
+
+    .cta-box a:hover {
+      color: var(--eon-dark-red);
+    }
+
+    /* ─────────────────────────────────────────────────────────────────────────
+       FOOTER – Document Footer (Brand Standard)
+       ───────────────────────────────────────────────────────────────────────── */
+    .footer {
+      margin-top: var(--space-8);
+      padding-top: var(--space-3);
+      border-top: 1px solid var(--eon-grey-300);
+      font-size: 12px;  /* Brand: caption size */
+      color: var(--eon-grey-600);
+      display: flex;
+      justify-content: space-between;
+      line-height: var(--line-height-caption);
+    }
+
+    /* ─────────────────────────────────────────────────────────────────────────
+       SIGNATURE MOMENTS – Numbered List Items
+       ───────────────────────────────────────────────────────────────────────── */
+    .signature {
+      display: flex;
+      align-items: flex-start;
+      margin: var(--space-2) 0;
+      padding: var(--space-2) 0;
+      border-bottom: 1px solid var(--eon-grey-300);
+    }
+
+    .signature-icon {
+      background: var(--eon-gradient);  /* Brand: gradient accent */
+      color: var(--eon-white);
+      width: 22px;
+      height: 22px;
+      border-radius: var(--radius-full);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10pt;
+      font-weight: 700;
+      margin-right: var(--space-3);
+      flex-shrink: 0;
+    }
+
+    .signature div:last-child {
+      padding-top: 2px;
+    }
+
+    .signature strong {
+      color: var(--eon-grey-900);
+    }
+
+    /* ─────────────────────────────────────────────────────────────────────────
+       AUDIENCE CARDS
+       ───────────────────────────────────────────────────────────────────────── */
+    .audience-card {
+      background: var(--eon-grey-100);
+      padding: var(--space-3);
+      margin: var(--space-2) 0;
+      border-left: 3px solid var(--eon-red);
+    }
+
+    .audience-card strong {
+      color: var(--eon-red);
+      font-weight: 700;
+    }
+
+    /* ─────────────────────────────────────────────────────────────────────────
+       UTILITY CLASSES – Brand Helpers
+       ───────────────────────────────────────────────────────────────────────── */
+
+    /* Text Colors */
+    .text-red { color: var(--eon-red); }
+    .text-white { color: var(--eon-white); }
+    .text-grey { color: var(--eon-grey-600); }
+    .text-dark { color: var(--eon-grey-900); }
+
+    /* Backgrounds */
+    .bg-red { background: var(--eon-red); }
+    .bg-gradient { background: var(--eon-gradient); }
+    .bg-grey-100 { background: var(--eon-grey-100); }
+    .bg-grey-900 { background: var(--eon-grey-900); }
+
+    /* Font weights */
+    .font-medium { font-weight: 500; }
+    .font-bold { font-weight: 700; }
+
+    /* Display font for brand impact */
+    .font-head {
+      font-family: var(--font-head);
+      font-style: italic;
+    }
+
+    /* Spacing utilities */
+    .mt-4 { margin-top: var(--space-4); }
+    .mb-4 { margin-bottom: var(--space-4); }
+    .p-4 { padding: var(--space-4); }
+
+    /* ─────────────────────────────────────────────────────────────────────────
+       FIXED TOP NAVIGATION – Client Presentation
+       ───────────────────────────────────────────────────────────────────────── */
+    html {
+      scroll-behavior: smooth;
+      scroll-snap-type: y proximity;
+    }
+
+    /* Fixed Navigation Bar */
+    .top-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: var(--eon-white);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      padding: 0 var(--space-6);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+    }
+
+    .top-nav::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--eon-purple-500) 0%, var(--eon-red) 100%);
+    }
+
+    .top-nav-brand {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+    }
+
+    .top-nav-logo {
+      height: 28px;
+      width: auto;
+    }
+
+    .top-nav-title {
+      font-family: var(--font-head);
+      font-style: italic;
+      font-size: 18pt;
+      color: var(--eon-grey-900);
+      border-left: 2px solid var(--eon-grey-300);
+      padding-left: var(--space-4);
+    }
+
+    .top-nav-title span {
+      color: var(--eon-red);
+    }
+
+    .top-nav-links {
+      display: flex;
+      gap: var(--space-1);
+      align-items: center;
+    }
+
+    .top-nav-links a {
+      font-family: var(--font-body);
+      font-size: 9pt;
+      font-weight: 500;
+      color: var(--eon-grey-600);
+      text-decoration: none;
+      padding: var(--space-2) var(--space-3);
+      border-radius: var(--radius-sm);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .top-nav-links a:hover {
+      color: var(--eon-red);
+      background: var(--eon-grey-100);
+    }
+
+    .top-nav-links a.active {
+      color: var(--eon-white);
+      background: var(--eon-red);
+    }
+
+    /* Navigation Dropdowns */
+    .nav-dropdown {
+      position: relative;
+      display: inline-block;
+    }
+
+    .nav-dropdown > a {
+      font-family: var(--font-body);
+      font-size: 9pt;
+      font-weight: 500;
+      color: var(--eon-grey-600);
+      text-decoration: none;
+      padding: var(--space-2) var(--space-3);
+      border-radius: var(--radius-sm);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .nav-dropdown > a:hover {
+      color: var(--eon-red);
+      background: var(--eon-grey-100);
+    }
+
+    .nav-dropdown > a.active {
+      color: var(--eon-white);
+      background: var(--eon-red);
+    }
+
+    .nav-dropdown-content {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: var(--eon-white);
+      min-width: 220px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      border-radius: var(--radius-md);
+      z-index: 1001;
+      padding: var(--space-2) 0;
+      border: 1px solid var(--eon-grey-200);
+    }
+
+    .nav-dropdown:hover .nav-dropdown-content {
+      display: block;
+    }
+
+    .nav-dropdown-content a {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 8pt;
+      font-weight: 400;
+      color: var(--eon-grey-700);
+      text-decoration: none;
+      padding: var(--space-2) var(--space-4);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-dropdown-content a:hover {
+      color: var(--eon-red);
+      background: var(--eon-grey-100);
+    }
+
+    .nav-dropdown-content a.active {
+      color: var(--eon-red);
+      font-weight: 500;
+    }
+
+    /* ─────────────────────────────────────────────────────────────────────────
+       MOBILE HAMBURGER MENU
+       ───────────────────────────────────────────────────────────────────────── */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      width: 44px;
+      height: 44px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 10px;
+      margin-left: auto;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--eon-grey-700);
+      margin: 3px 0;
+      transition: all 0.3s ease;
+      border-radius: 1px;
+    }
+
+    .hamburger.active span:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 5px);
+    }
+
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(5px, -5px);
+    }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 50px;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--eon-white);
+      z-index: 999;
+      overflow-y: auto;
+      padding: var(--space-4);
+    }
+
+    .mobile-menu.active {
+      display: block;
+    }
+
+    .mobile-menu a {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 11pt;
+      font-weight: 500;
+      color: var(--eon-grey-800);
+      text-decoration: none;
+      padding: var(--space-3) var(--space-2);
+      border-bottom: 1px solid var(--eon-grey-200);
+      transition: all 0.2s ease;
+    }
+
+    .mobile-menu a:hover,
+    .mobile-menu a:active {
+      color: var(--eon-red);
+      background: var(--eon-grey-100);
+    }
+
+    .mobile-menu .section-group {
+      margin-bottom: var(--space-2);
+    }
+
+    .mobile-menu .section-title {
+      font-weight: 700;
+      color: var(--eon-grey-900);
+      font-size: 12pt;
+      border-bottom: 2px solid var(--eon-red);
+    }
+
+    .mobile-menu .subsection a {
+      padding-left: var(--space-4);
+      font-size: 10pt;
+      font-weight: 400;
+      color: var(--eon-grey-600);
+    }
+
+    /* ─────────────────────────────────────────────────────────────────────────
+       FOCUS STATES FOR ACCESSIBILITY
+       ───────────────────────────────────────────────────────────────────────── */
+    a:focus-visible,
+    button:focus-visible,
+    .info-toggle:focus-visible {
+      outline: 2px solid var(--eon-red);
+      outline-offset: 2px;
+    }
+
+    .top-nav-links a:focus-visible {
+      outline: 2px solid var(--eon-red);
+      outline-offset: 2px;
+      background: var(--eon-grey-100);
+    }
+
+    .side-dot:focus-visible {
+      outline: 2px solid var(--eon-white);
+      outline-offset: 2px;
+    }
+
+    /* Section anchors - offset for fixed nav */
+    h2[id], h3[id], .snap-section[id] {
+      scroll-margin-top: 60px;
+    }
+
+    /* TOC Links (secondary navigation) */
+    .toc a {
+      color: var(--eon-grey-800);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .toc a:hover {
+      color: var(--eon-red);
+      text-decoration: underline;
+    }
+
+    .toc-section a.section-link {
+      color: var(--eon-grey-900);
+      font-weight: 700;
+    }
+
+    .toc-section a.section-link:hover {
+      color: var(--eon-red);
+    }
+
+    /* Back to top link */
+    .back-to-top {
+      display: inline-block;
+      font-size: 7pt;
+      color: var(--eon-grey-500);
+      text-decoration: none;
+      margin-left: var(--space-3);
+      opacity: 0.7;
+      transition: opacity 0.2s ease;
+    }
+
+    .back-to-top:hover {
+      opacity: 1;
+      color: var(--eon-red);
+    }
+
+    /* Floating back to top button */
+    .floating-top {
+      position: fixed;
+      bottom: var(--space-6);
+      right: var(--space-6);
+      width: 44px;
+      height: 44px;
+      background: var(--eon-red);
+      color: var(--eon-white);
+      border: none;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      box-shadow: 0 4px 12px rgba(234, 27, 10, 0.3);
+      transition: all 0.2s ease;
+      z-index: 999;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .floating-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .floating-top:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(234, 27, 10, 0.4);
+    }
+
+    /* Print: hide fixed nav */
+    @media print {
+      .top-nav { display: none !important; }
+      .floating-top { display: none !important; }
+      .side-dots { display: none !important; }
+      .scroll-arrow { display: none !important; }
+      .hero-section { min-height: auto !important; padding: var(--space-8) !important; }
+      body { padding-top: var(--space-12) !important; }
+    }
+
+    /* ─────────────────────────────────────────────────────────────────────────
+       SIDE DOT NAVIGATION – Fullpage.js Style
+       ───────────────────────────────────────────────────────────────────────── */
+    .side-dots {
+      position: fixed;
+      right: var(--space-6);
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .side-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.4);
+      border: 2px solid var(--eon-white);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .side-dot::after {
+      content: attr(data-label);
+      position: absolute;
+      right: 24px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: var(--eon-grey-900);
+      color: var(--eon-white);
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 11px;
+      font-weight: 500;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      transform: translateY(-50%) translateX(10px);
+    }
+
+    .side-dot:hover::after {
+      opacity: 1;
+      transform: translateY(-50%) translateX(0);
+    }
+
+    .side-dot:hover {
+      background: rgba(255, 255, 255, 0.8);
+      transform: scale(1.2);
+    }
+
+    .side-dot.active {
+      background: var(--eon-red);
+      border-color: var(--eon-red);
+      transform: scale(1.3);
+    }
+
+    .side-dot.active::after {
+      background: var(--eon-red);
+    }
+
+    /* ─────────────────────────────────────────────────────────────────────────
+       HERO SECTIONS – Full-Screen with Elbphilharmonie Backgrounds
+       ───────────────────────────────────────────────────────────────────────── */
+    .hero-section {
+      min-height: 100vh;
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      padding-top: 100px;
+      padding-bottom: var(--space-12);
+    }
+
+    /* First section (overview) centered vertically */
+    .hero-overview {
+      justify-content: center;
+      padding-top: 80px;
+    }
+
+    .hero-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      /* E.ON Brand Official (brand-system.json imageOverlay):
+         135deg, Red #EA1B0A (top-left) → Purple #8B0A4A (bottom-right) */
+      background: linear-gradient(135deg,
+        rgba(234, 27, 10, 0.3) 0%,         /* Red #EA1B0A at 30% - top-left */
+        rgba(139, 10, 74, 0.2) 100%);      /* Purple #8B0A4A at 20% - bottom-right */
+      z-index: 1;
+    }
+
+    .hero-section .snap-section-inner {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-section h1,
+    .hero-section h2,
+    .hero-section h3,
+    .hero-section .subtitle {
+      color: var(--eon-white);
+      text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+
+    .hero-section h2 {
+      border-bottom-color: rgba(255,255,255,0.3);
+    }
+
+    .hero-section h3 {
+      color: rgba(255,255,255,0.95);
+    }
+
+    .hero-section h4 {
+      color: var(--eon-grey-900);
+    }
+
+    .hero-section p {
+      color: rgba(255,255,255,0.9);
+    }
+
+    .hero-section .section-number {
+      background: rgba(255,255,255,0.2);
+      border: 2px solid var(--eon-white);
+    }
+
+    .hero-section .section-header h2 {
+      text-shadow: none;
+    }
+
+    /* Individual hero backgrounds */
+    .hero-overview {
+      background-image: url('images/elbphilharmonie-hires/exterior-aerial-01.jpg');
+    }
+
+    .hero-summary {
+      background-image: url('images/elbphilharmonie-hires/grand-hall-wolter-01.jpg');
+    }
+
+    .hero-vision {
+      background-image: url('images/elbphilharmonie-hires/exterior-raetzke-01.jpg');
+    }
+
+    .hero-strategy {
+      background-image: url('images/elbphilharmonie-hires/grand-hall-concert-01.jpg');
+    }
+
+    .hero-architecture {
+      background-image: url('images/elbphilharmonie-hires/foyer-baan-01.jpg');
+    }
+
+    .hero-messaging {
+      background-image: url('images/elbphilharmonie-hires/grand-hall-audience-01.jpg');
+    }
+
+    .hero-program {
+      background-image: url('images/elbphilharmonie-hires/plaza-baan-01.jpg');
+    }
+
+    .hero-curation {
+      background-image: url('images/elbphilharmonie-hires/grand-hall-orchestra-01.jpg');
+    }
+
+    .hero-contact {
+      background-image: url('images/elbphilharmonie-hires/roof-zapf-01.jpg');
+    }
+
+    /* Dark theme text adjustments for hero sections */
+    .hero-section .summary-box {
+      background: rgba(255,255,255,0.98);
+      backdrop-filter: blur(10px);
+      color: var(--eon-grey-900);
+      border-radius: var(--radius-md);  /* 8px rounded corners */
+    }
+
+    .hero-section .summary-box h2 {
+      color: var(--eon-red);
+      text-shadow: none;
+    }
+
+    .hero-section .summary-item {
+      color: var(--eon-grey-800);
+    }
+
+    .hero-section .summary-item strong {
+      color: var(--eon-red);
+    }
+
+    .hero-section .toc {
+      background: rgba(255,255,255,0.98);
+      backdrop-filter: blur(10px);
+      color: var(--eon-grey-900);
+      border-radius: var(--radius-md);  /* 8px rounded corners */
+    }
+
+    .hero-section .toc h3 {
+      color: var(--eon-red);
+      text-shadow: none;
+    }
+
+    .hero-section .toc-section strong {
+      color: var(--eon-grey-900);
+    }
+
+    .hero-section .toc-section li,
+    .hero-section .toc-section a {
+      color: var(--eon-grey-800);
+    }
+
+    .hero-section .toc-section a:hover {
+      color: var(--eon-red);
+    }
+
+    .hero-section .card {
+      background: var(--eon-grey-200);  /* Off-white for contrast */
+      color: var(--eon-grey-900);
+    }
+
+    .hero-section .card h4 {
+      color: var(--eon-red);
+      text-shadow: none;
+    }
+
+    .hero-section .card p,
+    .hero-section .card strong {
+      color: var(--eon-grey-900);
+    }
+
+    .hero-section .pillar-card {
+      background: var(--eon-grey-200);  /* Off-white for contrast */
+      color: var(--eon-grey-900);
+    }
+
+    .hero-section .pillar-card p {
+      color: var(--eon-grey-800);
+    }
+
+    .hero-section .pillar-card strong {
+      color: var(--eon-grey-900);
+    }
+
+    .hero-section .pillar-card .pillar-number {
+      background: var(--eon-red);
+      color: var(--eon-white);
+    }
+
+    .hero-section table {
+      background: transparent;
+    }
+
+    .hero-section table td {
+      color: var(--eon-grey-900);
+    }
+
+    .hero-section table td strong {
+      color: var(--eon-grey-900);
+    }
+
+    .hero-section table th {
+      background: var(--eon-red);  /* Solid red - no gradient restart in boxes */
+      color: var(--eon-white);
+    }
+
+    .hero-section table tr:nth-child(even) {
+      background: var(--eon-grey-200);  /* Off-white for contrast */
+    }
+
+    .hero-section blockquote {
+      background: var(--eon-grey-200);  /* Off-white for contrast */
+      color: var(--eon-grey-900);
+    }
+
+    .hero-section blockquote strong {
+      color: var(--eon-grey-900);
+    }
+
+    .hero-section blockquote.highlight,
+    .hero-section blockquote.dark {
+      background: var(--eon-gradient);
+      backdrop-filter: none;
+      color: var(--eon-white);
+    }
+
+    .hero-section blockquote.highlight strong,
+    .hero-section blockquote.dark strong {
+      color: var(--eon-white);
+    }
+
+    .hero-section .journey {
+      background: var(--eon-grey-200);  /* Off-white for contrast */
+      color: var(--eon-grey-900);
+    }
+
+    .hero-section .cluster {
+      background: var(--eon-grey-200);  /* Off-white for contrast */
+      color: var(--eon-grey-900);
+    }
+
+    .hero-section .cluster h4 {
+      color: var(--eon-red);
+      text-shadow: none;
+    }
+
+    .hero-section .cluster p {
+      color: var(--eon-grey-800);
+    }
+
+    .hero-section .audience-card {
+      background: var(--eon-grey-200);  /* Off-white for contrast */
+      color: var(--eon-grey-900);
+    }
+
+    .hero-section .audience-card strong {
+      color: var(--eon-grey-900);
+    }
+
+    .hero-section .cta-box {
+      background: rgba(255,255,255,0.98);
+      backdrop-filter: blur(10px);
+      color: var(--eon-grey-900);
+    }
+
+    .hero-section ul,
+    .hero-section ol {
+      color: var(--eon-grey-800);
+    }
+
+    .hero-section ul strong,
+    .hero-section ol strong {
+      color: var(--eon-grey-900);
+    }
+
+    .hero-section .grid-3,
+    .hero-section .grid-2 {
+      gap: var(--space-4);
+    }
+
+    /* Content Box – White container for text on hero backgrounds */
+    .hero-section .content-box {
+      background: rgba(255,255,255,0.98);
+      backdrop-filter: blur(10px);
+      padding: var(--space-5);
+      margin: var(--space-4) 0;
+      border-left: 4px solid var(--eon-red);
+      border-radius: var(--radius-md);  /* 8px rounded corners */
+      color: var(--eon-grey-900);
+    }
+
+    .hero-section .content-box h3 {
+      color: var(--eon-red);
+      text-shadow: none;
+      margin-top: 0;
+    }
+
+    .hero-section .content-box h4 {
+      color: var(--eon-grey-900);
+      margin-top: var(--space-4);
+    }
+
+    .hero-section .content-box h4:first-child {
+      margin-top: 0;
+    }
+
+    .hero-section .content-box p {
+      color: var(--eon-grey-800);
+    }
+
+    .hero-section .content-box ul,
+    .hero-section .content-box ol {
+      color: var(--eon-grey-800);
+    }
+
+    .hero-section .content-box li {
+      color: var(--eon-grey-800);
+    }
+
+    .hero-section .content-box strong {
+      color: var(--eon-grey-900);
+    }
+
+    .hero-section .content-box em {
+      color: var(--eon-grey-700);
+    }
+
+    /* Section header box */
+    .hero-section .section-header-box {
+      background: rgba(255,255,255,0.98);
+      backdrop-filter: blur(10px);
+      padding: var(--space-4) var(--space-5);
+      margin-bottom: var(--space-6);
+      border-radius: var(--radius-md);  /* 8px rounded corners */
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-4);
+    }
+
+    .hero-section .section-header-box .section-number {
+      background: var(--eon-gradient);
+      border: none;
+    }
+
+    .hero-section .section-header-box h2 {
+      color: var(--eon-red);
+      text-shadow: none;
+      margin: 0;
+      border: none;
+      padding: 0;
+    }
+
+    /* ─────────────────────────────────────────────────────────────────────────
+       IMAGE CAROUSEL
+       ───────────────────────────────────────────────────────────────────────── */
+    .carousel {
+      position: relative;
+      width: 100%;
+      max-width: 800px;
+      margin: 0 auto;
+      overflow: hidden;
+      border-radius: var(--radius-md);
+      background: var(--eon-grey-100);
+    }
+
+    .carousel-inner {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16/10;
+    }
+
+    .carousel-slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 0.5s ease-in-out;
+    }
+
+    .carousel-slide.active {
+      opacity: 1;
+    }
+
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255,255,255,0.9);
+      border: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      font-size: 24px;
+      cursor: pointer;
+      z-index: 10;
+      color: var(--eon-red);
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .carousel-btn:hover {
+      background: var(--eon-white);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .carousel-prev { left: 12px; }
+    .carousel-next { right: 12px; }
+
+    .carousel-dots {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+      z-index: 10;
+    }
+
+    .carousel-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.5);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .carousel-dot.active {
+      background: var(--eon-red);
+    }
+
+    .carousel-dot:hover {
+      background: rgba(255,255,255,0.8);
+    }
+
+    /* ─────────────────────────────────────────────────────────────────────────
+       ARTIST BADGES
+       ───────────────────────────────────────────────────────────────────────── */
+    .artist-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--eon-red) 0%, #8B0A4A 100%);
+      color: white;
+      font-size: 10px;
+      font-weight: 700;
+      margin-right: 8px;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+
+    /* ─────────────────────────────────────────────────────────────────────────
+       SCROLL ARROW – Animated Bounce
+       ───────────────────────────────────────────────────────────────────────── */
+    .scroll-arrow {
+      position: absolute;
+      bottom: var(--space-8);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      cursor: pointer;
+      animation: bounce 2s infinite;
+    }
+
+    .scroll-arrow svg {
+      width: 40px;
+      height: 40px;
+      fill: none;
+      stroke: var(--eon-white);
+      stroke-width: 2;
+      filter: drop-shadow(0 2px 8px rgba(0,0,0,0.3));
+      transition: transform 0.3s ease;
+    }
+
+    .scroll-arrow:hover svg {
+      transform: scale(1.2);
+    }
+
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% {
+        transform: translateX(-50%) translateY(0);
+      }
+      40% {
+        transform: translateX(-50%) translateY(-12px);
+      }
+      60% {
+        transform: translateX(-50%) translateY(-6px);
+      }
+    }
+
+    /* ─────────────────────────────────────────────────────────────────────────
+       ENHANCED OVERVIEW SECTION – Hero Title
+       ───────────────────────────────────────────────────────────────────────── */
+    .hero-title-large {
+      font-family: var(--font-head);
+      font-size: 72pt;
+      font-weight: 400;
+      font-style: italic;
+      color: var(--eon-white);
+      line-height: var(--line-height-display); /* Brand: 1.1 for display headlines */
+      margin-bottom: var(--space-4);
+      text-shadow: 0 4px 30px rgba(0,0,0,0.3);
+    }
+
+    .hero-title-large span {
+      color: var(--eon-red-400);
+    }
+
+    .hero-subtitle-large {
+      font-family: var(--font-body);
+      font-size: 18pt;
+      font-weight: 400;
+      color: rgba(255,255,255,0.9);
+      max-width: 600px;
+      line-height: 1.4;
+    }
+
+    .hero-meta {
+      display: flex;
+      gap: var(--space-8);
+      margin-top: var(--space-8);
+      padding-top: var(--space-6);
+      border-top: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .hero-meta-item {
+      color: rgba(255,255,255,0.7);
+      font-size: 10pt;
+    }
+
+    .hero-meta-item strong {
+      display: block;
+      color: var(--eon-white);
+      font-size: 11pt;
+      margin-bottom: 2px;
+    }
+
+    /* ─────────────────────────────────────────────────────────────────────────
+       RESPONSIVE ADJUSTMENTS
+       ───────────────────────────────────────────────────────────────────────── */
+    /* ─────────────────────────────────────────────────────────────────────────
+       TABLET (max-width: 1024px)
+       ───────────────────────────────────────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .side-dots {
+        right: var(--space-3);
+      }
+
+      .hero-title-large {
+        font-size: 48pt;
+      }
+
+      .hero-section {
+        background-attachment: scroll;
+      }
+
+      .top-nav-links {
+        gap: var(--space-2);
+      }
+
+      .top-nav-links a {
+        font-size: 9pt;
+        padding: var(--space-2);
+      }
+
+      .nav-dropdown-content {
+        min-width: 180px;
+      }
+
+      .grid-2, .grid-3 {
+        gap: var(--space-4);
+      }
+
+      .content-box {
+        padding: var(--space-4);
+      }
+    }
+
+    /* ─────────────────────────────────────────────────────────────────────────
+       MOBILE LANDSCAPE / SMALL TABLET (max-width: 768px)
+       ───────────────────────────────────────────────────────────────────────── */
+    @media (max-width: 768px) {
+      .side-dots {
+        display: none;
+      }
+
+      /* Show hamburger menu */
+      .hamburger {
+        display: flex;
+      }
+
+      /* Navigation: simplified */
+      .top-nav {
+        padding: 0 var(--space-3);
+        height: 50px;
+      }
+
+      .top-nav-brand {
+        gap: var(--space-2);
+      }
+
+      .top-nav-brand img {
+        height: 18px !important;
+      }
+
+      .top-nav-brand > div {
+        margin: 0 8px !important;
+        height: 18px !important;
+      }
+
+      .top-nav-links {
+        display: none;
+      }
+
+      /* Scroll margin for mobile nav height */
+      h2[id], h3[id], .snap-section[id] {
+        scroll-margin-top: 50px;
+      }
+
+      /* Larger touch targets for info toggles */
+      .info-toggle {
+        width: 28px;
+        height: 28px;
+        font-size: 14px;
+      }
+
+      /* Typography scaling */
+      .hero-title-large {
+        font-size: 28pt;
+      }
+
+      .hero-subtitle-large {
+        font-size: 12pt;
+      }
+
+      h1 { font-size: 22pt; }
+      h2 { font-size: 18pt; }
+      h3 { font-size: 14pt; }
+      h4 { font-size: 11pt; }
+
+      /* Better body text size for mobile */
+      p, li, td, th {
+        font-size: 10pt;
+      }
+
+      /* Content boxes */
+      .content-box {
+        padding: var(--space-3);
+        margin: var(--space-3) 0;
+      }
+
+      .snap-section-inner {
+        padding: 80px var(--space-4) var(--space-6);
+        max-width: 100%;
+      }
+
+      /* Grids to single column */
+      .grid-2, .grid-3 {
+        grid-template-columns: 1fr;
+        gap: var(--space-3);
+      }
+
+      /* Tables: horizontal scroll with indicator */
+      .content-box {
+        position: relative;
+      }
+
+      table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+        font-size: 9pt;
+        -webkit-overflow-scrolling: touch;
+        background:
+          linear-gradient(to right, white 30%, rgba(255,255,255,0)),
+          linear-gradient(to right, rgba(255,255,255,0), white 70%) 100% 0,
+          radial-gradient(farthest-side at 0 50%, rgba(0,0,0,.15), transparent),
+          radial-gradient(farthest-side at 100% 50%, rgba(0,0,0,.15), transparent) 100% 0;
+        background-repeat: no-repeat;
+        background-size: 40px 100%, 40px 100%, 14px 100%, 14px 100%;
+        background-attachment: local, local, scroll, scroll;
+      }
+
+      table th, table td {
+        padding: var(--space-2);
+        min-width: 80px;
+      }
+
+      /* Cards */
+      .pillar-card {
+        padding: var(--space-3);
+      }
+
+      .card {
+        padding: var(--space-3);
+      }
+
+      /* Hero meta */
+      .hero-meta {
+        flex-direction: column;
+        gap: var(--space-4);
+      }
+
+      /* Overview logo */
+      .hero-overview img {
+        width: 90% !important;
+        max-width: 400px !important;
+      }
+
+      /* Summary box */
+      .summary-box {
+        padding: var(--space-4);
+      }
+
+      .summary-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .summary-kpi {
+        flex-wrap: wrap;
+        gap: var(--space-3);
+      }
+
+      .kpi {
+        min-width: 45%;
+      }
+
+      .kpi-value {
+        font-size: 24pt;
+      }
+
+      /* TOC */
+      .toc {
+        padding: var(--space-3);
+      }
+
+      .toc-grid {
+        grid-template-columns: 1fr;
+      }
+
+      /* Emotion hero */
+      .emotion-hero {
+        padding: var(--space-4);
+      }
+
+      .emotion-title {
+        font-size: 18pt;
+      }
+
+      /* Signatures */
+      .signature {
+        padding: var(--space-2);
+      }
+
+      .signature-icon {
+        width: 28px;
+        height: 28px;
+        font-size: 12pt;
+      }
+
+      /* Journey steps */
+      .journey-steps {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .journey-arrow {
+        transform: rotate(90deg);
+        margin: var(--space-2) auto;
+      }
+
+      /* Info boxes */
+      .info-content {
+        font-size: 8pt;
+        padding: var(--space-2) var(--space-3);
+      }
+
+      /* Blockquotes */
+      blockquote {
+        padding: var(--space-3);
+        font-size: 10pt;
+      }
+
+      /* Contact cards */
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      /* Floating button */
+      .floating-top {
+        bottom: var(--space-4);
+        right: var(--space-4);
+        width: 40px;
+        height: 40px;
+      }
+    }
+
+    /* ─────────────────────────────────────────────────────────────────────────
+       MOBILE PORTRAIT (max-width: 480px)
+       ───────────────────────────────────────────────────────────────────────── */
+    @media (max-width: 480px) {
+      .hero-title-large {
+        font-size: 22pt;
+      }
+
+      .hero-subtitle-large {
+        font-size: 10pt;
+      }
+
+      h1 { font-size: 18pt; }
+      h2 { font-size: 16pt; }
+      h3 { font-size: 12pt; }
+
+      .snap-section-inner {
+        padding: 70px var(--space-3) var(--space-4);
+      }
+
+      .content-box {
+        padding: var(--space-2);
+        border-radius: var(--radius-sm);
+      }
+
+      .summary-kpi {
+        flex-direction: column;
+      }
+
+      .kpi {
+        min-width: 100%;
+      }
+
+      .kpi-value {
+        font-size: 20pt;
+      }
+
+      .emotion-title {
+        font-size: 14pt;
+      }
+
+      .pillar-number, .section-number {
+        width: 20px;
+        height: 20px;
+        font-size: 9pt;
+      }
+
+      /* Hide some decorative elements */
+      .scroll-arrow {
+        display: none;
+      }
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════════
+       END E.ON BRAND STYLES
+       ═══════════════════════════════════════════════════════════════════════════ */
+  </style>
+</head>
+<body>
+
+  <!-- Fixed Top Navigation -->
+  <nav class="top-nav">
+    <div class="top-nav-brand">
+      <!-- E.ON Logo: Official brand logo (red only) -->
+      <img src="images/eon-logo-red.svg" alt="E.ON" class="top-nav-logo" style="height: 24px;">
+      <!-- Brand Separator: 1px warmGray, 80% logo height -->
+      <div style="width: 1px; height: 24px; background: var(--eon-grey-300); margin: 0 16px;"></div>
+      <!-- NeX26 x Elbphilharmonie Combined Logo (red) -->
+      <img src="images/logo-nex26-elphi-red.svg?v=2" alt="NeX26 x Elbphilharmonie" class="top-nav-logo" style="height: 28px;">
+    </div>
+    <div class="top-nav-links">
+      <a href="#top">Overview</a>
+      <a href="#mgmt-summary">Summary</a>
+      <div class="nav-dropdown">
+        <a href="#section-1">1 Vision ▾</a>
+        <div class="nav-dropdown-content">
+          <a href="#sec-1-1">1.1 Motto & Brand Promise</a>
+          <a href="#sec-1-2">1.2 Vision Statement</a>
+          <a href="#sec-1-3">1.3 Elevator Pitch</a>
+          <a href="#sec-1-4">1.4 Signature Moments</a>
+          <a href="#sec-1-5">1.5 e.motion Storyline</a>
+          <a href="#sec-1-6">1.6 Venue Impressions</a>
+        </div>
+      </div>
+      <div class="nav-dropdown">
+        <a href="#section-2">2 Strategy ▾</a>
+        <div class="nav-dropdown-content">
+          <a href="#sec-2-1">2.1 Six Strategic Themes</a>
+          <a href="#sec-2-2">2.2 Strategic Objectives</a>
+        </div>
+      </div>
+      <div class="nav-dropdown">
+        <a href="#section-3">3 Event ▾</a>
+        <div class="nav-dropdown-content">
+          <a href="#sec-3-1">3.1 Event Modules</a>
+          <a href="#sec-3-2">3.2 Program Tracks</a>
+          <a href="#sec-3-3">3.3 Guest Journey</a>
+          <a href="#sec-3-4">3.4 Run of Day</a>
+        </div>
+      </div>
+      <div class="nav-dropdown">
+        <a href="#section-4">4 Messaging ▾</a>
+        <div class="nav-dropdown-content">
+          <a href="#sec-4-1">4.1 Core Narrative</a>
+          <a href="#sec-4-2">4.2 Message House</a>
+          <a href="#sec-4-3">4.3 Audience Messaging</a>
+        </div>
+      </div>
+      <div class="nav-dropdown">
+        <a href="#section-5">5 Content ▾</a>
+        <div class="nav-dropdown-content">
+          <a href="#sec-5-1">5.1 Editorial Guidelines</a>
+          <a href="#sec-5-2">5.2 Speaker Logic</a>
+          <a href="#sec-5-3">5.3 Content Selection</a>
+          <a href="#sec-5-4">5.4 Content Development</a>
+        </div>
+      </div>
+      <div class="nav-dropdown">
+        <a href="#section-6">6 Creative Ideas ▾</a>
+        <div class="nav-dropdown-content">
+          <a href="#sec-6-1">6.1 Projections</a>
+          <a href="#sec-6-2">6.2 Partner Integration</a>
+          <a href="#sec-6-3">6.3 Speaker Longlist</a>
+          <a href="#sec-6-4">6.4 Partner Map</a>
+          <a href="#sec-6-5">6.5 Musician Longlist</a>
+        </div>
+      </div>
+      <a href="#contact">Contact</a>
+    </div>
+    <!-- Hamburger Menu Button (mobile only) -->
+    <button class="hamburger" onclick="toggleMobileMenu()" aria-label="Menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Menu Overlay -->
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="section-group">
+      <a href="#top" class="section-title" onclick="closeMobileMenu()">Overview</a>
+    </div>
+    <div class="section-group">
+      <a href="#mgmt-summary" class="section-title" onclick="closeMobileMenu()">Summary</a>
+    </div>
+    <div class="section-group">
+      <a href="#section-1" class="section-title" onclick="closeMobileMenu()">1 Vision & Positioning</a>
+      <div class="subsection">
+        <a href="#sec-1-1" onclick="closeMobileMenu()">1.1 Motto & Brand Promise</a>
+        <a href="#sec-1-2" onclick="closeMobileMenu()">1.2 Vision Statement</a>
+        <a href="#sec-1-3" onclick="closeMobileMenu()">1.3 Elevator Pitch</a>
+        <a href="#sec-1-4" onclick="closeMobileMenu()">1.4 Signature Moments</a>
+        <a href="#sec-1-5" onclick="closeMobileMenu()">1.5 e.motion Storyline</a>
+        <a href="#sec-1-6" onclick="closeMobileMenu()">1.6 Venue Impressions</a>
+      </div>
+    </div>
+    <div class="section-group">
+      <a href="#section-2" class="section-title" onclick="closeMobileMenu()">2 Strategic Framework</a>
+      <div class="subsection">
+        <a href="#sec-2-1" onclick="closeMobileMenu()">2.1 Six Strategic Themes</a>
+        <a href="#sec-2-2" onclick="closeMobileMenu()">2.2 Strategic Objectives</a>
+      </div>
+    </div>
+    <div class="section-group">
+      <a href="#section-3" class="section-title" onclick="closeMobileMenu()">3 Event Architecture</a>
+      <div class="subsection">
+        <a href="#sec-3-1" onclick="closeMobileMenu()">3.1 Event Modules</a>
+        <a href="#sec-3-2" onclick="closeMobileMenu()">3.2 Program Tracks</a>
+        <a href="#sec-3-3" onclick="closeMobileMenu()">3.3 Guest Journey</a>
+        <a href="#sec-3-4" onclick="closeMobileMenu()">3.4 Run of Day</a>
+      </div>
+    </div>
+    <div class="section-group">
+      <a href="#section-4" class="section-title" onclick="closeMobileMenu()">4 Messaging Framework</a>
+      <div class="subsection">
+        <a href="#sec-4-1" onclick="closeMobileMenu()">4.1 Core Narrative</a>
+        <a href="#sec-4-2" onclick="closeMobileMenu()">4.2 Message House</a>
+        <a href="#sec-4-3" onclick="closeMobileMenu()">4.3 Audience Messaging</a>
+      </div>
+    </div>
+    <div class="section-group">
+      <a href="#section-5" class="section-title" onclick="closeMobileMenu()">5 Content Strategy</a>
+      <div class="subsection">
+        <a href="#sec-5-1" onclick="closeMobileMenu()">5.1 Editorial Guidelines</a>
+        <a href="#sec-5-2" onclick="closeMobileMenu()">5.2 Speaker Logic</a>
+        <a href="#sec-5-3" onclick="closeMobileMenu()">5.3 Content Selection</a>
+        <a href="#sec-5-4" onclick="closeMobileMenu()">5.4 Content Development</a>
+      </div>
+    </div>
+    <div class="section-group">
+      <a href="#section-6" class="section-title" onclick="closeMobileMenu()">6 Creative Ideas</a>
+      <div class="subsection">
+        <a href="#sec-6-1" onclick="closeMobileMenu()">6.1 Projections</a>
+        <a href="#sec-6-2" onclick="closeMobileMenu()">6.2 Partner Integration</a>
+        <a href="#sec-6-3" onclick="closeMobileMenu()">6.3 Speaker Longlist</a>
+        <a href="#sec-6-4" onclick="closeMobileMenu()">6.4 Partner Map</a>
+        <a href="#sec-6-5" onclick="closeMobileMenu()">6.5 Musician Longlist</a>
+      </div>
+    </div>
+    <div class="section-group">
+      <a href="#contact" class="section-title" onclick="closeMobileMenu()">Contact</a>
+    </div>
+  </div>
+
+  <!-- Floating Back to Top Button -->
+  <button class="floating-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="Back to top">↑</button>
+
+  <!-- Side Dot Navigation -->
+  <nav class="side-dots">
+    <div class="side-dot active" data-target="top" data-label="Overview" onclick="scrollToSection('top')"></div>
+    <div class="side-dot" data-target="mgmt-summary" data-label="Management Summary" onclick="scrollToSection('mgmt-summary')"></div>
+    <div class="side-dot" data-target="section-1" data-label="Vision & Positioning" onclick="scrollToSection('section-1')"></div>
+    <div class="side-dot" data-target="section-2" data-label="Strategic Framework" onclick="scrollToSection('section-2')"></div>
+    <div class="side-dot" data-target="section-3" data-label="Event Architecture" onclick="scrollToSection('section-3')"></div>
+    <div class="side-dot" data-target="section-4" data-label="Messaging Architecture" onclick="scrollToSection('section-4')"></div>
+    <div class="side-dot" data-target="section-5" data-label="Program & Content" onclick="scrollToSection('section-5')"></div>
+    <div class="side-dot" data-target="section-6" data-label="Creative Ideas" onclick="scrollToSection('section-6')"></div>
+    <div class="side-dot" data-target="contact" data-label="Contact" onclick="scrollToSection('contact')"></div>
+  </nav>
+
+  <!-- OVERVIEW SECTION -->
+  <section class="snap-section hero-section hero-overview" id="top">
+    <div class="snap-section-inner">
+      <!-- Combined NeX26 x Elbphilharmonie Logo -->
+      <div style="display: flex; align-items: center; justify-content: center; margin-bottom: 64px;">
+        <img src="images/logo-nex26-elphi.svg?v=2" alt="NeX26 x Elbphilharmonie Hamburg" style="width: 700px; max-width: 100%; filter: drop-shadow(0 4px 20px rgba(0,0,0,0.35));">
+      </div>
+
+      <!-- Event Info Box -->
+      <div class="content-box" style="text-align: center; max-width: 700px; margin: 0 auto;">
+        <div style="margin: 0 0 var(--space-5) 0; text-align: center;">
+          <span style="font-family: var(--font-head); font-size: 24pt; font-style: italic; color: var(--eon-red); display: block; margin-bottom: -4px;">Europe's Benchmark</span>
+          <span style="font-family: var(--font-head); font-size: 32pt; font-style: italic; background: linear-gradient(135deg, #EA1B0A 0%, #8B0A4A 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; display: block; line-height: 1.1;">Energy Conference</span>
+        </div>
+        <div style="display: flex; justify-content: center; gap: var(--space-8); flex-wrap: wrap;">
+          <div>
+            <strong style="color: var(--eon-red); display: block; font-size: 9pt; margin-bottom: 4px;">Date</strong>
+            <span style="color: var(--eon-grey-800);">16 September 2026</span>
+          </div>
+          <div>
+            <strong style="color: var(--eon-red); display: block; font-size: 9pt; margin-bottom: 4px;">Venue</strong>
+            <span style="color: var(--eon-grey-800);">Elbphilharmonie Hamburg</span>
+          </div>
+          <div>
+            <strong style="color: var(--eon-red); display: block; font-size: 9pt; margin-bottom: 4px;">Host</strong>
+            <span style="color: var(--eon-grey-800);">E.ON SE</span>
+          </div>
+          <div>
+            <strong style="color: var(--eon-red); display: block; font-size: 9pt; margin-bottom: 4px;">Guests</strong>
+            <span style="color: var(--eon-grey-800);">1,000–1,500 Curated Leaders</span>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: var(--space-5); padding: 8px 16px; background: rgba(0,0,0,0.03); border-radius: 4px;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--eon-grey-400);"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+          <span style="font-size: 8pt; color: var(--eon-grey-500);">This document is designed for E.ON-internal use only.</span>
+        </div>
+      </div>
+    </div>
+    <!-- Scroll Arrow -->
+    <div class="scroll-arrow" onclick="scrollToSection('mgmt-summary')">
+      <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    </div>
+  </section>
+
+  <!-- MANAGEMENT SUMMARY SECTION -->
+  <section class="snap-section hero-section hero-summary" id="mgmt-summary">
+    <div class="snap-section-inner">
+      <div class="summary-box">
+    <h2>Management Summary</h2>
+    <div class="summary-grid">
+      <div>
+        <div class="summary-item">
+          <strong>Event</strong>
+          E.ON New Energy Experience 2026 – Europe's benchmark energy conference, fully owned by E.ON.
+        </div>
+        <div class="summary-item">
+          <strong>Date & Venue</strong>
+          Wednesday, September 16, 2026 | Elbphilharmonie Hamburg (Grand Hall)
+        </div>
+        <div class="summary-item">
+          <strong>Extension</strong>
+          NeX26 Satellite @ IAA Transportation, Hannover (Sept 14–19)
+        </div>
+      </div>
+      <div>
+        <div class="summary-item">
+          <strong>Positioning</strong>
+          E.ON as Europe's Energy Playmaker – setting the agenda for the energy transition with full narrative control.
+        </div>
+        <div class="summary-item">
+          <strong>Core Message</strong>
+          "Economic viability emerges from the energy system – not just the charging point."
+        </div>
+        <div class="summary-item">
+          <strong>Storyline Concept</strong>
+          <strong style="color: var(--eon-grey-900);">e.motion</strong> – Powering What's Next
+        </div>
+      </div>
+    </div>
+    <div class="summary-kpi">
+      <div class="kpi">
+        <div class="kpi-value">1,000–1,500</div>
+        <div class="kpi-label">Curated Guests</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-value">6</div>
+        <div class="kpi-label">Strategic Themes</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-value">5</div>
+        <div class="kpi-label">Event Ecosystem</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-value">3</div>
+        <div class="kpi-label">Act Narrative</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOC -->
+  <div class="toc" id="toc">
+    <h3>Contents</h3>
+    <div class="toc-section">
+      <a href="#section-1" class="section-link">1. Vision & Positioning</a>
+      <ul>
+        <li><a href="#sec-1-1">1.1 Motto & Brand Promise</a></li>
+        <li><a href="#sec-1-2">1.2 Vision Statement</a></li>
+        <li><a href="#sec-1-3">1.3 Elevator Pitch</a></li>
+        <li><a href="#sec-1-4">1.4 Signature Moments</a></li>
+        <li><a href="#sec-1-5">1.5 Storyline Concept: e.motion</a></li>
+        <li><a href="#sec-1-6">1.6 Venue Impressions</a></li>
+      </ul>
+    </div>
+    <div class="toc-section">
+      <a href="#section-2" class="section-link">2. Strategic Framework</a>
+      <ul>
+        <li><a href="#sec-2-1">2.1 Six Strategic Themes</a></li>
+        <li><a href="#sec-2-2">2.2 Strategic Objectives</a></li>
+      </ul>
+    </div>
+    <div class="toc-section">
+      <a href="#section-3" class="section-link">3. Event Architecture</a>
+      <ul>
+        <li><a href="#sec-3-1">3.1 Event Modules</a></li>
+        <li><a href="#sec-3-2">3.2 Program Tracks</a></li>
+        <li><a href="#sec-3-3">3.3 Guest Journey & Experience Design</a></li>
+        <li><a href="#sec-3-4">3.4 Detailed Run of Day</a></li>
+      </ul>
+    </div>
+    <div class="toc-section">
+      <a href="#section-4" class="section-link">4. Messaging Architecture</a>
+      <ul>
+        <li><a href="#sec-4-1">4.1 Core Narrative</a></li>
+        <li><a href="#sec-4-2">4.2 Message House</a></li>
+        <li><a href="#sec-4-3">4.3 Audience Messaging</a></li>
+      </ul>
+    </div>
+    <div class="toc-section">
+      <a href="#section-5" class="section-link">5. Program & Content</a>
+      <ul>
+        <li><a href="#sec-5-1">5.1 Editorial Guidelines</a></li>
+        <li><a href="#sec-5-2">5.2 Speaker Logic & Formats</a></li>
+        <li><a href="#sec-5-3">5.3 Content Selection Framework</a></li>
+        <li><a href="#sec-5-4">5.4 Content Selection & Development</a></li>
+      </ul>
+    </div>
+    <div class="toc-section">
+      <a href="#section-6" class="section-link">6. Creative Ideas</a>
+      <ul>
+        <li><a href="#sec-6-1">6.1 Projections</a></li>
+        <li><a href="#sec-6-2">6.2 Partner Integration</a></li>
+        <li><a href="#sec-6-3">6.3 Speaker Longlist</a></li>
+        <li><a href="#sec-6-4">6.4 Partner & Competitor Map</a></li>
+        <li><a href="#sec-6-5">6.5 Musician Longlist</a></li>
+      </ul>
+    </div>
+  </div>
+    </div>
+  </section>
+
+  <!-- SECTION 1 -->
+  <section class="snap-section hero-section hero-vision" id="section-1">
+    <div class="snap-section-inner">
+      <div class="section-header-box">
+        <span class="section-number">1</span>
+        <h2>Vision & Positioning</h2>
+      </div>
+
+      <!-- 1.1 Motto & Brand Promise -->
+      <div class="content-box" id="sec-1-1">
+        <h3>1.1 Motto & Brand Promise <span class="info-toggle" onclick="toggleInfo(this)">i</span></h3>
+        <div class="info-content">The claim 'Energizing What's NeXt' connects E.ON's brand principle with the event name. The 'X' represents the intersection of industries.</div>
+        <blockquote class="highlight" style="margin-top: var(--space-4);">
+          Energizing What's NeXt – Building the Future Together
+        </blockquote>
+        <h4>Alternative Claims</h4>
+        <ul>
+          <li>Energizing Tomorrow, Together.</li>
+          <li>Feel the Pulse, Forge the Future.</li>
+          <li>Leading the Charge to What's Next.</li>
+          <li>Where Energy Meets Possibility.</li>
+        </ul>
+        <h4>Core Narratives</h4>
+        <div class="grid-3">
+          <div class="card">
+            <h4>Energy is Security</h4>
+            <p>Energy security as the foundation for economic stability and growth.</p>
+          </div>
+          <div class="card">
+            <h4>Energy is Intelligence</h4>
+            <p>Only with energy can AI make us smarter. Computing power requires energy.</p>
+          </div>
+          <div class="card">
+            <h4>Flexibility Enables Stability</h4>
+            <p>Without flexibility, renewable energy expansion cannot be guaranteed.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1.2 Vision Statement -->
+      <div class="content-box" id="sec-1-2">
+        <h3>1.2 Vision Statement <span class="info-toggle" onclick="toggleInfo(this)">i</span></h3>
+        <div class="info-content">Energy Playmaker is E.ON's strategic positioning since 2024 – the ambition to actively shape Europe's energy transition rather than just accompany it.</div>
+        <blockquote class="dark" style="margin-top: var(--space-4);">
+          <strong>Vision Statement:</strong> NeX26 is E.ON's owned, international stand-alone "energy stage day" — the benchmark event where E.ON, as Europe's Energy Playmaker, sets the agenda and proves how the future of energy is built with partners, customers, and pioneers.
+        </blockquote>
+        <blockquote class="highlight">
+          <strong>Brand Promise:</strong> It's on us to make new energy work.
+        </blockquote>
+      </div>
+
+      <!-- 1.3 Elevator Pitch -->
+      <div class="content-box" id="sec-1-3">
+        <h3>1.3 30-Second Elevator Pitch</h3>
+        <p style="margin-top: var(--space-4);"><em>Welcome to NeX26 — E.ON's New Energy Experience. This is where Europe's energy, mobility, and tech leaders come to see what's next — and how to build it. Under one story, "Powering what's next", you'll get board-level clarity on the market shifts ahead, hands-on access to proven solutions, and direct conversations with the partners and experts who can help you scale. In one immersive day, you'll leave with practical playbooks, real customer results, and concrete next steps — so you can turn energy transition into a competitive advantage for your business.</em></p>
+      </div>
+
+      <!-- 1.4 Signature Moments -->
+      <div class="content-box" id="sec-1-4">
+        <h3>1.4 Signature Moments <span class="info-toggle" onclick="toggleInfo(this)">i</span></h3>
+        <div class="info-content">These five moments are the emotional highlights that differentiate NeX26 from traditional conferences and drive media reach.</div>
+        <p style="margin: var(--space-4) 0;">Must-Have Show Beats für NeX26:</p>
+        <div class="signature">
+          <div class="signature-icon">1</div>
+          <div><strong>Opening Film + Stage Reveal</strong> – Emotion + benchmark vibe</div>
+        </div>
+        <div class="signature">
+          <div class="signature-icon">2</div>
+          <div><strong>Cross-Industry Co-Keynote</strong> – Energy × Mobility × Tech</div>
+        </div>
+        <div class="signature">
+          <div class="signature-icon">3</div>
+          <div><strong>Launch Window</strong> – 2 slots for partner announcements</div>
+        </div>
+        <div class="signature">
+          <div class="signature-icon">4</div>
+          <div><strong>Customer Proof Moment</strong> – Case with measurable impact</div>
+        </div>
+        <div class="signature">
+          <div class="signature-icon">5</div>
+          <div><strong>"One E.ON, One Voice"</strong> – All divisions together on stage</div>
+        </div>
+      </div>
+
+      <!-- 1.5 Storyline Concept: e.motion -->
+      <div class="content-box" id="sec-1-5">
+        <h3>1.5 Storyline Concept: e.motion <span class="info-toggle" onclick="toggleInfo(this)">i</span></h3>
+        <div class="info-content">The name 'e.motion' deliberately uses E.ON's brand mark – the dot between e and on – connecting energy with movement and emotion.</div>
+        <div class="emotion-hero" style="margin-top: var(--space-4);">
+          <div class="emotion-title">e<span>.</span>motion <span class="emotion-dash">–</span> <span class="emotion-subtitle-inline">Powering What's Next</span></div>
+        </div>
+        <h4>The Core Idea</h4>
+        <p><strong>e.motion</strong> brings together what defines the next phase of the energy transition:</p>
+        <div style="display: flex; gap: var(--space-6); margin: var(--space-3) 0;">
+          <div><strong style="color: var(--eon-red);">e</strong> → energy, electric, E.ON</div>
+          <div><strong style="color: var(--eon-red);">motion</strong> → movement, progress, execution</div>
+          <div><strong style="color: var(--eon-red);">emotion</strong> → confidence, trust, belief</div>
+        </div>
+        <blockquote>
+          <strong>NeX26 shows how energy creates momentum — for systems, for business, and for people.</strong><br>
+          Not as a promise, but as something that already works.
+        </blockquote>
+        <h4>The Three Dimensions of e.motion</h4>
+        <div class="grid-3">
+          <div class="pillar-card">
+            <p><span class="pillar-number">1</span><strong>Energy in Motion</strong></p>
+            <p><em>Systems that work.</em></p>
+            <p>Intelligent grids, flexibility, charging infrastructure and digital platforms turn complexity into stability.</p>
+            <p class="key-message">"Energy in motion means systems you can rely on."</p>
+          </div>
+          <div class="pillar-card">
+            <p><span class="pillar-number">2</span><strong>Business in Motion</strong></p>
+            <p><em>Impact that scales.</em></p>
+            <p>Real business impact — proven solutions that drive efficiency, competitiveness and growth.</p>
+            <p class="key-message">"When energy moves, business moves."</p>
+          </div>
+          <div class="pillar-card">
+            <p><span class="pillar-number">3</span><strong>People in Motion</strong></p>
+            <p><em>Confidence to act.</em></p>
+            <p>Belief that the energy transition works, is manageable, and that we can lead it together.</p>
+            <p class="key-message">"Progress starts when people believe it works."</p>
+          </div>
+        </div>
+        <h4>The Emotional Journey</h4>
+        <div class="journey">
+          <div class="journey-steps">
+            <div class="journey-step">
+              <strong>Orientation</strong>
+              <span>Understanding reality</span>
+            </div>
+            <div class="journey-arrow">→</div>
+            <div class="journey-step">
+              <strong>Confidence</strong>
+              <span>Seeing what works</span>
+            </div>
+            <div class="journey-arrow">→</div>
+            <div class="journey-step">
+              <strong>Momentum</strong>
+              <span>Scaling solutions</span>
+            </div>
+            <div class="journey-arrow">→</div>
+            <div class="journey-step">
+              <strong>Emotion</strong>
+              <span>Belief & clarity</span>
+            </div>
+          </div>
+        </div>
+        <blockquote class="highlight">
+          e.motion turns energy into impact — and progress into something you can feel.
+        </blockquote>
+      </div>
+
+      <!-- 1.6 Impressions of Elphi Location -->
+      <div class="content-box" id="sec-1-6">
+        <h3>1.6 Impressions of the Venue</h3>
+        <p style="margin-top: var(--space-4); margin-bottom: var(--space-4);"><em>The Elbphilharmonie Hamburg – an architectural icon and the perfect stage for Europe's energy future.</em></p>
+
+        <div class="carousel" id="elphi-carousel">
+          <div class="carousel-inner">
+            <img src="images/elbphilharmonie-hires/grand-hall-concert-01.jpg" alt="Elbphilharmonie Grand Hall Concert" class="carousel-slide active">
+            <img src="images/elbphilharmonie-hires/grand-hall-audience-01.jpg" alt="Elbphilharmonie Audience View" class="carousel-slide">
+            <img src="images/elbphilharmonie-hires/grand-hall-orchestra-01.jpg" alt="Elbphilharmonie Orchestra" class="carousel-slide">
+            <img src="images/elbphilharmonie-hires/foyer-baan-01.jpg" alt="Elbphilharmonie Foyer" class="carousel-slide">
+            <img src="images/elbphilharmonie-hires/plaza-baan-01.jpg" alt="Elbphilharmonie Plaza" class="carousel-slide">
+            <img src="images/elbphilharmonie-hires/exterior-raetzke-01.jpg" alt="Elbphilharmonie Exterior" class="carousel-slide">
+          </div>
+          <button class="carousel-btn carousel-prev" onclick="moveCarousel(-1)">‹</button>
+          <button class="carousel-btn carousel-next" onclick="moveCarousel(1)">›</button>
+          <div class="carousel-dots" id="carousel-dots"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2 -->
+  <section class="snap-section hero-section hero-strategy" id="section-2">
+    <div class="snap-section-inner">
+      <div class="section-header-box">
+        <span class="section-number">2</span>
+        <h2>Strategic Framework</h2>
+      </div>
+
+      <!-- 2.1 Six Strategic Themes -->
+      <div class="content-box" id="sec-2-1">
+        <h3>2.1 Six Strategic Themes <span class="info-toggle" onclick="toggleInfo(this)">i</span></h3>
+        <div class="info-content">The six themes reflect E.ON's corporate strategy and are aligned with the Board as content guardrails for all program elements.</div>
+        <div class="grid-2" style="margin-top: var(--space-4);">
+          <div class="pillar-card">
+            <p><span class="pillar-number">1</span><strong>Responsibility & Leadership</strong></p>
+            <p><em>It's on us to make new energy work.</em></p>
+            <p>E.ON leads the energy transition with credibility and courage, bringing customers, partners and policymakers together.</p>
+          </div>
+          <div class="pillar-card">
+            <p><span class="pillar-number">2</span><strong>Resilience & Energy Security</strong></p>
+            <p><em>Protecting Europe's energy future.</em></p>
+            <p>Strengthening grid stability, digital resilience, and Europe's energy independence – E.ON as a trusted system partner.</p>
+          </div>
+          <div class="pillar-card">
+            <p><span class="pillar-number">3</span><strong>Flexibility</strong></p>
+            <p><em>Turning volatility into value.</em></p>
+            <p>Smart charging, dynamic tariffs, and load management as key levers for efficiency and competitiveness.</p>
+          </div>
+          <div class="pillar-card">
+            <p><span class="pillar-number">4</span><strong>Cross-Industry Collaboration</strong></p>
+            <p><em>Connecting industries and pioneers.</em></p>
+            <p>Partnerships between energy, mobility, and tech driving systemic innovation.</p>
+          </div>
+          <div class="pillar-card">
+            <p><span class="pillar-number">5</span><strong>Business Impact</strong></p>
+            <p><em>From innovation to proven value.</em></p>
+            <p>Real business cases and scalable solutions that demonstrate measurable impact and profitable growth.</p>
+          </div>
+          <div class="pillar-card">
+            <p><span class="pillar-number">6</span><strong>Innovation, Leadership & Emotion</strong></p>
+            <p><em>Inspiring the industry, media, and wider public.</em></p>
+            <p>E.ON as the Playmaker shaping the energy transition narrative and energizing Europe's conversation.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2.2 Strategic Objectives -->
+      <div class="content-box" id="sec-2-2">
+        <h3>2.2 Strategic Objectives</h3>
+        <table style="margin-top: var(--space-4);">
+          <tr>
+            <th>#</th>
+            <th>Objective</th>
+            <th>Description</th>
+          </tr>
+          <tr>
+            <td>1</td>
+            <td><strong>Agenda Leadership</strong></td>
+            <td>Energy Playmaker positioning – E.ON sets the European agenda</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td><strong>Partnership Enablement</strong></td>
+            <td>Launch-ready moments for strategic partnerships and announcements</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td><strong>Customer Impact & Pipeline</strong></td>
+            <td>Reaching senior decision-makers with measurable sales conversion</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td><strong>Proof of Scale</strong></td>
+            <td>From innovation to proven value – cases with metrics, demos, launches</td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td><strong>Media Reach</strong></td>
+            <td>Beyond the energy community into business, tech, and mainstream media</td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td><strong>Internal Alignment</strong></td>
+            <td>"One E.ON, one voice" – all divisions speaking with one voice</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3 -->
+  <section class="snap-section hero-section hero-architecture" id="section-3">
+    <div class="snap-section-inner">
+      <div class="section-header-box">
+        <span class="section-number">3</span>
+        <h2>Event Architecture</h2>
+      </div>
+
+      <!-- 3.1 Event Modules -->
+      <div class="content-box" id="sec-3-1">
+        <h3>3.1 Event Modules</h3>
+        <table style="margin-top: var(--space-4);">
+          <tr>
+            <th>Module</th>
+            <th>Description</th>
+          </tr>
+          <tr>
+            <td><strong>Main Stage</strong></td>
+            <td>Keynote storytelling + launches (Benchmark Stage)</td>
+          </tr>
+          <tr>
+            <td><strong>Track Stages</strong></td>
+            <td>Playbooks + segment deep dives</td>
+          </tr>
+          <tr>
+            <td><strong>Impact Area / Showcase</strong></td>
+            <td>Partner & solution discovery + 15-min "Impulse Talks"</td>
+          </tr>
+          <tr>
+            <td><strong>Deal Rooms / Partner Lounge</strong></td>
+            <td>Curated C-level meetings</td>
+          </tr>
+          <tr>
+            <td><strong>Media / Content Studio</strong></td>
+            <td>Interviews, social clips, headlines</td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- 3.2 Program Tracks -->
+      <div class="content-box" id="sec-3-2">
+        <h3>3.2 Program Tracks <span class="info-toggle" onclick="toggleInfo(this)">i</span></h3>
+        <div class="info-content">The three tracks correspond to E.ON's main customer segments.</div>
+        <p style="margin-top: var(--space-4);">NeX26 delivers targeted content through three complementary audience tracks, each addressing specific industry challenges while connecting to the overarching "New Energy Works" narrative.</p>
+        <table>
+          <tr>
+            <th>Track</th>
+            <th>Primary Audience</th>
+            <th>Core Themes</th>
+            <th>Key Outcomes</th>
+          </tr>
+          <tr>
+            <td><strong>Track A: Infrastructure & Industry</strong></td>
+            <td>Industrial operators, energy-intensive manufacturers, infrastructure developers</td>
+            <td>Grid integration, industrial decarbonization, energy storage at scale</td>
+            <td>Scalable solutions, regulatory navigation, ROI frameworks</td>
+          </tr>
+          <tr>
+            <td><strong>Track B: Urban & Real Estate</strong></td>
+            <td>Property developers, city planners, facility managers, housing associations</td>
+            <td>Building energy systems, district heating, smart cities, tenant models</td>
+            <td>Compliance pathways, value creation, resident engagement</td>
+          </tr>
+          <tr>
+            <td><strong>Track C: Commerce & Services</strong></td>
+            <td>Retail chains, logistics operators, SME networks, fleet managers</td>
+            <td>E-mobility integration, energy cost management, sustainability reporting</td>
+            <td>Operational efficiency, brand positioning, customer loyalty</td>
+          </tr>
+        </table>
+        <h4>Track Integration Model</h4>
+        <ul>
+          <li><strong>Morning:</strong> Joint Main Stage experience – shared vision & keynotes</li>
+          <li><strong>Midday:</strong> Track-specific deep dives on dedicated stages</li>
+          <li><strong>Afternoon:</strong> Cross-track networking & solution discovery</li>
+          <li><strong>Evening:</strong> Unified community experience at closing event</li>
+        </ul>
+      </div>
+
+      <!-- 3.3 Guest Journey & Experience Design -->
+      <div class="content-box" id="sec-3-3">
+        <h3>3.3 Guest Journey & Experience Design</h3>
+        <p style="margin-top: var(--space-4);">The guest journey is carefully orchestrated to maximize engagement, learning, and relationship-building across three distinct phases.</p>
+        <h4>Pre-Event Phase (4 weeks before)</h4>
+        <table>
+          <tr>
+            <th>Touchpoint</th>
+            <th>Purpose</th>
+            <th>Channel</th>
+          </tr>
+          <tr>
+            <td><strong>Personal Invitation</strong></td>
+            <td>Curated outreach with tailored track recommendation</td>
+            <td>Email + LinkedIn</td>
+          </tr>
+          <tr>
+            <td><strong>Content Teaser</strong></td>
+            <td>Build anticipation with speaker previews & topic highlights</td>
+            <td>Video + Social</td>
+          </tr>
+          <tr>
+            <td><strong>Agenda Builder</strong></td>
+            <td>Personalized schedule creation with AI-powered recommendations</td>
+            <td>Event App</td>
+          </tr>
+          <tr>
+            <td><strong>Networking Prep</strong></td>
+            <td>Pre-match potential contacts based on interests & goals</td>
+            <td>Event Platform</td>
+          </tr>
+        </table>
+        <h4>Event Day Experience</h4>
+        <table>
+          <tr>
+            <th>Moment</th>
+            <th>Experience</th>
+            <th>Emotional Goal</th>
+          </tr>
+          <tr>
+            <td><strong>Arrival</strong></td>
+            <td>Iconic Elbphilharmonie escalator → Plaza welcome → seamless check-in</td>
+            <td>Awe & Anticipation</td>
+          </tr>
+          <tr>
+            <td><strong>Opening</strong></td>
+            <td>Big Bang moment with NeX26 Show Band, visual spectacle</td>
+            <td>Energy & Unity</td>
+          </tr>
+          <tr>
+            <td><strong>Learning</strong></td>
+            <td>Mix of keynotes, panels, and hands-on solution discovery</td>
+            <td>Inspiration & Clarity</td>
+          </tr>
+          <tr>
+            <td><strong>Connecting</strong></td>
+            <td>Facilitated networking, curated meetings, spontaneous encounters</td>
+            <td>Trust & Opportunity</td>
+          </tr>
+          <tr>
+            <td><strong>Closing</strong></td>
+            <td>Community celebration, commitment to action, memorable finale</td>
+            <td>Belonging & Momentum</td>
+          </tr>
+        </table>
+        <h4>Post-Event Phase (4 weeks after)</h4>
+        <ul>
+          <li><strong>Day 1:</strong> Thank you message + event highlights video</li>
+          <li><strong>Week 1:</strong> Session recordings & presentation downloads available</li>
+          <li><strong>Week 2:</strong> Personal follow-up on requested partner connections</li>
+          <li><strong>Week 3:</strong> Feedback survey + "What's Next" content series</li>
+          <li><strong>Week 4:</strong> Alumni community invitation + NeX27 early access</li>
+        </ul>
+      </div>
+
+      <!-- 3.4 Detailed Run of Day -->
+      <div class="content-box" id="sec-3-4">
+        <h3>3.4 Detailed Run of Day (15-Minute Slots)</h3>
+
+  <h4>Phase 1: Setup & Arrival (08:00–10:00)</h4>
+  <table>
+    <tr>
+      <th>Time</th>
+      <th>Duration</th>
+      <th>Activity</th>
+      <th>Location</th>
+    </tr>
+    <tr>
+      <td>08:00</td>
+      <td>30 min</td>
+      <td><strong>Staff Briefing</strong> – Project Manager & Board Member team address</td>
+      <td>Backstage / Green Room</td>
+    </tr>
+    <tr>
+      <td>08:30</td>
+      <td>30 min</td>
+      <td><strong>Final Checks</strong> – All systems ready, sound & light check</td>
+      <td>All Areas</td>
+    </tr>
+    <tr>
+      <td>09:00</td>
+      <td>60 min</td>
+      <td><strong>Doors Open</strong> – Guests arrive via iconic escalator & Elphi Plaza, registration & check-in</td>
+      <td>Elbphilharmonie Plaza / Foyer</td>
+    </tr>
+    <tr>
+      <td>09:00</td>
+      <td>60 min</td>
+      <td><strong>Breakfast</strong> – Welcome coffee, snacks, light refreshments</td>
+      <td>Foyer Grand Hall</td>
+    </tr>
+    <tr>
+      <td>09:00</td>
+      <td>60 min</td>
+      <td><strong>Networking</strong> – First connections, partner stands open, informal meet & greet</td>
+      <td>Foyer + Experience Area</td>
+    </tr>
+  </table>
+
+  <h4>Phase 2: Morning Program – Act I (10:00–12:00)</h4>
+  <table>
+    <tr>
+      <th>Time</th>
+      <th>Dur.</th>
+      <th>Activity</th>
+      <th>Format</th>
+    </tr>
+    <tr>
+      <td>10:00</td>
+      <td>5 min</td>
+      <td><strong>Opening Show</strong> – NeX26 Show Band: Music, vocals, Big Bang moment</td>
+      <td>Performance</td>
+    </tr>
+    <tr>
+      <td>10:05</td>
+      <td>10 min</td>
+      <td><strong>Hosts Welcome</strong> – Moderators set the tone, introduce event & narrative</td>
+      <td>Moderation</td>
+    </tr>
+    <tr>
+      <td>10:15</td>
+      <td>15 min</td>
+      <td><strong>Welcome Keynote</strong> – E.ON CEO/COO + Bundesminister für Digitales: Responsibility & Leadership</td>
+      <td>Keynote</td>
+    </tr>
+    <tr>
+      <td>10:25</td>
+      <td>5 min</td>
+      <td><strong>Transition</strong> – NeX26 Show Band: Musical bridge</td>
+      <td>Performance</td>
+    </tr>
+    <tr>
+      <td>10:30</td>
+      <td>20 min</td>
+      <td><strong>Highlight Panel 1</strong> – Resilience & Energy Security: Grid stability, digital resilience, European energy independence</td>
+      <td>Panel</td>
+    </tr>
+    <tr>
+      <td>10:50</td>
+      <td>5 min</td>
+      <td><strong>Transition</strong> – NeX26 Show Band</td>
+      <td>Performance</td>
+    </tr>
+    <tr>
+      <td>10:55</td>
+      <td>15 min</td>
+      <td><strong>Highlight Keynote 1</strong> – Flexibility: Smart charging, dynamic tariffs, load management</td>
+      <td>Keynote</td>
+    </tr>
+    <tr>
+      <td>11:10</td>
+      <td>5 min</td>
+      <td><strong>Transition</strong> – NeX26 Show Band</td>
+      <td>Performance</td>
+    </tr>
+    <tr>
+      <td>11:15</td>
+      <td>10 min</td>
+      <td><strong>Highlight Keynote 2</strong> – Cross-Industry Collaboration: Mobility / OEM Partner</td>
+      <td>Keynote</td>
+    </tr>
+    <tr>
+      <td>11:25</td>
+      <td>5 min</td>
+      <td><strong>Transition</strong> – NeX26 Show Band</td>
+      <td>Performance</td>
+    </tr>
+    <tr>
+      <td>11:30</td>
+      <td>15 min</td>
+      <td><strong>Customer Proof Moment</strong> – Business Impact: Real customer case with measurable results</td>
+      <td>Case Study</td>
+    </tr>
+    <tr>
+      <td>11:45</td>
+      <td>15 min</td>
+      <td><strong>Closing Act I</strong> – Recap, lunch announcement</td>
+      <td>Moderation</td>
+    </tr>
+  </table>
+
+  <h4>Phase 3: Lunch & Networking (12:00–14:00)</h4>
+  <table>
+    <tr>
+      <th>Time</th>
+      <th>Duration</th>
+      <th>Activity</th>
+      <th>Location</th>
+    </tr>
+    <tr>
+      <td>12:00–14:00</td>
+      <td>2 hours</td>
+      <td><strong>Lunch Service</strong> – Food stations, live cooking</td>
+      <td>Foyer Grand Hall</td>
+    </tr>
+    <tr>
+      <td>12:00–14:00</td>
+      <td>2 hours</td>
+      <td><strong>Partner Stands</strong> – Experience stands, product demos, solution showcases</td>
+      <td>Experience Area</td>
+    </tr>
+    <tr>
+      <td>12:00–14:00</td>
+      <td>2 hours</td>
+      <td><strong>Deal Room Meetings</strong> – Curated 1:1 C-level meetings</td>
+      <td>Partner Lounge</td>
+    </tr>
+    <tr>
+      <td>12:00–14:00</td>
+      <td>2 hours</td>
+      <td><strong>Content Studio</strong> – Interviews, social clips, media production</td>
+      <td>Media Studio</td>
+    </tr>
+    <tr>
+      <td>12:00–14:00</td>
+      <td>2 hours</td>
+      <td><strong>Networking</strong> – Informal exchange, industry conversations</td>
+      <td>All Areas</td>
+    </tr>
+  </table>
+
+  <h4>Phase 4: Afternoon Program – Act II (14:00–16:00)</h4>
+  <table>
+    <tr>
+      <th>Time</th>
+      <th>Dur.</th>
+      <th>Activity</th>
+      <th>Format</th>
+    </tr>
+    <tr>
+      <td>14:00</td>
+      <td>5 min</td>
+      <td><strong>Act II Opening</strong> – Host welcome back</td>
+      <td>Moderation</td>
+    </tr>
+    <tr>
+      <td>14:05</td>
+      <td>20 min</td>
+      <td><strong>Highlight Panel 2</strong> – Business Impact: Scalable solutions, measurable ROI, profitable growth</td>
+      <td>Panel</td>
+    </tr>
+    <tr>
+      <td>14:25</td>
+      <td>5 min</td>
+      <td><strong>Transition</strong> – NeX26 Show Band</td>
+      <td>Performance</td>
+    </tr>
+    <tr>
+      <td>14:30</td>
+      <td>15 min</td>
+      <td><strong>Highlight Keynote 3</strong> – Cross-Industry Collaboration: Tech / Digital / AI</td>
+      <td>Keynote</td>
+    </tr>
+    <tr>
+      <td>14:45</td>
+      <td>5 min</td>
+      <td><strong>Transition</strong> – NeX26 Show Band</td>
+      <td>Performance</td>
+    </tr>
+    <tr>
+      <td>14:50</td>
+      <td>10 min</td>
+      <td><strong>Highlight Keynote 4</strong> – Cross-Industry Collaboration: Infrastructure / Real Estate</td>
+      <td>Keynote</td>
+    </tr>
+    <tr>
+      <td>15:00</td>
+      <td>5 min</td>
+      <td><strong>Transition</strong> – NeX26 Show Band</td>
+      <td>Performance</td>
+    </tr>
+    <tr>
+      <td>15:05</td>
+      <td>20 min</td>
+      <td><strong>Highlight Panel 3</strong> – Innovation, Leadership & Emotion: Shaping the energy narrative</td>
+      <td>Panel</td>
+    </tr>
+    <tr>
+      <td>15:25</td>
+      <td>5 min</td>
+      <td><strong>Transition</strong> – NeX26 Show Band</td>
+      <td>Performance</td>
+    </tr>
+    <tr>
+      <td>15:30</td>
+      <td>15 min</td>
+      <td><strong>Highlight Keynote 5</strong> – Responsibility & Leadership: European Policy Vision</td>
+      <td>Keynote</td>
+    </tr>
+    <tr>
+      <td>15:45</td>
+      <td>5 min</td>
+      <td><strong>Transition</strong> – NeX26 Show Band</td>
+      <td>Performance</td>
+    </tr>
+    <tr>
+      <td>15:50</td>
+      <td>10 min</td>
+      <td><strong>Highlight Keynote 6</strong> – Business Impact: Customer Success Story</td>
+      <td>Keynote</td>
+    </tr>
+  </table>
+
+  <h4>Phase 5: Break (16:00–17:00)</h4>
+  <table>
+    <tr>
+      <th>Time</th>
+      <th>Duration</th>
+      <th>Activity</th>
+      <th>Location</th>
+    </tr>
+    <tr>
+      <td>16:00–17:00</td>
+      <td>1 hour</td>
+      <td><strong>Refreshments</strong> – Coffee, tea, snacks</td>
+      <td>Foyer Grand Hall</td>
+    </tr>
+    <tr>
+      <td>16:00–17:00</td>
+      <td>1 hour</td>
+      <td><strong>Partner Stands</strong> – Final experience stand visits, demos</td>
+      <td>Experience Area</td>
+    </tr>
+    <tr>
+      <td>16:00–17:00</td>
+      <td>1 hour</td>
+      <td><strong>Final Meetings</strong> – Last Deal Room sessions, follow-up conversations</td>
+      <td>Partner Lounge</td>
+    </tr>
+    <tr>
+      <td>16:00–17:00</td>
+      <td>1 hour</td>
+      <td><strong>Networking</strong> – Informal exchange, cross-industry connections</td>
+      <td>All Areas</td>
+    </tr>
+  </table>
+
+  <h4>Phase 6: Finale – Act III (17:00–18:00)</h4>
+  <table>
+    <tr>
+      <th>Time</th>
+      <th>Dur.</th>
+      <th>Activity</th>
+      <th>Format</th>
+    </tr>
+    <tr>
+      <td>17:00</td>
+      <td>5 min</td>
+      <td><strong>Act III Opening</strong> – NeX26 Show Band: Emotional build-up</td>
+      <td>Performance</td>
+    </tr>
+    <tr>
+      <td>17:05</td>
+      <td>15 min</td>
+      <td><strong>Launch Moment</strong> – Partnership / Product announcement</td>
+      <td>Announcement</td>
+    </tr>
+    <tr>
+      <td>17:20</td>
+      <td>5 min</td>
+      <td><strong>Transition</strong> – NeX26 Show Band</td>
+      <td>Performance</td>
+    </tr>
+    <tr>
+      <td>17:25</td>
+      <td>15 min</td>
+      <td><strong>"One E.ON" Moment</strong> – All divisions together</td>
+      <td>Panel</td>
+    </tr>
+    <tr>
+      <td>17:40</td>
+      <td>5 min</td>
+      <td><strong>Transition</strong> – NeX26 Show Band</td>
+      <td>Performance</td>
+    </tr>
+    <tr>
+      <td>17:45</td>
+      <td>10 min</td>
+      <td><strong>Closing Keynote</strong> – CEO visionary close</td>
+      <td>Keynote</td>
+    </tr>
+    <tr>
+      <td>17:55</td>
+      <td>5 min</td>
+      <td><strong>Closing Show</strong> – NeX26 Show Band: Emotional finale</td>
+      <td>Performance</td>
+    </tr>
+  </table>
+
+  <h4>Phase 7: Evening Program (18:00–22:00)</h4>
+  <table>
+    <tr>
+      <th>Time</th>
+      <th>Duration</th>
+      <th>Activity</th>
+      <th>Location</th>
+    </tr>
+    <tr>
+      <td>18:00–20:00</td>
+      <td>2 hours</td>
+      <td><strong>Dinner Service</strong> – Seated dinner, networking</td>
+      <td>Dining Area</td>
+    </tr>
+    <tr>
+      <td>20:00–21:00</td>
+      <td>1 hour</td>
+      <td><strong>Signature Concert</strong> – Headline Artist performance (e.g. Max Richter, Nils Frahm)</td>
+      <td>Grand Hall</td>
+    </tr>
+    <tr>
+      <td>21:00–22:00</td>
+      <td>1 hour</td>
+      <td><strong>Nightcap</strong> – Drinks, farewell networking</td>
+      <td>Foyer / Bar</td>
+    </tr>
+    <tr>
+      <td>22:00</td>
+      <td>—</td>
+      <td><strong>Event End</strong> – Doors close</td>
+      <td>—</td>
+    </tr>
+  </table>
+
+  <h4>Summary</h4>
+  <div class="grid-2">
+    <div class="card">
+      <h4>Stage Content</h4>
+      <ul>
+        <li>Act I: 2 hours (10:00–12:00)</li>
+        <li>Act II: 2 hours (14:00–16:00)</li>
+        <li>Act III: 1 hour (17:00–18:00)</li>
+        <li><strong>Total: 5 hours stage time</strong></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Event Duration</h4>
+      <ul>
+        <li>Staff: 14 hours (08:00–22:00)</li>
+        <li>Guests: 13 hours (09:00–22:00)</li>
+        <li>Panels: 3 × 20 min</li>
+        <li>Keynotes: 6 × 10-15 min</li>
+      </ul>
+    </div>
+  </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4 -->
+  <section class="snap-section hero-section hero-messaging" id="section-4">
+    <div class="snap-section-inner">
+      <div class="section-header-box">
+        <span class="section-number">4</span>
+        <h2>Messaging Architecture</h2>
+      </div>
+
+      <!-- 4.1 Core Narrative -->
+      <div class="content-box" id="sec-4-1">
+        <h3>4.1 Core Narrative</h3>
+        <blockquote class="dark" style="margin-top: var(--space-4);">
+          <strong>Core Truth:</strong> "Sustainable success emerges not from single solutions – but from intelligent energy systems that connect everything."
+        </blockquote>
+        <blockquote>
+          <strong>E.ON Proof:</strong> "E.ON designs, builds and operates these systems – so the energy transition works as a business case: predictable, resilient, scalable."
+        </blockquote>
+      </div>
+
+      <!-- 4.2 Message House -->
+      <div class="content-box" id="sec-4-2">
+        <h3>4.2 Message House</h3>
+        <div style="background: var(--eon-gradient); color: var(--eon-white); padding: var(--space-8) var(--space-6); text-align: center; margin: var(--space-4) 0;">
+          <div style="font-family: var(--font-head); font-style: italic; font-size: 16pt; margin-bottom: var(--space-4); line-height: 1.2;">E.ON is the Energy Playmaker powering what's next in Europe.</div>
+          <div style="font-size: 9pt; opacity: 0.9; letter-spacing: 0.02em;">
+            The system creates the value. | It's not the connection. It's the orchestration. | Energy. Engineered to pay off.
+          </div>
+        </div>
+        <h4>Three Narrative Pillars</h4>
+        <div class="grid-3">
+          <div class="card">
+            <h4>Economics & Predictability</h4>
+            <p>Energy as a strategic competitive advantage. TCO management.</p>
+          </div>
+          <div class="card">
+            <h4>Resilience & Security</h4>
+            <p>Supply security as an economic component.</p>
+          </div>
+          <div class="card">
+            <h4>Flexibility & System Intelligence</h4>
+            <p>Smart grids, dynamic tariffs, load management, demand response.</p>
+          </div>
+        </div>
+        <h4>Wording Kit</h4>
+        <p><em>plannable, scalable, resilient, systemic, orchestration, business case, TCO, availability, flexibility</em></p>
+      </div>
+
+      <!-- 4.3 Audience Messaging -->
+      <div class="content-box" id="sec-4-3">
+        <h3>4.3 Audience Messaging</h3>
+        <div class="audience-card" style="margin-top: var(--space-4);">
+          <strong>Audience A: CEO / CFO / COO</strong><br>
+          Energy is now a competitive factor. Those who systematically manage price, load, and availability protect margins and enable growth.
+        </div>
+        <div class="audience-card">
+          <strong>Audience B: Energy Manager / Plant Manager / Operations</strong><br>
+          We bring your loads under control – so production/site grows without energy becoming a bottleneck.
+        </div>
+        <div class="audience-card">
+          <strong>Audience C: Fleet / Logistics / Transport</strong><br>
+          E-trucks win not through maximum charging power – but through a depot energy system that makes availability and costs plannable.
+        </div>
+        <div class="audience-card">
+          <strong>Audience D: Real Estate / Cities / Municipalities</strong><br>
+          We make properties and districts into functioning energy locations – with integrated solutions reducing costs and securing supply.
+        </div>
+        <div class="audience-card">
+          <strong>Audience E: Partners (OEMs, Tech, Hardware)</strong><br>
+          Together we make new energy market-ready: integrated, scalable, profitable – with E.ON as system orchestrator.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5 -->
+  <section class="snap-section hero-section hero-program" id="section-5">
+    <div class="snap-section-inner">
+      <div class="section-header-box">
+        <span class="section-number">5</span>
+        <h2>Program & Content</h2>
+      </div>
+
+      <!-- 5.1 Editorial Guidelines -->
+      <div class="content-box" id="sec-5-1">
+        <h3>5.1 Editorial Guidelines</h3>
+        <h4 style="margin-top: var(--space-4);">Rules for Every Session</h4>
+        <table>
+          <tr>
+            <th>Rule</th>
+            <th>Description</th>
+          </tr>
+          <tr>
+            <td><strong>So What</strong></td>
+            <td>Decision relevance in 1 sentence</td>
+          </tr>
+          <tr>
+            <td><strong>Proof</strong></td>
+            <td>Case metric, demo, or launch</td>
+          </tr>
+          <tr>
+            <td><strong>E.ON Role</strong></td>
+            <td>Why E.ON is the playmaker here</td>
+          </tr>
+          <tr>
+            <td><strong>Next Step</strong></td>
+            <td>What attendees can do next week</td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- 5.2 Speaker Logic & Formats -->
+      <div class="content-box" id="sec-5-2">
+        <h3>5.2 Speaker Logic & Formats <span class="info-toggle" onclick="toggleInfo(this)">i</span></h3>
+        <div class="info-content">The 70/30 rule ensures E.ON maintains content ownership while external voices add credibility and reach.</div>
+        <h4 style="margin-top: var(--space-4);">Curation Golden Rules</h4>
+        <ul>
+          <li>3–4 iconic keynotes</li>
+          <li>6–8 curated panels</li>
+          <li>Decision-makers only – no "expert clutter" on main stage</li>
+        </ul>
+        <h4>Content Paradigm: Snackable & Emotional</h4>
+        <blockquote>
+          <strong>Zeitgeist meets the stage:</strong> We transfer the dynamics and speed of our digital environment into the live experience.
+          Short attention spans require concise, emotional and easily consumable content.
+          Every format is engaging, captivating and leaves a clear impression.
+        </blockquote>
+        <h4>Format Catalog</h4>
+        <table>
+          <tr>
+            <th>Format</th>
+      <th>People</th>
+      <th>Duration</th>
+      <th>Characteristics</th>
+    </tr>
+    <tr>
+      <td><strong>Keynote</strong></td>
+      <td>1–2</td>
+      <td>10–15 min</td>
+      <td>Focused message. One speaker, one thought, maximum impact. Emotional punch, no slide overload.</td>
+    </tr>
+    <tr>
+      <td><strong>Co-Keynote</strong></td>
+      <td>2</td>
+      <td>15–20 min</td>
+      <td>Eye-level dialogue. Two perspectives, one shared narrative. Dynamic exchange.</td>
+    </tr>
+    <tr>
+      <td><strong>Panel</strong></td>
+      <td>4</td>
+      <td>20–25 min</td>
+      <td>Curated debate. Four voices, pointed questions, no monologues. Tight moderation.</td>
+    </tr>
+    <tr>
+      <td><strong>Impulse Talk</strong></td>
+      <td>1</td>
+      <td>8–10 min</td>
+      <td>Lightning inspiration. One provocative idea, one unforgettable moment. TED-style.</td>
+    </tr>
+    <tr>
+      <td><strong>Demo Slot</strong></td>
+      <td>1–2</td>
+      <td>8–10 min</td>
+      <td>Show, don't tell. Live technology, tangible innovation, wow factor.</td>
+    </tr>
+    <tr>
+      <td><strong>Case Lab</strong></td>
+      <td>2–3</td>
+      <td>20 min</td>
+      <td>Proof over promise. Concrete numbers, measurable results, replicable success.</td>
+    </tr>
+        </table>
+        <h4>Format Principles</h4>
+        <ul>
+          <li><strong>Snackable:</strong> No slot longer than 20 minutes. Attention is precious.</li>
+          <li><strong>Emotional:</strong> Every format must make people feel, not just inform.</li>
+          <li><strong>Dynamic:</strong> Constant rhythm changes through NeX26 Show Band transitions.</li>
+          <li><strong>Engaging:</strong> Better three strong minutes than ten mediocre ones.</li>
+          <li><strong>Zeitgeist:</strong> Formats that captivate digital natives and C-level alike.</li>
+        </ul>
+      </div>
+
+      <!-- 5.3 Content Selection Framework -->
+      <div class="content-box" id="sec-5-3">
+        <h3>5.3 Content Selection Framework</h3>
+        <p style="margin-top: var(--space-4);">A rigorous evaluation process ensures every session delivers maximum value and aligns with NeX26's strategic objectives.</p>
+        <h4>Speaker Selection Criteria</h4>
+        <table>
+          <tr>
+            <th>Criterion</th>
+            <th>Weight</th>
+            <th>Evaluation Questions</th>
+          </tr>
+          <tr>
+            <td><strong>Decision Authority</strong></td>
+            <td>30%</td>
+            <td>Can this person greenlight a significant energy investment? Do they represent real buying power?</td>
+          </tr>
+          <tr>
+            <td><strong>Proof Points</strong></td>
+            <td>25%</td>
+            <td>Do they have concrete results to share? Case studies, metrics, live demos?</td>
+          </tr>
+          <tr>
+            <td><strong>E.ON Synergy</strong></td>
+            <td>20%</td>
+            <td>Does their story reinforce E.ON's role as system orchestrator? Potential partnership opportunity?</td>
+          </tr>
+          <tr>
+            <td><strong>Stage Presence</strong></td>
+            <td>15%</td>
+            <td>Can they captivate an audience? Track record of engaging presentations?</td>
+          </tr>
+          <tr>
+            <td><strong>Narrative Fit</strong></td>
+            <td>10%</td>
+            <td>Does their content advance the "New Energy Works" theme? Authentic connection to mission?</td>
+          </tr>
+        </table>
+        <h4>Content Evaluation Rubric</h4>
+        <table>
+          <tr>
+            <th>Score</th>
+            <th>Level</th>
+            <th>Characteristics</th>
+          </tr>
+          <tr>
+            <td><strong>5</strong></td>
+            <td>Headline</td>
+            <td>World-exclusive announcement, breakthrough partnership, or A-list speaker that guarantees press coverage</td>
+          </tr>
+          <tr>
+            <td><strong>4</strong></td>
+            <td>Anchor</td>
+            <td>Industry-first case study, significant proof points, strong audience draw</td>
+          </tr>
+          <tr>
+            <td><strong>3</strong></td>
+            <td>Strong</td>
+            <td>Relevant expertise, good presentation skills, solid content with clear takeaways</td>
+          </tr>
+          <tr>
+            <td><strong>2</strong></td>
+            <td>Acceptable</td>
+            <td>Fills a needed gap, competent but not exceptional, may need content coaching</td>
+          </tr>
+          <tr>
+            <td><strong>1</strong></td>
+            <td>Decline</td>
+            <td>Generic content, sales pitch, no proof points, or misaligned with narrative</td>
+          </tr>
+        </table>
+        <h4>Content Pipeline Process</h4>
+        <ol>
+          <li><strong>Submission:</strong> Speaker/topic proposals via event platform with standardized intake form</li>
+          <li><strong>Screening:</strong> Editorial team filters against criteria (minimum score: 3)</li>
+          <li><strong>Curation:</strong> Program committee balances tracks, diversity, and narrative arc</li>
+          <li><strong>Briefing:</strong> Selected speakers receive content guidelines and coaching session</li>
+          <li><strong>Rehearsal:</strong> Mandatory run-through with feedback before event</li>
+        </ol>
+      </div>
+
+      <!-- 5.4 Content Selection & Development -->
+      <div class="content-box" id="sec-5-4">
+        <h3>5.4 Content Selection & Development <span class="info-toggle" onclick="toggleInfo(this)">i</span></h3>
+        <div class="info-content">The Call for Papers enables E.ON internal teams to submit their own content, driving bottom-up engagement.</div>
+        <p style="margin-top: var(--space-4);">In the coming weeks, the agency will launch a <strong>Call for Papers</strong> based on the selection criteria outlined above. This structured scouting process will identify and develop all content elements for NeX26.</p>
+        <h4>Scope</h4>
+        <ul>
+          <li>Speaker identification and briefing</li>
+          <li>Case study development with E.ON customers and partners</li>
+          <li>Panel composition and moderation concepts</li>
+          <li>Innovation showcases and demo content</li>
+          <li>Musical and cultural program elements</li>
+        </ul>
+        <p style="margin-top: var(--space-3);"><em>Timeline and detailed Call for Papers documentation to follow.</em></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6 -->
+  <section class="snap-section hero-section hero-curation" id="section-6">
+    <div class="snap-section-inner">
+      <div class="section-header-box">
+        <span class="section-number">6</span>
+        <h2>Creative Ideas</h2>
+      </div>
+
+      <!-- 6.1 Projections -->
+      <div class="content-box" id="sec-6-1">
+        <h3>Agency Idea: 6.1 Projections – The Hall Becomes the Canvas</h3>
+        <p style="margin-top: var(--space-4); margin-bottom: var(--space-4);"><em>Transforming the Elbphilharmonie into a living, breathing visual experience through state-of-the-art projection technology.</em></p>
+
+        <h4>Concept</h4>
+        <p>The architectural uniqueness of the Elbphilharmonie offers an extraordinary opportunity: using the venue itself as a canvas for immersive visual storytelling. Through carefully designed projection mapping, the hall's distinctive acoustic panels and curved surfaces become dynamic displays that visualize the energy transition in real-time.</p>
+
+        <h4>Key Elements</h4>
+        <ul>
+          <li><strong>Data Visualization:</strong> Live energy flow data from E.ON's grid displayed as flowing light patterns across the hall</li>
+          <li><strong>Thematic Transitions:</strong> Visual narratives that accompany each program segment, reinforcing key messages</li>
+          <li><strong>Interactive Elements:</strong> Audience participation through synchronized lighting effects during keynote moments</li>
+          <li><strong>Signature Moment:</strong> A coordinated projection sequence during the evening finale that transforms the entire hall into an "energy symphony"</li>
+        </ul>
+
+        <h4>Technical Approach</h4>
+        <p>High-resolution laser projectors positioned at strategic points throughout the venue, synchronized with the audio system and controlled via real-time software. Content designed specifically for the Elbphilharmonie's unique geometry.</p>
+      </div>
+
+      <!-- 6.2 Partner Integration -->
+      <div class="content-box" id="sec-6-2">
+        <h3>Agency Idea: 6.2 Partner Integration – Balcony Stands</h3>
+        <p style="margin-top: var(--space-4); margin-bottom: var(--space-4);"><em>Partners surround the stage. Moderators reference them live. Guests find themselves in the middle of the action.</em></p>
+
+        <p>The Elbphilharmonie's vineyard architecture places partner stands on balconies around the hall – visible from every seat. During sessions, moderators point to partners when topics align: <em>"Speaking of grid innovation – our partners from TenneT are right up there."</em> Lighting and projections spotlight stands at key moments. Guests look around, see the ecosystem, feel immersed.</p>
+
+        <p style="margin-top: var(--space-3);">During breaks, stands become conversation hubs – expert access, demos, curated introductions. Partners are not logos on a banner. They are visible actors, part of the narrative, accessible throughout.</p>
+      </div>
+
+      <!-- 6.3 Speaker Longlist -->
+      <div class="content-box" id="sec-6-3">
+        <h3>Agency Idea: 6.3 Speaker Longlist</h3>
+        <p style="margin-top: var(--space-4); margin-bottom: var(--space-4);"><em>The following list presents potential speaker candidates for initial inspiration. Final selection will be based on the defined evaluation criteria (see 5.3 Content Selection Framework).</em></p>
+        <div class="cluster">
+          <h4>Cluster 1: European Leadership & Policy</h4>
+          <p>Kadri Simson, Teresa Ribera, Robert Habeck, Fatih Birol, Bruno Le Maire</p>
+        </div>
+        <div class="cluster">
+          <h4>Cluster 2: Energy System & Grid Architects</h4>
+          <p>Leonhard Birnbaum, Henk Kamp, Catherine MacGregor, Prof. Veronika Grimm</p>
+        </div>
+        <div class="cluster">
+          <h4>Cluster 3: Mobility & OEM Leaders</h4>
+          <p>Ola Källenius, Oliver Zipse, Karin Rådström, Carlos Tavares</p>
+        </div>
+        <div class="cluster">
+          <h4>Cluster 4: Tech, Digital & AI Powerhouses</h4>
+          <p>Satya Nadella, Christian Klein, Jensen Huang, Thomas Kurian</p>
+        </div>
+        <div class="cluster">
+          <h4>Cluster 5: Climate, Economics & Future Thinkers</h4>
+          <p>Jeremy Rifkin, Mariana Mazzucato, Maja Göpel, Christiana Figueres</p>
+        </div>
+        <div class="cluster">
+          <h4>Cluster 6: Infrastructure, Real Estate & Cities</h4>
+          <p>Sadiq Khan, Jost Lammers, Carsten Spohr</p>
+        </div>
+        <div class="cluster">
+          <h4>Cluster 7: Scale-Up & Disruptor Voices</h4>
+          <p>Peter Carlsson (Northvolt), Mate Rimac</p>
+        </div>
+        <div class="cluster">
+          <h4>Cluster 8: Media-Strong Moderators</h4>
+          <p>Richard Quest, Emily Maitlis, Anna Edwards</p>
+        </div>
+      </div>
+
+      <!-- 6.4 Partner & Competitor Map -->
+      <div class="content-box" id="sec-6-4">
+        <h3>Agency Idea: 6.4 Partner & Competitor Map</h3>
+        <p style="margin-top: var(--space-4); margin-bottom: var(--space-4);"><em>The following overview maps relevant companies in the market landscape. It serves as initial orientation for potential partnerships and competitive positioning.</em></p>
+        <table>
+          <tr>
+            <th>Segment</th>
+            <th>Companies</th>
+          </tr>
+          <tr>
+            <td><strong>Energy Competitors</strong></td>
+            <td>ENGIE, Enel, EDF, Iberdrola, RWE, Vattenfall, Ørsted</td>
+          </tr>
+          <tr>
+            <td><strong>Grid Operators</strong></td>
+            <td>TenneT, National Grid, RTE, Elia Group</td>
+          </tr>
+          <tr>
+            <td><strong>Mobility & OEM</strong></td>
+            <td>BMW, Mercedes, Daimler Truck, DHL, Maersk</td>
+          </tr>
+          <tr>
+            <td><strong>Tech & Digital</strong></td>
+            <td>Microsoft, Google, SAP, Siemens, NVIDIA</td>
+          </tr>
+          <tr>
+            <td><strong>Energy Tech</strong></td>
+            <td>ABB, Siemens Energy, Northvolt, Fluence</td>
+          </tr>
+          <tr>
+            <td><strong>Finance & Policy</strong></td>
+            <td>EIB, Allianz, BlackRock</td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- 6.5 Musician Longlist -->
+      <div class="content-box" id="sec-6-5">
+        <h3>Agency Idea: 6.5 Musician Longlist (Signature Experience)</h3>
+        <p style="margin-top: var(--space-4); margin-bottom: var(--space-4);"><em>Curated artist options for NeX26's musical moments – from ambient networking to headline performances.</em></p>
+
+        <h4>1) Show Band – Networking & Dinner</h4>
+        <table class="artist-table">
+          <tr><th>Option</th><th>Style</th></tr>
+          <tr><td>Jazz Trio (local)</td><td>Classic Jazz</td></tr>
+          <tr><td>Electro-Swing Band</td><td>Swing × Electronic</td></tr>
+          <tr><td><a href="https://open.spotify.com/track/3AOcpwgy3V2Fwg7B8PZfKl" target="_blank" style="color: var(--eon-red);">Postmodern Jukebox</a></td><td>Vintage Jazz Covers</td></tr>
+        </table>
+
+        <h4>2) Highlight Concert – A-List</h4>
+        <table class="artist-table">
+          <tr><th>Artist</th><th>Genre</th><th>E.ON Fit</th></tr>
+          <tr><td><strong><a href="https://open.spotify.com/track/2VEQWr71HLgsSZWR8VdUDN" target="_blank" style="color: var(--eon-red);">Moby</a></strong></td><td>Ambient / Electronic</td><td>Sustainability icon</td></tr>
+          <tr><td><strong><a href="https://open.spotify.com/track/5626KdflSKfeDK7RJQfSrE" target="_blank" style="color: var(--eon-red);">Nils Frahm</a></strong></td><td>Neo-Classical</td><td>Elbphilharmonie experience</td></tr>
+          <tr><td><strong><a href="https://open.spotify.com/track/6y8g9H37fXliWNa7Jz3O6x" target="_blank" style="color: var(--eon-red);">Max Richter</a></strong></td><td>Neo-Classical / Orchestra</td><td>Depth & emotion</td></tr>
+          <tr><td><strong><a href="https://open.spotify.com/track/1MdbDBwEEecnlLiyWChJFh" target="_blank" style="color: var(--eon-red);">MEUTE</a></strong></td><td>Techno Brass</td><td>Hamburg roots, wow factor</td></tr>
+          <tr><td><strong><a href="https://open.spotify.com/track/4BY3X8xO84Uok2IfsZRmjG" target="_blank" style="color: var(--eon-red);">Jan Delay</a></strong></td><td>Soul / Funk / Hip-Hop</td><td>Hamburg, party guarantee</td></tr>
+          <tr><td><strong><a href="https://open.spotify.com/track/3OjGnubBPttaeNuFk9FNsS" target="_blank" style="color: var(--eon-red);">Purple Disco Machine</a></strong></td><td>Disco / House</td><td>Business-compatible</td></tr>
+          <tr><td><strong><a href="https://open.spotify.com/track/551k5XL5hjESJrKBtyL4ra" target="_blank" style="color: var(--eon-red);">Lost Frequencies</a></strong></td><td>Deep House</td><td>Feel-good, mass appeal</td></tr>
+          <tr><td><strong><a href="https://open.spotify.com/track/1oOD1pV43cV9sHg97aBdLs" target="_blank" style="color: var(--eon-red);">Vulfpeck</a></strong></td><td>Funk / Soul</td><td>Cult following, energetic</td></tr>
+        </table>
+
+        <h4>B-List Alternatives</h4>
+        <p><a href="https://open.spotify.com/track/0uNU2DnGjyjzqeaK3z5rSi" target="_blank" style="color: var(--eon-red);">Alle Farben</a> (Deep House) · <a href="https://open.spotify.com/track/7L1pVDaAATmhv0swJh1B56" target="_blank" style="color: var(--eon-red);">Marc Rebillet</a> (Loop Artist) · <a href="https://open.spotify.com/track/0DNBrEt6XVU7qsuxahUw4K" target="_blank" style="color: var(--eon-red);">Hania Rani</a> (Piano/Electronic) · <a href="https://open.spotify.com/track/0jJLwPDpyuZRpd800yScN0" target="_blank" style="color: var(--eon-red);">Kiasmos</a> (Minimal/Piano)</p>
+
+        <h4>Signature Experience Concepts</h4>
+        <div class="grid-2">
+          <div class="card">
+            <h4>A) Energy Symphony</h4>
+            <p>Nils Frahm or Max Richter + Orchestra + 360° Visuals</p>
+          </div>
+          <div class="card">
+            <h4>B) Electric Pulse</h4>
+            <p>Moby or Kiasmos + Strings + Light Installation</p>
+          </div>
+          <div class="card">
+            <h4>C) Hamburg Energy</h4>
+            <p>MEUTE or Jan Delay – local heroes, hometown energy</p>
+          </div>
+        </div>
+
+        <h4>Option: Reeperbahn Festival Cooperation</h4>
+        <p>The Reeperbahn Festival (17–20 September 2026) runs parallel in Hamburg. Potential synergies:</p>
+        <ul>
+          <li><strong>Artist Sharing:</strong> Book acts already performing at the festival (reduced travel costs)</li>
+          <li><strong>Co-Branding:</strong> E.ON as festival sponsor with exclusive side event</li>
+          <li><strong>Showcase:</strong> NeX26 as official festival showcase at the Elbphilharmonie</li>
+          <li><strong>Talent Scouting:</strong> Emerging acts from festival lineup for exclusive appearance</li>
+        </ul>
+        <p style="margin-top: var(--space-2);"><em>Benefits: Hamburg connection, cost efficiency, media attention, access to curated acts.</em></p>
+      </div>
+    </div>
+  </section>
+  <!-- CONTACT SECTION -->
+  <section class="snap-section hero-section hero-contact" id="contact">
+    <div class="snap-section-inner">
+      <div class="section-header-box">
+        <h2>Contact</h2>
+      </div>
+
+      <div class="content-box">
+        <div class="card">
+          <h4>NeX Organisation, Scheduling & Speaker Management</h4>
+          <p><strong>Mathias Herbig</strong><br>
+          NeX26 Agency (electrified_labs)</p>
+          <p style="margin-top: var(--space-2);">
+            <a href="mailto:mathias.herbig@e-lectrified.de" style="color: var(--eon-red); text-decoration: none;">mathias.herbig@e-lectrified.de</a>
+          </p>
+          <p style="margin-top: var(--space-4); font-size: 8pt; color: var(--eon-grey-500); line-height: 1.6;">
+            electrified Media GmbH · Garystrasse 44 · 14195 Berlin<br>
+            Geschäftsführung: Mathias Herbig<br>
+            HRB 197007 · Amtsgericht Charlottenburg · Sitz Berlin
+          </p>
+        </div>
+      </div>
+
+  <!-- Partner Logos Footer -->
+  <div style="display: flex; align-items: center; justify-content: center; margin-top: 32px; padding: 24px; background: rgba(255,255,255,0.95); border-radius: 8px;">
+    <img src="images/logo-nex26-elphi-red.svg" alt="NeX26 x Elbphilharmonie" style="height: 60px;">
+  </div>
+
+  <!-- Creative Property Disclaimer -->
+  <div style="margin-top: 24px; padding: 24px 32px; background: rgba(255,255,255,0.95); border-radius: 8px; border-left: 4px solid var(--eon-red);">
+    <h4 style="font-family: var(--font-body); font-size: 14px; font-weight: 700; color: var(--eon-dark); margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.05em;">Disclaimer – Creative Property</h4>
+    <p style="font-size: 12px; color: #404040; line-height: 1.6; margin-bottom: 12px;">
+      This document, including all concepts, ideas, strategies, visual designs, and creative proposals contained herein, constitutes the exclusive intellectual property of the agency. All content has been developed specifically for E.ON SE and remains the proprietary work of the agency until formal agreement and compensation have been established.
+    </p>
+    <p style="font-size: 11px; color: #737373; line-height: 1.5; margin-bottom: 8px;">
+      <strong style="color: #404040;">Restrictions:</strong> No part of this document may be copied, reproduced, distributed, or shared with third parties without prior written consent. Concepts and ideas presented may not be implemented, adapted, or used as basis for briefings to other agencies. Screenshots, excerpts, or summaries of this content are subject to the same restrictions.
+    </p>
+    <p style="font-size: 11px; color: #737373; line-height: 1.5; margin-bottom: 8px;">
+      <strong style="color: #404040;">Confidentiality:</strong> This presentation is shared in confidence for internal review purposes only. Unauthorized disclosure or use of any concepts contained in this document may constitute a breach of intellectual property rights and professional ethics.
+    </p>
+    <p style="font-size: 11px; color: #737373; line-height: 1.5;">
+      <strong style="color: #404040;">Transfer of Rights:</strong> Ownership of creative concepts transfers to the client only upon written agreement and settlement of corresponding fees. Until such agreement, all rights remain with the agency.
+    </p>
+  </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <div class="footer" style="max-width: 900px; margin: 0 auto; padding: var(--space-6) var(--space-8); background: rgba(26,26,26,0.9); color: rgba(255,255,255,0.7); border-top: 1px solid rgba(255,255,255,0.1);">
+    <div>NeX26 – Strategy Document</div>
+    <div>E.ON SE | Confidential | January 2026</div>
+  </div>
+
+  <!-- Navigation Script -->
+  <script>
+    // Info Box Toggle
+    function toggleInfo(element) {
+      const infoContent = element.parentElement.nextElementSibling;
+      if (infoContent && infoContent.classList.contains('info-content')) {
+        infoContent.classList.toggle('show');
+        element.classList.toggle('active');
+      }
+    }
+
+    // Mobile Menu Toggle
+    function toggleMobileMenu() {
+      const hamburger = document.querySelector('.hamburger');
+      const mobileMenu = document.getElementById('mobileMenu');
+      hamburger.classList.toggle('active');
+      mobileMenu.classList.toggle('active');
+      document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
+    }
+
+    function closeMobileMenu() {
+      const hamburger = document.querySelector('.hamburger');
+      const mobileMenu = document.getElementById('mobileMenu');
+      hamburger.classList.remove('active');
+      mobileMenu.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    // Close mobile menu on resize to desktop
+    window.addEventListener('resize', function() {
+      if (window.innerWidth > 768) {
+        closeMobileMenu();
+      }
+    });
+
+    // Image Carousel
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.carousel-slide');
+    const dotsContainer = document.getElementById('carousel-dots');
+
+    // Create dots
+    if (slides.length > 0 && dotsContainer) {
+      slides.forEach((_, index) => {
+        const dot = document.createElement('div');
+        dot.classList.add('carousel-dot');
+        if (index === 0) dot.classList.add('active');
+        dot.onclick = () => goToSlide(index);
+        dotsContainer.appendChild(dot);
+      });
+    }
+
+    function updateCarousel() {
+      slides.forEach((slide, index) => {
+        slide.classList.toggle('active', index === currentSlide);
+      });
+      document.querySelectorAll('.carousel-dot').forEach((dot, index) => {
+        dot.classList.toggle('active', index === currentSlide);
+      });
+    }
+
+    function moveCarousel(direction) {
+      currentSlide = (currentSlide + direction + slides.length) % slides.length;
+      updateCarousel();
+    }
+
+    function goToSlide(index) {
+      currentSlide = index;
+      updateCarousel();
+    }
+
+    // Auto-advance carousel every 5 seconds
+    setInterval(() => moveCarousel(1), 5000);
+
+    // Elements
+    const navLinks = document.querySelectorAll('.top-nav-links a');
+    const sideDots = document.querySelectorAll('.side-dot');
+    const sections = document.querySelectorAll('.snap-section[id]');
+    const floatingBtn = document.querySelector('.floating-top');
+
+    // Smooth scroll to section
+    function scrollToSection(sectionId) {
+      const section = document.getElementById(sectionId);
+      if (section) {
+        section.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    // Update active navigation state
+    function updateActiveNav() {
+      const scrollPos = window.scrollY + 150;
+
+      // Show/hide floating button
+      if (window.scrollY > 400) {
+        floatingBtn.classList.add('visible');
+      } else {
+        floatingBtn.classList.remove('visible');
+      }
+
+      // Find current section
+      let currentSection = 'top';
+      sections.forEach(section => {
+        if (section.offsetTop <= scrollPos) {
+          currentSection = section.id;
+        }
+      });
+
+      // Update top nav links
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        const href = link.getAttribute('href').substring(1);
+        if (href === currentSection ||
+            (currentSection === 'top' && href === 'top') ||
+            (href === 'top' && window.scrollY < 200)) {
+          link.classList.add('active');
+        }
+      });
+
+      // Update side dots
+      sideDots.forEach(dot => {
+        dot.classList.remove('active');
+        const target = dot.getAttribute('data-target');
+        if (target === currentSection ||
+            (currentSection === 'top' && target === 'top') ||
+            (target === 'top' && window.scrollY < 200)) {
+          dot.classList.add('active');
+        }
+      });
+    }
+
+    // Throttle scroll events for performance
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          updateActiveNav();
+          ticking = false;
+        });
+        ticking = true;
+      }
+    });
+
+    // Keyboard navigation (arrow keys for sections)
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+        e.preventDefault();
+        const currentIndex = getCurrentSectionIndex();
+        if (currentIndex < sections.length - 1) {
+          sections[currentIndex + 1].scrollIntoView({ behavior: 'smooth' });
+        }
+      } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+        e.preventDefault();
+        const currentIndex = getCurrentSectionIndex();
+        if (currentIndex > 0) {
+          sections[currentIndex - 1].scrollIntoView({ behavior: 'smooth' });
+        }
+      }
+    });
+
+    function getCurrentSectionIndex() {
+      const scrollPos = window.scrollY + 200;
+      let index = 0;
+      sections.forEach((section, i) => {
+        if (section.offsetTop <= scrollPos) {
+          index = i;
+        }
+      });
+      return index;
+    }
+
+    // Initial state
+    updateActiveNav();
+  </script>
+
+</body>
+</html>
