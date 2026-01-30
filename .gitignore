@@ -5,6 +5,10 @@ Thumbs.db
 # Node
 node_modules/
 
+# Next.js
+.next/
+out/
+
 # Generated PDFs (can be regenerated)
 *.pdf
 
@@ -25,3 +29,6 @@ outputs/
 releases/**/images/*.jpg
 releases/**/images/*.png
 !releases/**/images/.gitkeep
+
+# Vercel
+.vercel
